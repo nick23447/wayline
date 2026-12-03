@@ -11,10 +11,13 @@ fidelity/
 │   └── task.py
 ├── convert.py         one instance + one Config -> SAGA schedule + ODAGTemplate
 ├── generate.py        edit this: lists the convert() calls you want
+├── wfdata.py          WfCommons graphs via SAGA's loaders -> graphs/wfcommons/
+│                      (never name a file wfcommons.py: it hides the package)
 ├── run.py             runs templates on Wayline and collects each run (lambda1)
 ├── analyze.py         one run -> actual.json + gantt.png (run.py calls it)
 ├── graphs/
-│   └── smoke.json     4-task diamond for end-to-end testing
+│   ├── smoke.json     4-task diamond for end-to-end testing
+│   └── wfcommons/     converted WfCommons graphs (real and WfGen-generated)
 └── out/               generated; one folder per graph and Config:
     ├── run-log.csv    one line per run (run.py)
     └── <graph name>/<run name>/
@@ -72,7 +75,11 @@ across datasets, since template names include them but not the output folder.
 ## Workflow
 
 ```bash
-# laptop: edit the convert() calls in generate.py, then schedule + generate
+# once, or after editing REAL/SYNTHETIC: convert the WfCommons graphs
+# (the first run clones SAGA's instance repos into ~/.saga/data, ~430 MB)
+python wfdata.py
+
+# edit the convert() calls in generate.py, then schedule + generate
 PYTHONHASHSEED=0 python generate.py
 
 # lambda1: build image (repo root) when task.py changed

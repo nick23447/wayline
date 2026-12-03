@@ -1,33 +1,32 @@
-#!/usr/bin/env python3
-"""SAGA instance -> SAGA schedule + prediction -> Wayline ODAGTemplate.
+"""SAGA instance -> SAGA schedule and prediction -> Wayline ODAGTemplate.
 
-Runs on a laptop with public anrg-saga (pip install anrg-saga pyyaml).
+Pipeline, for one instance and one Config (convert() runs it; generate.py lists the conversions you want; nothing here touches the cluster):
 
-Pipeline:
-  load_instance      graphs/*.json -> dict
-  to_task_graph      dict -> saga.TaskGraph   (costs in seconds, sizes in bytes)
-  build_network      machines x C cores -> saga.Network
-  run_scheduler      saga scheduler -> saga.Schedule
-  node_order         Schedule -> {machine: [task, ...]} by predicted start
-  to_template        everything -> ODAGTemplate YAML
-  write_outputs      template.yml, instance.json, prediction.json, config.json
+- load_instance: graphs/*.json -> dict
+- to_task_graph: dict -> TaskGraph (costs in seconds, sizes in bytes)
+- build_network: machines x C cores -> Network
+- run_scheduler: SAGA scheduler -> Schedule
+- node_order: Schedule -> {machine: [task, ...]} by predicted start
+- to_template: everything -> ODAGTemplate YAML
+- write_outputs: template.yml, instance.json, config.json, prediction.json
 
-convert() runs that pipeline for one instance and one Config. generate.py is
-where you list the conversions you want. Nothing here touches the cluster.
-
-Execution model (see README): machine = C cores, 1 core per task.
+Execution model (see README): each machine is C cores, and each task uses one core.
 """
+
 from dataclasses import asdict, dataclass, field
 import hashlib
-import json
-import math
-from pathlib import Path
 import itertools
+import json
+import logging
+import math
+import pathlib
 import re
+from typing import Any
 
 import yaml
-from saga import Network, TaskGraph, Schedule
-from saga.schedulers import HeftScheduler, CpopScheduler
+
+from saga import Network, Schedule, ScheduledTask, Scheduler, TaskGraph
+from saga.schedulers import CpopScheduler, HeftScheduler
 
 MACHINES = ["cse-lambda1", "cse-isha"]
 IMAGE = "cse-lambda1:5000/wl-fidelity-task:latest"
@@ -38,10 +37,10 @@ BANDWIDTH = {
     ("cse-lambda1", "cse-isha"): 117_000_000,
     ("cse-isha", "cse-lambda1"): 117_625_000,
 }
-LOCAL_BW = 1e12   # between cores of one machine: effectively free
-                  # (finite on purpose: SAGA divides by it; see bridge.py)
+# Between cores of one machine: effectively free. Finite on purpose, since SAGA divides by it (see bridge.py).
+LOCAL_BW = 1e12
 
-schedule_selector = {
+SCHEDULERS: dict[str, type[Scheduler]] = {
     "heft": HeftScheduler,
     "cpop": CpopScheduler,
 }
@@ -49,117 +48,159 @@ schedule_selector = {
 
 @dataclass(frozen=True)
 class Config:
-    """Settings for one conversion. Saved as config.json with each output."""
+    """Settings for one conversion, saved as config.json with each output.
+
+    Attributes:
+        scheduler (str): SAGA scheduler, a key of SCHEDULERS.
+        C (int): Cores per machine.
+        mode (str): "sleep" or "cpu".
+        speed (dict[str, float]): Speed per machine. Sleep mode: chosen (emulated). Cpu mode: measured, the machine's hash rate / hash_rate.
+        sec_per_cost (float): Seconds per unit of task cost.
+        bytes_per_size (float): Bytes per unit of edge size.
+        hash_rate (float): Cpu mode: hashes/s of the reference machine (speed 1.0).
+        memory (str | None): Memory for every task, e.g. "2Gi". None calculates it per task.
+    """
+
     scheduler: str = "heft"
-    C: int = 8                  # cores per machine
-    mode: str = "sleep"         # "sleep" or "cpu"
-    # sleep mode: chosen (emulated). cpu mode: measured, machine rate / hash_rate.
+    C: int = 8
+    mode: str = "sleep"
     speed: dict[str, float] = field(default_factory=lambda: {m: 1.0 for m in MACHINES})
     sec_per_cost: float = 1.0
     bytes_per_size: float = 1.0
-    hash_rate: float = 0.0      # cpu mode: hashes/s of the reference machine (speed 1.0)
-    memory: str | None = None   # e.g. "2Gi" for every task; None = calculated per task
+    hash_rate: float = 0.0
+    memory: str | None = None
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.mode not in ("sleep", "cpu"):
             raise ValueError(f"Unknown mode {self.mode!r}: use sleep or cpu")
         if self.mode == "cpu" and self.hash_rate <= 0:
             raise ValueError("cpu mode needs hash_rate > 0, or tasks do no work")
         if set(self.speed) != set(MACHINES):
-            raise ValueError(f"speed must cover exactly {MACHINES}, got {sorted(self.speed)}")
+            raise ValueError(
+                f"speed must cover exactly {MACHINES}, got {sorted(self.speed)}"
+            )
         if min(self.speed.values()) <= 0:
             raise ValueError(f"speeds must be > 0, got {self.speed}")
 
     def run_name(self) -> str:
-        """Readable settings plus a hash of all of them, so that two Configs
-        differing only in speed or scaling never share a template name."""
-        digest = hashlib.sha256(json.dumps(asdict(self), sort_keys=True).encode()).hexdigest()
+        """Name the run after its settings.
+
+        Readable settings plus a hash of all of them, so that two Configs differing only in speed, scaling or memory never share a template name.
+
+        Returns:
+            str: e.g. "heft-c8-sleep-a5faff".
+        """
+        digest = hashlib.sha256(
+            json.dumps(asdict(self), sort_keys=True).encode()
+        ).hexdigest()
         return f"{self.scheduler}-c{self.C}-{self.mode}-{digest[:6]}"
 
 
-def load_instance(path: Path) -> dict:
-    """Read graphs/*.json. Validate: every edge endpoint is a task."""
+def load_instance(path: pathlib.Path) -> dict[str, Any]:
+    """Read an instance from graphs/.
 
-    with open(path, "r") as f:
-        inst = json.load(f)
+    Args:
+        path (pathlib.Path): The instance file.
 
-    tasks = set(inst["tasks"])
+    Returns:
+        dict[str, Any]: The instance.
 
-    for src, dst, _ in inst["edges"]:
+    Raises:
+        ValueError: If an edge endpoint is not a task.
+    """
+    instance = json.loads(path.read_text())
+    tasks = set(instance["tasks"])
+    for src, dst, _ in instance["edges"]:
         if src not in tasks:
             raise ValueError(f"Edge source {src} is not a task")
         if dst not in tasks:
             raise ValueError(f"Edge destination {dst} is not a task")
-    return inst
+    return instance
 
 
-def to_task_graph(inst: dict, sec_per_cost: float, bytes_per_size: float) -> TaskGraph:
-    """Build saga.TaskGraph with cost in seconds and edge size in bytes.
+def to_task_graph(
+    instance: dict[str, Any], sec_per_cost: float, bytes_per_size: float
+) -> TaskGraph:
+    """Build the SAGA task graph, with costs in seconds and sizes in bytes.
 
-    Hint: TaskGraph.create(tasks=[(name, cost)], dependencies=[(src, dst, size)])
-    (eval/policies/analyze-e2.py uses exactly this call).
+    Args:
+        instance (dict[str, Any]): The instance.
+        sec_per_cost (float): Seconds per unit of task cost.
+        bytes_per_size (float): Bytes per unit of edge size.
+
+    Returns:
+        TaskGraph: The task graph.
     """
-
-    task_graph = TaskGraph.create(
-        tasks=[(name, cost * sec_per_cost) for name, cost in inst["tasks"].items()],
-        dependencies=[(src, dst, size * bytes_per_size) for src, dst, size in inst["edges"]]
+    return TaskGraph.create(
+        tasks=[(name, cost * sec_per_cost) for name, cost in instance["tasks"].items()],
+        dependencies=[
+            (src, dst, size * bytes_per_size) for src, dst, size in instance["edges"]
+        ],
     )
-    return task_graph
-
-def build_network(C: int, speed: dict[str, float]) -> Network:
-    """saga.Network with C core-nodes per machine: "<machine>-c<i>".
-
-    - node speed  = speed[machine] (emulated; 1.0 = baseline)
-    - same machine, different core: LOCAL_BW
-    - across machines: BANDWIDTH; SAGA links are undirected, so use
-      min(both directions) (what saga-sidecar/bridge.py does)
-    - every pair needs an edge, including self-loops (LOCAL_BW)
-
-    Hint: Network.create(nodes=[(name, speed)], edges=[(u, v, bw)])
-    """
-
-    core_nodes = []
-    node_names = []
-    for machine in speed:
-        for i in range(C):
-            core_nodes.append((f"{machine}-c{i}", speed[machine]))
-            node_names.append(f"{machine}-c{i}")
-
-    edges = []
-    for u, v in itertools.combinations_with_replacement(node_names, 2):
-        if machine_of(u) == machine_of(v):
-            edges.append((u, v, LOCAL_BW))
-        else:
-            edges.append((u, v, min(BANDWIDTH.values())))
-
-    network_graph = Network.create(
-        nodes=core_nodes,
-        edges=edges
-    )
-    return network_graph
-
-
-def run_scheduler(name: str, network, task_graph) -> Schedule:
-    """Run a SAGA scheduler by name ("heft", "cpop", ...); return Schedule.
-
-    The Schedule holds each task's node, start and end: that is SAGA's
-    prediction. Keep it; do not use Wayline's status.predictedTasks.
-    """
-    if name not in schedule_selector:
-        raise ValueError(f"Unknown scheduler {name}")
-    
-    scheduler_class = schedule_selector[name]
-    schedule = scheduler_class().schedule(network, task_graph)
-    return schedule
 
 
 def machine_of(core_node: str) -> str:
-    """"cse-lambda1-c3" -> "cse-lambda1"."""
+    """Get the machine of a core node.
+
+    Args:
+        core_node (str): A core node, e.g. "cse-lambda1-c3".
+
+    Returns:
+        str: Its machine, e.g. "cse-lambda1".
+    """
     return core_node.rsplit("-c", 1)[0]
 
 
-def real_tasks(schedule: Schedule) -> list:
-    """Every scheduled task except SAGA's fake source/sink (Wayline has no such pods)."""
+def build_network(C: int, speed: dict[str, float]) -> Network:
+    """Build the SAGA network: C core nodes per machine, "<machine>-c<i>".
+
+    Cores of one machine share LOCAL_BW. Cores of different machines get the measured bandwidth, the minimum of both directions, since SAGA links are undirected (as saga-sidecar/bridge.py does). Every pair has an edge, self-loops included.
+
+    Args:
+        C (int): Cores per machine.
+        speed (dict[str, float]): Speed per machine.
+
+    Returns:
+        Network: The network.
+    """
+    nodes = [(f"{machine}-c{i}", speed[machine]) for machine in speed for i in range(C)]
+    edges = [
+        (u, v, LOCAL_BW if machine_of(u) == machine_of(v) else min(BANDWIDTH.values()))
+        for (u, _), (v, _) in itertools.combinations_with_replacement(nodes, 2)
+    ]
+    return Network.create(nodes=nodes, edges=edges)
+
+
+def run_scheduler(name: str, network: Network, task_graph: TaskGraph) -> Schedule:
+    """Schedule the task graph with a SAGA scheduler.
+
+    The schedule holds each task's node, start and end: SAGA's prediction. Keep it, and do not use Wayline's status.predictedTasks.
+
+    Args:
+        name (str): The scheduler, a key of SCHEDULERS.
+        network (Network): The network.
+        task_graph (TaskGraph): The task graph.
+
+    Returns:
+        Schedule: The schedule.
+
+    Raises:
+        ValueError: If the scheduler is unknown.
+    """
+    if name not in SCHEDULERS:
+        raise ValueError(f"Unknown scheduler {name}")
+    return SCHEDULERS[name]().schedule(network, task_graph)
+
+
+def real_tasks(schedule: Schedule) -> list[ScheduledTask]:
+    """Get the scheduled tasks, without SAGA's fake source and sink.
+
+    Args:
+        schedule (Schedule): The schedule.
+
+    Returns:
+        list[ScheduledTask]: Every task except __super_source__ and __super_sink__, which Wayline has no pods for.
+    """
     return [
         task
         for tasks in schedule.mapping.values()
@@ -169,58 +210,77 @@ def real_tasks(schedule: Schedule) -> list:
 
 
 def node_order(schedule: Schedule) -> dict[str, list[str]]:
-    """Merge each machine's cores into one list sorted by predicted start.
+    """Merge each machine's cores into one start order.
 
-    Result feeds schedulerConfig.nodeOrder. Wayline enforces start order per
-    machine (enactOrder: order); tasks take any free core.
+    The result feeds schedulerConfig.nodeOrder. Wayline enforces start order per machine (enactOrder: order), and tasks take any free core.
+
+    Args:
+        schedule (Schedule): The schedule.
+
+    Returns:
+        dict[str, list[str]]: Each machine's tasks, sorted by predicted start, then name.
     """
-    by_machine = {}
+    by_machine: dict[str, list[tuple[float, str]]] = {}
     for task in real_tasks(schedule):
         by_machine.setdefault(machine_of(task.node), []).append((task.start, task.name))
-
-    ordered_nodes = {
+    return {
         machine: [name for _, name in sorted(entries)]
         for machine, entries in by_machine.items()
     }
 
-    return ordered_nodes
-
 
 def check_k8s_name(name: str, max_len: int = 63) -> None:
-    """Pods and containers are named after tasks, so names must be DNS labels."""
+    """Check that a name is a valid Kubernetes name (a DNS label).
+
+    Pods and containers are named after tasks, and runs after templates.
+
+    Args:
+        name (str): The name.
+        max_len (int, optional): Maximum length. Defaults to 63.
+
+    Raises:
+        ValueError: If the name is not valid.
+    """
     if len(name) > max_len or not re.fullmatch(r"[a-z0-9]([-a-z0-9]*[a-z0-9])?", name):
-        raise ValueError(f"{name!r} is not a valid Kubernetes name (max {max_len} chars)")
+        raise ValueError(
+            f"{name!r} is not a valid Kubernetes name (max {max_len} chars)"
+        )
 
 
-def to_template(inst: dict, cfg: Config, order: dict[str, list[str]]) -> str:
-    """ODAGTemplate YAML. Per task:
+def to_template(
+    instance: dict[str, Any], cfg: Config, order: dict[str, list[str]]
+) -> str:
+    """Build the ODAGTemplate.
 
-      image, command [python, task.py], dependencies
-      resources: {cpu: "1", memory: ...}
-      constraints: {nodeNames: [<machine>]}   SAGA's placement (nodeOrder is only order)
-      outputs: [{name: "to-<consumer>", dataSize: "<bytes>"}]   one per edge
-      inputs:  [{producer: P, object: "to-<this task>"}]         one per in-edge
-      runtime / runtimeProfile: per-machine seconds (cost / speed)
-      env: FID_MODE, FID_SECONDS, FID_SPEED, FID_HASH_RATE, FID_INPUTS, FID_OUTPUTS
+    Per task: image, command, dependencies, resources (cpu "1", memory), constraints (the machine SAGA chose; nodeOrder is only the order), one output "to-<consumer>" per out-edge, one input per in-edge, runtime and runtimeProfile (seconds / speed, per machine), and the FID_* env vars of task.py.
 
-    spec-level: scheduler random (constraints decide the machine; "heft" here
-    would mean Wayline's own HEFT), schedulerConfig {nodeOrder, enactOrder: order},
-    profiling disabled (we profile ourselves), metadata labels recording C,
-    mode, scheduler, scaling (so every run is traceable).
+    Spec: scheduler random (the constraints decide the machine; "heft" here would mean Wayline's own HEFT), nodeOrder with enactOrder order, profiling disabled (we profile ourselves), and labels recording the settings, so every run is traceable.
 
-    Built from inst, not the TaskGraph, which may hold SAGA's __super_* tasks.
+    Built from the instance, not the TaskGraph, which may hold SAGA's __super_* tasks.
+
+    Args:
+        instance (dict[str, Any]): The instance.
+        cfg (Config): The settings.
+        order (dict[str, list[str]]): Each machine's start order, from node_order.
+
+    Returns:
+        str: The template as YAML.
+
+    Raises:
+        ValueError: If a task or the template name is not a valid Kubernetes name.
     """
     fid_speed = ",".join(f"{m}={s}" for m, s in cfg.speed.items())
     machine_for = {task: machine for machine, tasks in order.items() for task in tasks}
 
-    outputs, inputs = {}, {}
-    for src, dst, size in inst["edges"]:
+    outputs: dict[str, list[tuple[str, int]]] = {}
+    inputs: dict[str, list[tuple[str, str, int]]] = {}
+    for src, dst, size in instance["edges"]:
         nbytes = int(size * cfg.bytes_per_size)
         outputs.setdefault(src, []).append((f"to-{dst}", nbytes))
         inputs.setdefault(dst, []).append((src, f"to-{dst}", nbytes))
 
     tasks = []
-    for name, cost in inst["tasks"].items():
+    for name, cost in instance["tasks"].items():
         check_k8s_name(name)
         seconds = cost * cfg.sec_per_cost
         task_inputs = inputs.get(name, [])
@@ -233,7 +293,7 @@ def to_template(inst: dict, cfg: Config, order: dict[str, list[str]]) -> str:
             held = sum(n for *_, n in task_inputs) + sum(n for _, n in task_outputs)
             memory = f"{512 + math.ceil(2 * held / 2**20)}Mi"
 
-        task = {
+        task: dict[str, Any] = {
             "name": name,
             "image": IMAGE,
             "command": ["python", "task.py"],
@@ -247,8 +307,14 @@ def to_template(inst: dict, cfg: Config, order: dict[str, list[str]]) -> str:
                 {"name": "FID_SECONDS", "value": str(seconds)},
                 {"name": "FID_SPEED", "value": fid_speed},
                 {"name": "FID_HASH_RATE", "value": str(cfg.hash_rate)},
-                {"name": "FID_INPUTS", "value": ",".join(f"{p}.{o}" for p, o, _ in task_inputs)},
-                {"name": "FID_OUTPUTS", "value": ",".join(f"{o}:{n}" for o, n in task_outputs)},
+                {
+                    "name": "FID_INPUTS",
+                    "value": ",".join(f"{p}.{o}" for p, o, _ in task_inputs),
+                },
+                {
+                    "name": "FID_OUTPUTS",
+                    "value": ",".join(f"{o}:{n}" for o, n in task_outputs),
+                },
             ],
         }
         if task_inputs:
@@ -259,10 +325,10 @@ def to_template(inst: dict, cfg: Config, order: dict[str, list[str]]) -> str:
 
     # Runs are named <template>-run-xxxxx and that name becomes a label value
     # (max 63), so leave room for the 10-char suffix.
-    template_name = f"{inst['name']}-{cfg.run_name()}"
+    template_name = f"{instance['name']}-{cfg.run_name()}"
     check_k8s_name(template_name, max_len=53)
 
-    data = {
+    template = {
         "apiVersion": "wl.io/v1",
         "kind": "ODAGTemplate",
         "metadata": {
@@ -291,14 +357,28 @@ def to_template(inst: dict, cfg: Config, order: dict[str, list[str]]) -> str:
             "tasks": tasks,
         },
     }
-    return yaml.safe_dump(data, sort_keys=False)
+    return yaml.safe_dump(template, sort_keys=False)
 
 
-def write_outputs(out: Path, template_yaml: str, inst: dict, cfg: Config, schedule: Schedule) -> None:
-    """Write out/template.yml, out/instance.json (exact input), out/config.json,
-    and out/prediction.json (makespan + per-task node/start/end from SAGA), and
-    create out/runs/ for the runs."""
-    (out / "runs").mkdir(parents=True, exist_ok=True)   # run.py saves each run here
+def write_outputs(
+    outdir: pathlib.Path,
+    template_yaml: str,
+    instance: dict[str, Any],
+    cfg: Config,
+    schedule: Schedule,
+) -> None:
+    """Write one conversion's files, and create runs/ for run.py.
+
+    Writes template.yml, instance.json (the exact input), config.json, and prediction.json (SAGA's makespan and each task's node, machine, start and end).
+
+    Args:
+        outdir (pathlib.Path): The output folder.
+        template_yaml (str): The template, from to_template.
+        instance (dict[str, Any]): The instance.
+        cfg (Config): The settings.
+        schedule (Schedule): The schedule.
+    """
+    outdir.joinpath("runs").mkdir(parents=True, exist_ok=True)
 
     prediction = {
         "makespan": schedule.makespan,
@@ -313,25 +393,34 @@ def write_outputs(out: Path, template_yaml: str, inst: dict, cfg: Config, schedu
         },
     }
 
-    (out / "template.yml").write_text(template_yaml)
-    (out / "instance.json").write_text(json.dumps(inst, indent=2) + "\n")
-    (out / "config.json").write_text(json.dumps(asdict(cfg), indent=2) + "\n")
-    (out / "prediction.json").write_text(json.dumps(prediction, indent=2) + "\n")
+    outdir.joinpath("template.yml").write_text(template_yaml)
+    outdir.joinpath("instance.json").write_text(json.dumps(instance, indent=2) + "\n")
+    outdir.joinpath("config.json").write_text(json.dumps(asdict(cfg), indent=2) + "\n")
+    outdir.joinpath("prediction.json").write_text(
+        json.dumps(prediction, indent=2) + "\n"
+    )
 
 
-def convert(instance: Path, cfg: Config, out_root: Path) -> Path:
-    """One instance + one Config -> <out_root>/<graph name>/<run name>/.
+def convert(path: pathlib.Path, cfg: Config, outroot: pathlib.Path) -> pathlib.Path:
+    """Convert one instance with one Config.
 
-    Returns that folder. Its template and prediction come from one schedule, so
-    keep them together.
+    The template and prediction come from one schedule, so keep them together.
+
+    Args:
+        path (pathlib.Path): The instance file.
+        cfg (Config): The settings.
+        outroot (pathlib.Path): Where to write; the output goes to <outroot>/<graph name>/<run name>/.
+
+    Returns:
+        pathlib.Path: The output folder.
     """
-    inst = load_instance(instance)
+    instance = load_instance(path)
     network = build_network(cfg.C, cfg.speed)
-    task_graph = to_task_graph(inst, cfg.sec_per_cost, cfg.bytes_per_size)
+    task_graph = to_task_graph(instance, cfg.sec_per_cost, cfg.bytes_per_size)
     schedule = run_scheduler(cfg.scheduler, network, task_graph)
-    template_yaml = to_template(inst, cfg, node_order(schedule))
+    template_yaml = to_template(instance, cfg, node_order(schedule))
 
-    out = out_root / inst["name"] / cfg.run_name()
-    write_outputs(out, template_yaml, inst, cfg, schedule)
-    print(f"wrote {out}")
-    return out
+    outdir = outroot / instance["name"] / cfg.run_name()
+    write_outputs(outdir, template_yaml, instance, cfg, schedule)
+    logging.info("wrote %s", outdir)
+    return outdir
