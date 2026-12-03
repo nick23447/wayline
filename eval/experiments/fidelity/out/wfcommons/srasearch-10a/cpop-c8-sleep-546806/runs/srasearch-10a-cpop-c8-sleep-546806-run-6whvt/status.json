@@ -1,0 +1,2571 @@
+{
+  "apiVersion": "wl.io/v1",
+  "kind": "ODAG",
+  "metadata": {
+    "creationTimestamp": "2026-12-03T13:13:33Z",
+    "generateName": "srasearch-10a-cpop-c8-sleep-546806-run-",
+    "generation": 1,
+    "labels": {
+      "wl.io/run": "12",
+      "wl.io/template": "srasearch-10a-cpop-c8-sleep-546806"
+    },
+    "name": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt",
+    "namespace": "wl-runs",
+    "resourceVersion": "14004502",
+    "uid": "53cae94a-3b5a-4ebe-bad5-5793feb6c579"
+  },
+  "spec": {
+    "scheduler": "random",
+    "schedulerConfig": {
+      "enactOrder": "order",
+      "nodeOrder": {
+        "cse-isha": [
+          "bowtie2-build-15",
+          "fasterq-dump-13",
+          "fasterq-dump-18",
+          "fasterq-dump-3",
+          "fasterq-dump-5",
+          "bowtie2-6",
+          "bowtie2-16",
+          "bowtie2-12",
+          "bowtie2-1",
+          "merge-11"
+        ],
+        "cse-lambda1": [
+          "fasterq-dump-2",
+          "fasterq-dump-21",
+          "fasterq-dump-22",
+          "fasterq-dump-4",
+          "fasterq-dump-8",
+          "fasterq-dump-9",
+          "bowtie2-14",
+          "bowtie2-20",
+          "bowtie2-17",
+          "bowtie2-19",
+          "bowtie2-7",
+          "bowtie2-10"
+        ]
+      },
+      "spreadEpsilon": 0
+    },
+    "tasks": [
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [
+          "fasterq-dump-13",
+          "bowtie2-build-15"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "21.12575"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "fasterq-dump-13.to-bowtie2-1,bowtie2-build-15.to-bowtie2-1"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-1",
+            "producer": "fasterq-dump-13"
+          },
+          {
+            "object": "to-bowtie2-1",
+            "producer": "bowtie2-build-15"
+          }
+        ],
+        "name": "bowtie2-1",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1368Mi"
+        },
+        "runtime": 21,
+        "runtimeProfile": {
+          "cse-isha": 21.12575,
+          "cse-lambda1": 21.12575
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "104.94025"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-14:138652512"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-2",
+        "outputs": [
+          {
+            "dataSize": "138652512",
+            "name": "to-bowtie2-14"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "777Mi"
+        },
+        "runtime": 105,
+        "runtimeProfile": {
+          "cse-isha": 104.94025,
+          "cse-lambda1": 104.94025
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "176.554"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-16:290982872"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-3",
+        "outputs": [
+          {
+            "dataSize": "290982872",
+            "name": "to-bowtie2-16"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1068Mi"
+        },
+        "runtime": 177,
+        "runtimeProfile": {
+          "cse-isha": 176.554,
+          "cse-lambda1": 176.554
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "161.99575"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-7:323012352"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-4",
+        "outputs": [
+          {
+            "dataSize": "323012352",
+            "name": "to-bowtie2-7"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1129Mi"
+        },
+        "runtime": 162,
+        "runtimeProfile": {
+          "cse-isha": 161.99575,
+          "cse-lambda1": 161.99575
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "99.3195"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-6:123852900"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-5",
+        "outputs": [
+          {
+            "dataSize": "123852900",
+            "name": "to-bowtie2-6"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "749Mi"
+        },
+        "runtime": 99,
+        "runtimeProfile": {
+          "cse-isha": 99.3195,
+          "cse-lambda1": 99.3195
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [
+          "bowtie2-build-15",
+          "fasterq-dump-5"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "7.97575"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "bowtie2-build-15.to-bowtie2-6,fasterq-dump-5.to-bowtie2-6"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:84"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-6",
+            "producer": "bowtie2-build-15"
+          },
+          {
+            "object": "to-bowtie2-6",
+            "producer": "fasterq-dump-5"
+          }
+        ],
+        "name": "bowtie2-6",
+        "outputs": [
+          {
+            "dataSize": "84",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "753Mi"
+        },
+        "runtime": 8,
+        "runtimeProfile": {
+          "cse-isha": 7.97575,
+          "cse-lambda1": 7.97575
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [
+          "bowtie2-build-15",
+          "fasterq-dump-4"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "10.83675"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "bowtie2-build-15.to-bowtie2-7,fasterq-dump-4.to-bowtie2-7"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-7",
+            "producer": "bowtie2-build-15"
+          },
+          {
+            "object": "to-bowtie2-7",
+            "producer": "fasterq-dump-4"
+          }
+        ],
+        "name": "bowtie2-7",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1133Mi"
+        },
+        "runtime": 11,
+        "runtimeProfile": {
+          "cse-isha": 10.83675,
+          "cse-lambda1": 10.83675
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "155.155"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-19:244999592"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-8",
+        "outputs": [
+          {
+            "dataSize": "244999592",
+            "name": "to-bowtie2-19"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "980Mi"
+        },
+        "runtime": 155,
+        "runtimeProfile": {
+          "cse-isha": 155.155,
+          "cse-lambda1": 155.155
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "224.21675"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-10:367380872"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-9",
+        "outputs": [
+          {
+            "dataSize": "367380872",
+            "name": "to-bowtie2-10"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1213Mi"
+        },
+        "runtime": 224,
+        "runtimeProfile": {
+          "cse-isha": 224.21675,
+          "cse-lambda1": 224.21675
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [
+          "bowtie2-build-15",
+          "fasterq-dump-9"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "13.53425"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "bowtie2-build-15.to-bowtie2-10,fasterq-dump-9.to-bowtie2-10"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-10",
+            "producer": "bowtie2-build-15"
+          },
+          {
+            "object": "to-bowtie2-10",
+            "producer": "fasterq-dump-9"
+          }
+        ],
+        "name": "bowtie2-10",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1217Mi"
+        },
+        "runtime": 14,
+        "runtimeProfile": {
+          "cse-isha": 13.53425,
+          "cse-lambda1": 13.53425
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [
+          "bowtie2-7",
+          "bowtie2-19",
+          "bowtie2-14",
+          "bowtie2-1",
+          "bowtie2-20",
+          "bowtie2-6",
+          "bowtie2-12",
+          "bowtie2-10",
+          "bowtie2-16",
+          "bowtie2-17"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "0.02875"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "bowtie2-7.to-merge-11,bowtie2-19.to-merge-11,bowtie2-14.to-merge-11,bowtie2-1.to-merge-11,bowtie2-20.to-merge-11,bowtie2-6.to-merge-11,bowtie2-12.to-merge-11,bowtie2-10.to-merge-11,bowtie2-16.to-merge-11,bowtie2-17.to-merge-11"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": ""
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-7"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-19"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-14"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-1"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-20"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-6"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-12"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-10"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-16"
+          },
+          {
+            "object": "to-merge-11",
+            "producer": "bowtie2-17"
+          }
+        ],
+        "name": "merge-11",
+        "resources": {
+          "cpu": "1",
+          "memory": "513Mi"
+        },
+        "runtime": 1,
+        "runtimeProfile": {
+          "cse-isha": 0.02875,
+          "cse-lambda1": 0.02875
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [
+          "fasterq-dump-18",
+          "bowtie2-build-15"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "16.9145"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "fasterq-dump-18.to-bowtie2-12,bowtie2-build-15.to-bowtie2-12"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-12",
+            "producer": "fasterq-dump-18"
+          },
+          {
+            "object": "to-bowtie2-12",
+            "producer": "bowtie2-build-15"
+          }
+        ],
+        "name": "bowtie2-12",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1188Mi"
+        },
+        "runtime": 17,
+        "runtimeProfile": {
+          "cse-isha": 16.9145,
+          "cse-lambda1": 16.9145
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "230.31"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-1:446289352"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-13",
+        "outputs": [
+          {
+            "dataSize": "446289352",
+            "name": "to-bowtie2-1"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1364Mi"
+        },
+        "runtime": 230,
+        "runtimeProfile": {
+          "cse-isha": 230.31,
+          "cse-lambda1": 230.31
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [
+          "bowtie2-build-15",
+          "fasterq-dump-2"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "11.206"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "bowtie2-build-15.to-bowtie2-14,fasterq-dump-2.to-bowtie2-14"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-14",
+            "producer": "bowtie2-build-15"
+          },
+          {
+            "object": "to-bowtie2-14",
+            "producer": "fasterq-dump-2"
+          }
+        ],
+        "name": "bowtie2-14",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "781Mi"
+        },
+        "runtime": 11,
+        "runtimeProfile": {
+          "cse-isha": 11.206,
+          "cse-lambda1": 11.206
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "1.588"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-7:2131641,to-bowtie2-6:2131641,to-bowtie2-10:2131641,to-bowtie2-1:2131641,to-bowtie2-20:2131641,to-bowtie2-14:2131641,to-bowtie2-16:2131641,to-bowtie2-17:2131641,to-bowtie2-19:2131641,to-bowtie2-12:2131641"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "bowtie2-build-15",
+        "outputs": [
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-7"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-6"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-10"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-1"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-20"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-14"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-16"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-17"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-19"
+          },
+          {
+            "dataSize": "2131641",
+            "name": "to-bowtie2-12"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "553Mi"
+        },
+        "runtime": 2,
+        "runtimeProfile": {
+          "cse-isha": 1.588,
+          "cse-lambda1": 1.588
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [
+          "bowtie2-build-15",
+          "fasterq-dump-3"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "16.21775"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "bowtie2-build-15.to-bowtie2-16,fasterq-dump-3.to-bowtie2-16"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-16",
+            "producer": "bowtie2-build-15"
+          },
+          {
+            "object": "to-bowtie2-16",
+            "producer": "fasterq-dump-3"
+          }
+        ],
+        "name": "bowtie2-16",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1072Mi"
+        },
+        "runtime": 16,
+        "runtimeProfile": {
+          "cse-isha": 16.21775,
+          "cse-lambda1": 16.21775
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [
+          "fasterq-dump-22",
+          "bowtie2-build-15"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "11.8905"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "fasterq-dump-22.to-bowtie2-17,bowtie2-build-15.to-bowtie2-17"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-17",
+            "producer": "fasterq-dump-22"
+          },
+          {
+            "object": "to-bowtie2-17",
+            "producer": "bowtie2-build-15"
+          }
+        ],
+        "name": "bowtie2-17",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "916Mi"
+        },
+        "runtime": 12,
+        "runtimeProfile": {
+          "cse-isha": 11.8905,
+          "cse-lambda1": 11.8905
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "209.871"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-12:352037852"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-18",
+        "outputs": [
+          {
+            "dataSize": "352037852",
+            "name": "to-bowtie2-12"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "1184Mi"
+        },
+        "runtime": 210,
+        "runtimeProfile": {
+          "cse-isha": 209.871,
+          "cse-lambda1": 209.871
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [
+          "fasterq-dump-8",
+          "bowtie2-build-15"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "14.31"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "fasterq-dump-8.to-bowtie2-19,bowtie2-build-15.to-bowtie2-19"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-19",
+            "producer": "fasterq-dump-8"
+          },
+          {
+            "object": "to-bowtie2-19",
+            "producer": "bowtie2-build-15"
+          }
+        ],
+        "name": "bowtie2-19",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "984Mi"
+        },
+        "runtime": 14,
+        "runtimeProfile": {
+          "cse-isha": 14.31,
+          "cse-lambda1": 14.31
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [
+          "fasterq-dump-21",
+          "bowtie2-build-15"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "12.114"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "fasterq-dump-21.to-bowtie2-20,bowtie2-build-15.to-bowtie2-20"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-merge-11:85"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-bowtie2-20",
+            "producer": "fasterq-dump-21"
+          },
+          {
+            "object": "to-bowtie2-20",
+            "producer": "bowtie2-build-15"
+          }
+        ],
+        "name": "bowtie2-20",
+        "outputs": [
+          {
+            "dataSize": "85",
+            "name": "to-merge-11"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "846Mi"
+        },
+        "runtime": 12,
+        "runtimeProfile": {
+          "cse-isha": 12.114,
+          "cse-lambda1": 12.114
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "113.11975"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-20:172893572"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-21",
+        "outputs": [
+          {
+            "dataSize": "172893572",
+            "name": "to-bowtie2-20"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "842Mi"
+        },
+        "runtime": 113,
+        "runtimeProfile": {
+          "cse-isha": 113.11975,
+          "cse-lambda1": 113.11975
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-lambda1"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "135.97075"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-bowtie2-17:209445892"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "fasterq-dump-22",
+        "outputs": [
+          {
+            "dataSize": "209445892",
+            "name": "to-bowtie2-17"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "912Mi"
+        },
+        "runtime": 136,
+        "runtimeProfile": {
+          "cse-isha": 135.97075,
+          "cse-lambda1": 135.97075
+        }
+      }
+    ]
+  },
+  "status": {
+    "actualNetworkFlows": [
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 3.3722338676452637,
+        "endUnix": 1796303616.3722339,
+        "fromTask": "bowtie2-build-15.to-bowtie2-7",
+        "hashedUnix": 1796303616.3512075,
+        "ok": true,
+        "requestUnix": 1796303616.3466952,
+        "srcNode": "cse-isha",
+        "start": 3.3523030281066895,
+        "startUnix": 1796303616.352303,
+        "toTask": "bowtie2-7"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 3.4200854301452637,
+        "endUnix": 1796303616.4200854,
+        "fromTask": "bowtie2-build-15.to-bowtie2-10",
+        "hashedUnix": 1796303616.4003935,
+        "ok": true,
+        "requestUnix": 1796303616.3959053,
+        "srcNode": "cse-isha",
+        "start": 3.401177167892456,
+        "startUnix": 1796303616.4011772,
+        "toTask": "bowtie2-10"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 3.475877046585083,
+        "endUnix": 1796303616.475877,
+        "fromTask": "bowtie2-build-15.to-bowtie2-20",
+        "hashedUnix": 1796303616.4545739,
+        "ok": true,
+        "requestUnix": 1796303616.4516304,
+        "srcNode": "cse-isha",
+        "start": 3.4550976753234863,
+        "startUnix": 1796303616.4550977,
+        "toTask": "bowtie2-20"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 3.492046356201172,
+        "endUnix": 1796303616.4920464,
+        "fromTask": "bowtie2-build-15.to-bowtie2-14",
+        "hashedUnix": 1796303616.4695997,
+        "ok": true,
+        "requestUnix": 1796303616.4659488,
+        "srcNode": "cse-isha",
+        "start": 3.4701614379882812,
+        "startUnix": 1796303616.4701614,
+        "toTask": "bowtie2-14"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 3.519850015640259,
+        "endUnix": 1796303616.51985,
+        "fromTask": "bowtie2-build-15.to-bowtie2-17",
+        "hashedUnix": 1796303616.4914901,
+        "ok": true,
+        "requestUnix": 1796303616.4897351,
+        "srcNode": "cse-isha",
+        "start": 3.4920172691345215,
+        "startUnix": 1796303616.4920173,
+        "toTask": "bowtie2-17"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 3.528846025466919,
+        "endUnix": 1796303616.528846,
+        "fromTask": "bowtie2-build-15.to-bowtie2-19",
+        "hashedUnix": 1796303616.5051374,
+        "ok": true,
+        "requestUnix": 1796303616.5012963,
+        "srcNode": "cse-isha",
+        "start": 3.505810022354126,
+        "startUnix": 1796303616.50581,
+        "toTask": "bowtie2-19"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 119.03669667243958,
+        "endUnix": 1796303732.0366967,
+        "fromTask": "bowtie2-14.to-merge-11",
+        "hashedUnix": 1796303732.0301564,
+        "ok": true,
+        "requestUnix": 1796303732.0298882,
+        "srcNode": "cse-lambda1",
+        "start": 119.03481698036194,
+        "startUnix": 1796303732.034817,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 128.19588565826416,
+        "endUnix": 1796303741.1958857,
+        "fromTask": "bowtie2-20.to-merge-11",
+        "hashedUnix": 1796303741.190163,
+        "ok": true,
+        "requestUnix": 1796303741.189846,
+        "srcNode": "cse-lambda1",
+        "start": 128.19285988807678,
+        "startUnix": 1796303741.19286,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 151.0634286403656,
+        "endUnix": 1796303764.0634286,
+        "fromTask": "bowtie2-17.to-merge-11",
+        "hashedUnix": 1796303764.0573046,
+        "ok": true,
+        "requestUnix": 1796303764.0570455,
+        "srcNode": "cse-lambda1",
+        "start": 151.06199860572815,
+        "startUnix": 1796303764.0619986,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 173.16853737831116,
+        "endUnix": 1796303786.1685374,
+        "fromTask": "bowtie2-19.to-merge-11",
+        "hashedUnix": 1796303786.164999,
+        "ok": true,
+        "requestUnix": 1796303786.1644108,
+        "srcNode": "cse-lambda1",
+        "start": 173.1672601699829,
+        "startUnix": 1796303786.1672602,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 176.71753978729248,
+        "endUnix": 1796303789.7175398,
+        "fromTask": "bowtie2-7.to-merge-11",
+        "hashedUnix": 1796303789.7139413,
+        "ok": true,
+        "requestUnix": 1796303789.7136345,
+        "srcNode": "cse-lambda1",
+        "start": 176.7161681652069,
+        "startUnix": 1796303789.7161682,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 241.92794513702393,
+        "endUnix": 1796303854.9279451,
+        "fromTask": "bowtie2-10.to-merge-11",
+        "hashedUnix": 1796303854.924531,
+        "ok": true,
+        "requestUnix": 1796303854.9238849,
+        "srcNode": "cse-lambda1",
+        "start": 241.927006483078,
+        "startUnix": 1796303854.9270065,
+        "toTask": "merge-11"
+      }
+    ],
+    "completionTime": "2026-12-03T13:17:51.126998824Z",
+    "makespan": 256,
+    "message": "",
+    "phase": "Succeeded",
+    "predictedNetworkFlows": [
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 1.6061223464399577,
+        "fromTask": "bowtie2-build-15",
+        "srcNode": "cse-isha",
+        "start": 1.588,
+        "toTask": "bowtie2-19"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 1.6151835196599365,
+        "fromTask": "bowtie2-build-15",
+        "srcNode": "cse-isha",
+        "start": 1.588,
+        "toTask": "bowtie2-7"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 1.622734497343252,
+        "fromTask": "bowtie2-build-15",
+        "srcNode": "cse-isha",
+        "start": 1.588,
+        "toTask": "bowtie2-10"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 1.6295303772582361,
+        "fromTask": "bowtie2-build-15",
+        "srcNode": "cse-isha",
+        "start": 1.588,
+        "toTask": "bowtie2-14"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 1.6358480285866102,
+        "fromTask": "bowtie2-build-15",
+        "srcNode": "cse-isha",
+        "start": 1.588,
+        "toTask": "bowtie2-17"
+      },
+      {
+        "dataSize": 2131641,
+        "dstNode": "cse-lambda1",
+        "end": 1.641825885919235,
+        "fromTask": "bowtie2-build-15",
+        "srcNode": "cse-isha",
+        "start": 1.588,
+        "toTask": "bowtie2-20"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 172.8325007264957,
+        "fromTask": "bowtie2-7",
+        "srcNode": "cse-lambda1",
+        "start": 172.83249999999998,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 169.46500072649573,
+        "fromTask": "bowtie2-19",
+        "srcNode": "cse-lambda1",
+        "start": 169.465,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 116.14625072649574,
+        "fromTask": "bowtie2-14",
+        "srcNode": "cse-lambda1",
+        "start": 116.14625000000001,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 125.23375072649573,
+        "fromTask": "bowtie2-20",
+        "srcNode": "cse-lambda1",
+        "start": 125.23375,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 237.7510007264957,
+        "fromTask": "bowtie2-10",
+        "srcNode": "cse-lambda1",
+        "start": 237.75099999999998,
+        "toTask": "merge-11"
+      },
+      {
+        "dataSize": 85,
+        "dstNode": "cse-isha",
+        "end": 147.86125072649574,
+        "fromTask": "bowtie2-17",
+        "srcNode": "cse-lambda1",
+        "start": 147.86125,
+        "toTask": "merge-11"
+      }
+    ],
+    "predictedTasks": [
+      {
+        "estEnd": 104.94025,
+        "estStart": 0,
+        "name": "fasterq-dump-2",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 176.554,
+        "estStart": 0,
+        "name": "fasterq-dump-3",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 161.99575,
+        "estStart": 0,
+        "name": "fasterq-dump-4",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 99.3195,
+        "estStart": 0,
+        "name": "fasterq-dump-5",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 155.155,
+        "estStart": 0,
+        "name": "fasterq-dump-8",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 224.21675,
+        "estStart": 0,
+        "name": "fasterq-dump-9",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 230.31,
+        "estStart": 0,
+        "name": "fasterq-dump-13",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 1.588,
+        "estStart": 0,
+        "name": "bowtie2-build-15",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 192.77175,
+        "estStart": 176.554,
+        "name": "bowtie2-16",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 209.871,
+        "estStart": 0,
+        "name": "fasterq-dump-18",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 169.465,
+        "estStart": 155.155,
+        "name": "bowtie2-19",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 113.11975,
+        "estStart": 0,
+        "name": "fasterq-dump-21",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 135.97075,
+        "estStart": 0,
+        "name": "fasterq-dump-22",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 251.43575,
+        "estStart": 230.31,
+        "name": "bowtie2-1",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 107.29525000000001,
+        "estStart": 99.3195,
+        "name": "bowtie2-6",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 172.83249999999998,
+        "estStart": 161.99575,
+        "name": "bowtie2-7",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 237.75099999999998,
+        "estStart": 224.21675,
+        "name": "bowtie2-10",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 226.7855,
+        "estStart": 209.871,
+        "name": "bowtie2-12",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 116.14625000000001,
+        "estStart": 104.94025,
+        "name": "bowtie2-14",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 147.86125,
+        "estStart": 135.97075,
+        "name": "bowtie2-17",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 125.23375,
+        "estStart": 113.11975,
+        "name": "bowtie2-20",
+        "node": "cse-lambda1"
+      },
+      {
+        "estEnd": 251.46450000000002,
+        "estStart": 251.43575,
+        "name": "merge-11",
+        "node": "cse-isha"
+      }
+    ],
+    "scheduling": {
+      "requested": "random",
+      "used": "random"
+    },
+    "startTime": "2026-12-03T13:13:33.862201581Z",
+    "tasks": [
+      {
+        "completionTime": "2026-12-03T13:16:17Z",
+        "computeSeconds": 162.28046011924744,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.5423390865325928,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-4",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-4",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:16:17.653988599Z",
+        "taskStartTime": "2026-12-03T13:13:34.814465761Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:17:23Z",
+        "computeSeconds": 16.91484522819519,
+        "createdTime": "2026-12-03T13:17:06Z",
+        "handoffSeconds": 0.001986265182495117,
+        "inputReadSeconds": 0.15044212341308594,
+        "inputs": [
+          {
+            "bytes": 352037852,
+            "installedTime": "2026-12-03T13:17:05.725329637Z",
+            "installedUnix": 1796303825.7253296,
+            "object": "fasterq-dump-18.to-bowtie2-12",
+            "producer": "fasterq-dump-18",
+            "receiveStartUnix": 1796303825.0485601,
+            "source": "local"
+          },
+          {
+            "bytes": 2131641,
+            "installedTime": "2026-12-03T13:13:36.520304918Z",
+            "installedUnix": 1796303616.520305,
+            "object": "bowtie2-build-15.to-bowtie2-12",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.5117838,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:17:05.725329637Z",
+        "name": "bowtie2-12",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-12",
+        "startTime": "2026-12-03T13:17:06Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:17:23.782496452Z",
+        "taskStartTime": "2026-12-03T13:17:06.712565898Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:15:28Z",
+        "computeSeconds": 113.28879451751709,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.2867276668548584,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-21",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-21",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:15:28.181449413Z",
+        "taskStartTime": "2026-12-03T13:13:34.593563556Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:15:32Z",
+        "computeSeconds": 11.213981628417969,
+        "createdTime": "2026-12-03T13:15:20Z",
+        "handoffSeconds": 0.0010862350463867188,
+        "inputReadSeconds": 0.06603217124938965,
+        "inputs": [
+          {
+            "bytes": 2131641,
+            "fromNode": "cse-isha",
+            "installedTime": "2026-12-03T13:13:36.494410991Z",
+            "installedUnix": 1796303616.494411,
+            "object": "bowtie2-build-15.to-bowtie2-14",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.474183,
+            "source": "remote"
+          },
+          {
+            "bytes": 138652512,
+            "installedTime": "2026-12-03T13:15:19.809487819Z",
+            "installedUnix": 1796303719.8094878,
+            "object": "fasterq-dump-2.to-bowtie2-14",
+            "producer": "fasterq-dump-2",
+            "receiveStartUnix": 1796303719.6379235,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:15:19.809487819Z",
+        "name": "bowtie2-14",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-14",
+        "startTime": "2026-12-03T13:15:20Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:15:32.03023386Z",
+        "taskStartTime": "2026-12-03T13:15:20.746305227Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:17:34Z",
+        "computeSeconds": 13.550010204315186,
+        "createdTime": "2026-12-03T13:17:20Z",
+        "handoffSeconds": 0.0014336109161376953,
+        "inputReadSeconds": 0.13912630081176758,
+        "inputs": [
+          {
+            "bytes": 2131641,
+            "fromNode": "cse-isha",
+            "installedTime": "2026-12-03T13:13:36.422434091Z",
+            "installedUnix": 1796303616.422434,
+            "object": "bowtie2-build-15.to-bowtie2-10",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.4040554,
+            "source": "remote"
+          },
+          {
+            "bytes": 367380872,
+            "installedTime": "2026-12-03T13:17:20.166955709Z",
+            "installedUnix": 1796303840.1669557,
+            "object": "fasterq-dump-9.to-bowtie2-10",
+            "producer": "fasterq-dump-9",
+            "receiveStartUnix": 1796303839.717848,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:17:20.166955709Z",
+        "name": "bowtie2-10",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-10",
+        "startTime": "2026-12-03T13:17:20Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:17:34.924325466Z",
+        "taskStartTime": "2026-12-03T13:17:21.23108983Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:13:36Z",
+        "computeSeconds": 1.5962421894073486,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.18881821632385254,
+        "inputReadSeconds": 0,
+        "name": "bowtie2-build-15",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-build-15",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:13:36.522679805Z",
+        "taskStartTime": "2026-12-03T13:13:34.735664844Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:15:19Z",
+        "computeSeconds": 105.08145022392273,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.23143649101257324,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-2",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-2",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:15:19.820341825Z",
+        "taskStartTime": "2026-12-03T13:13:34.496976613Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:16:29Z",
+        "computeSeconds": 10.8498694896698,
+        "createdTime": "2026-12-03T13:16:18Z",
+        "handoffSeconds": 0.002006053924560547,
+        "inputReadSeconds": 0.11773109436035156,
+        "inputs": [
+          {
+            "bytes": 2131641,
+            "fromNode": "cse-isha",
+            "installedTime": "2026-12-03T13:13:36.374541759Z",
+            "installedUnix": 1796303616.3745418,
+            "object": "bowtie2-build-15.to-bowtie2-7",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.35585,
+            "source": "remote"
+          },
+          {
+            "bytes": 323012352,
+            "installedTime": "2026-12-03T13:16:17.636956691Z",
+            "installedUnix": 1796303777.6369567,
+            "object": "fasterq-dump-4.to-bowtie2-7",
+            "producer": "fasterq-dump-4",
+            "receiveStartUnix": 1796303777.2265916,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:16:17.636956691Z",
+        "name": "bowtie2-7",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-7",
+        "startTime": "2026-12-03T13:16:18Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:16:29.714016199Z",
+        "taskStartTime": "2026-12-03T13:16:18.741861581Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:16:26Z",
+        "computeSeconds": 14.310275554656982,
+        "createdTime": "2026-12-03T13:16:11Z",
+        "handoffSeconds": 0.0015616416931152344,
+        "inputReadSeconds": 0.11680030822753906,
+        "inputs": [
+          {
+            "bytes": 244999592,
+            "installedTime": "2026-12-03T13:16:10.713648796Z",
+            "installedUnix": 1796303770.7136488,
+            "object": "fasterq-dump-8.to-bowtie2-19",
+            "producer": "fasterq-dump-8",
+            "receiveStartUnix": 1796303770.4094799,
+            "source": "local"
+          },
+          {
+            "bytes": 2131641,
+            "fromNode": "cse-isha",
+            "installedTime": "2026-12-03T13:13:36.531222343Z",
+            "installedUnix": 1796303616.5312223,
+            "object": "bowtie2-build-15.to-bowtie2-19",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.5086944,
+            "source": "remote"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:16:10.713648796Z",
+        "name": "bowtie2-19",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-19",
+        "startTime": "2026-12-03T13:16:11Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:16:26.165173292Z",
+        "taskStartTime": "2026-12-03T13:16:11.733694553Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:15:23Z",
+        "computeSeconds": 7.983238697052002,
+        "createdTime": "2026-12-03T13:15:15Z",
+        "handoffSeconds": 0.002574920654296875,
+        "inputReadSeconds": 0.05332612991333008,
+        "inputs": [
+          {
+            "bytes": 2131641,
+            "installedTime": "2026-12-03T13:13:36.367748975Z",
+            "installedUnix": 1796303616.367749,
+            "object": "bowtie2-build-15.to-bowtie2-6",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.356602,
+            "source": "local"
+          },
+          {
+            "bytes": 123852900,
+            "installedTime": "2026-12-03T13:15:14.706445455Z",
+            "installedUnix": 1796303714.7064455,
+            "object": "fasterq-dump-5.to-bowtie2-6",
+            "producer": "fasterq-dump-5",
+            "receiveStartUnix": 1796303714.4548979,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:15:14.706445455Z",
+        "name": "bowtie2-6",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-6",
+        "startTime": "2026-12-03T13:15:15Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:15:23.738716363Z",
+        "taskStartTime": "2026-12-03T13:15:15.69625926Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:16:49Z",
+        "computeSeconds": 16.232788562774658,
+        "createdTime": "2026-12-03T13:16:32Z",
+        "handoffSeconds": 0.002185821533203125,
+        "inputReadSeconds": 0.11494588851928711,
+        "inputs": [
+          {
+            "bytes": 2131641,
+            "installedTime": "2026-12-03T13:13:36.479127645Z",
+            "installedUnix": 1796303616.4791276,
+            "object": "bowtie2-build-15.to-bowtie2-16",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.475427,
+            "source": "local"
+          },
+          {
+            "bytes": 290982872,
+            "installedTime": "2026-12-03T13:16:32.338582992Z",
+            "installedUnix": 1796303792.338583,
+            "object": "fasterq-dump-3.to-bowtie2-16",
+            "producer": "fasterq-dump-3",
+            "receiveStartUnix": 1796303791.8411546,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:16:32.338582992Z",
+        "name": "bowtie2-16",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-16",
+        "startTime": "2026-12-03T13:16:32Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:16:49.535057306Z",
+        "taskStartTime": "2026-12-03T13:16:33.182254314Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:17:20Z",
+        "computeSeconds": 224.54013586044312,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.6071369647979736,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-9",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-9",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:17:20.184590101Z",
+        "taskStartTime": "2026-12-03T13:13:35.020219326Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:16:04Z",
+        "computeSeconds": 11.890767812728882,
+        "createdTime": "2026-12-03T13:15:51Z",
+        "handoffSeconds": 0.001538991928100586,
+        "inputReadSeconds": 0.10703921318054199,
+        "inputs": [
+          {
+            "bytes": 209445892,
+            "installedTime": "2026-12-03T13:15:51.230885982Z",
+            "installedUnix": 1796303751.230886,
+            "object": "fasterq-dump-22.to-bowtie2-17",
+            "producer": "fasterq-dump-22",
+            "receiveStartUnix": 1796303750.976433,
+            "source": "local"
+          },
+          {
+            "bytes": 2131641,
+            "fromNode": "cse-isha",
+            "installedTime": "2026-12-03T13:13:36.5172894Z",
+            "installedUnix": 1796303616.5172894,
+            "object": "bowtie2-build-15.to-bowtie2-17",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.4947205,
+            "source": "remote"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:15:51.230885982Z",
+        "name": "bowtie2-17",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-17",
+        "startTime": "2026-12-03T13:15:51Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:16:04.057379245Z",
+        "taskStartTime": "2026-12-03T13:15:52.055724859Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:17:48Z",
+        "computeSeconds": 21.126086473464966,
+        "createdTime": "2026-12-03T13:17:26Z",
+        "handoffSeconds": 0.0014519691467285156,
+        "inputReadSeconds": 0.18894124031066895,
+        "inputs": [
+          {
+            "bytes": 446289352,
+            "installedTime": "2026-12-03T13:17:26.371301651Z",
+            "installedUnix": 1796303846.3713017,
+            "object": "fasterq-dump-13.to-bowtie2-1",
+            "producer": "fasterq-dump-13",
+            "receiveStartUnix": 1796303845.53305,
+            "source": "local"
+          },
+          {
+            "bytes": 2131641,
+            "installedTime": "2026-12-03T13:13:36.423544168Z",
+            "installedUnix": 1796303616.4235442,
+            "object": "bowtie2-build-15.to-bowtie2-1",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.4123626,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:17:26.371301651Z",
+        "name": "bowtie2-1",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-1",
+        "startTime": "2026-12-03T13:17:26Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:17:48.52626729Z",
+        "taskStartTime": "2026-12-03T13:17:27.20705223Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:16:32Z",
+        "computeSeconds": 176.85033082962036,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.6538987159729004,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-3",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-3",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:16:32.37625575Z",
+        "taskStartTime": "2026-12-03T13:13:34.834906816Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:17:49Z",
+        "computeSeconds": 0.02884078025817871,
+        "createdTime": "2026-12-03T13:17:48Z",
+        "handoffSeconds": 0.0018608570098876953,
+        "inputReadSeconds": 0.00023698806762695312,
+        "inputs": [
+          {
+            "bytes": 85,
+            "fromNode": "cse-lambda1",
+            "installedTime": "2026-12-03T13:16:29.714401245Z",
+            "installedUnix": 1796303789.7144012,
+            "object": "bowtie2-7.to-merge-11",
+            "producer": "bowtie2-7",
+            "receiveStartUnix": 1796303789.713811,
+            "source": "remote"
+          },
+          {
+            "bytes": 85,
+            "fromNode": "cse-lambda1",
+            "installedTime": "2026-12-03T13:16:26.165437698Z",
+            "installedUnix": 1796303786.1654377,
+            "object": "bowtie2-19.to-merge-11",
+            "producer": "bowtie2-19",
+            "receiveStartUnix": 1796303786.164853,
+            "source": "remote"
+          },
+          {
+            "bytes": 85,
+            "fromNode": "cse-lambda1",
+            "installedTime": "2026-12-03T13:15:32.033649921Z",
+            "installedUnix": 1796303732.03365,
+            "object": "bowtie2-14.to-merge-11",
+            "producer": "bowtie2-14",
+            "receiveStartUnix": 1796303732.0330007,
+            "source": "remote"
+          },
+          {
+            "bytes": 85,
+            "installedTime": "2026-12-03T13:17:48.525278568Z",
+            "installedUnix": 1796303868.5252786,
+            "object": "bowtie2-1.to-merge-11",
+            "producer": "bowtie2-1",
+            "receiveStartUnix": 1796303868.524962,
+            "source": "local"
+          },
+          {
+            "bytes": 85,
+            "fromNode": "cse-lambda1",
+            "installedTime": "2026-12-03T13:15:41.192627906Z",
+            "installedUnix": 1796303741.192628,
+            "object": "bowtie2-20.to-merge-11",
+            "producer": "bowtie2-20",
+            "receiveStartUnix": 1796303741.19056,
+            "source": "remote"
+          },
+          {
+            "bytes": 84,
+            "installedTime": "2026-12-03T13:15:23.73689723Z",
+            "installedUnix": 1796303723.7368972,
+            "object": "bowtie2-6.to-merge-11",
+            "producer": "bowtie2-6",
+            "receiveStartUnix": 1796303723.7363114,
+            "source": "local"
+          },
+          {
+            "bytes": 85,
+            "installedTime": "2026-12-03T13:17:23.781506776Z",
+            "installedUnix": 1796303843.7815068,
+            "object": "bowtie2-12.to-merge-11",
+            "producer": "bowtie2-12",
+            "receiveStartUnix": 1796303843.7809064,
+            "source": "local"
+          },
+          {
+            "bytes": 85,
+            "fromNode": "cse-lambda1",
+            "installedTime": "2026-12-03T13:17:34.924851417Z",
+            "installedUnix": 1796303854.9248514,
+            "object": "bowtie2-10.to-merge-11",
+            "producer": "bowtie2-10",
+            "receiveStartUnix": 1796303854.924547,
+            "source": "remote"
+          },
+          {
+            "bytes": 85,
+            "installedTime": "2026-12-03T13:16:49.534043073Z",
+            "installedUnix": 1796303809.534043,
+            "object": "bowtie2-16.to-merge-11",
+            "producer": "bowtie2-16",
+            "receiveStartUnix": 1796303809.5334413,
+            "source": "local"
+          },
+          {
+            "bytes": 85,
+            "fromNode": "cse-lambda1",
+            "installedTime": "2026-12-03T13:16:04.060354232Z",
+            "installedUnix": 1796303764.0603542,
+            "object": "bowtie2-17.to-merge-11",
+            "producer": "bowtie2-17",
+            "receiveStartUnix": 1796303764.0597546,
+            "source": "remote"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:17:48.525278568Z",
+        "name": "merge-11",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-merge-11",
+        "startTime": "2026-12-03T13:17:48Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:17:49.221549034Z",
+        "taskStartTime": "2026-12-03T13:17:49.187748432Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:17:05Z",
+        "computeSeconds": 210.2224314212799,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.8658173084259033,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-18",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-18",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:17:05.767956018Z",
+        "taskStartTime": "2026-12-03T13:13:34.637712955Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:16:10Z",
+        "computeSeconds": 155.38709831237793,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.40578722953796387,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-8",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-8",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:16:10.730461597Z",
+        "taskStartTime": "2026-12-03T13:13:34.921175241Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:15:41Z",
+        "computeSeconds": 12.114262342453003,
+        "createdTime": "2026-12-03T13:15:28Z",
+        "handoffSeconds": 0.001539468765258789,
+        "inputReadSeconds": 0.09067869186401367,
+        "inputs": [
+          {
+            "bytes": 172893572,
+            "installedTime": "2026-12-03T13:15:28.16827178Z",
+            "installedUnix": 1796303728.1682718,
+            "object": "fasterq-dump-21.to-bowtie2-20",
+            "producer": "fasterq-dump-21",
+            "receiveStartUnix": 1796303727.9567382,
+            "source": "local"
+          },
+          {
+            "bytes": 2131641,
+            "fromNode": "cse-isha",
+            "installedTime": "2026-12-03T13:13:36.478193998Z",
+            "installedUnix": 1796303616.478194,
+            "object": "bowtie2-build-15.to-bowtie2-20",
+            "producer": "bowtie2-build-15",
+            "receiveStartUnix": 1796303616.4579587,
+            "source": "remote"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T13:15:28.16827178Z",
+        "name": "bowtie2-20",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-bowtie2-20",
+        "startTime": "2026-12-03T13:15:28Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:15:41.190250635Z",
+        "taskStartTime": "2026-12-03T13:15:28.980846643Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:15:14Z",
+        "computeSeconds": 99.45365309715271,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.3191640377044678,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-5",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-5",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:15:14.725513458Z",
+        "taskStartTime": "2026-12-03T13:13:34.934384822Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:15:51Z",
+        "computeSeconds": 136.17758417129517,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 0.33849382400512695,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-22",
+        "node": "cse-lambda1",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-22",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:15:51.247660398Z",
+        "taskStartTime": "2026-12-03T13:13:34.715738534Z"
+      },
+      {
+        "completionTime": "2026-12-03T13:17:26Z",
+        "computeSeconds": 230.7462089061737,
+        "createdTime": "2026-12-03T13:13:33Z",
+        "handoffSeconds": 1.0773892402648926,
+        "inputReadSeconds": 0,
+        "name": "fasterq-dump-13",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "srasearch-10a-cpop-c8-sleep-546806-run-6whvt-fasterq-dump-13",
+        "startTime": "2026-12-03T13:13:33Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T13:17:26.423523426Z",
+        "taskStartTime": "2026-12-03T13:13:34.548294067Z"
+      }
+    ]
+  }
+}

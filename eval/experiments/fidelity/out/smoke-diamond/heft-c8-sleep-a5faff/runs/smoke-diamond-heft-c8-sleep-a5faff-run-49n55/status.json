@@ -1,0 +1,430 @@
+{
+  "apiVersion": "wl.io/v1",
+  "kind": "ODAG",
+  "metadata": {
+    "creationTimestamp": "2026-12-03T08:40:54Z",
+    "generateName": "smoke-diamond-heft-c8-sleep-a5faff-run-",
+    "generation": 1,
+    "labels": {
+      "wl.io/run": "10",
+      "wl.io/template": "smoke-diamond-heft-c8-sleep-a5faff"
+    },
+    "name": "smoke-diamond-heft-c8-sleep-a5faff-run-49n55",
+    "namespace": "wl-runs",
+    "resourceVersion": "13779924",
+    "uid": "fac022f1-f45b-4b5e-b722-676d4859c431"
+  },
+  "spec": {
+    "scheduler": "random",
+    "schedulerConfig": {
+      "enactOrder": "order",
+      "nodeOrder": {
+        "cse-isha": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "spreadEpsilon": 0
+    },
+    "tasks": [
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "2.0"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": ""
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-b:10000000,to-c:20000000"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "name": "a",
+        "outputs": [
+          {
+            "dataSize": "10000000",
+            "name": "to-b"
+          },
+          {
+            "dataSize": "20000000",
+            "name": "to-c"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "570Mi"
+        },
+        "runtime": 2,
+        "runtimeProfile": {
+          "cse-isha": 2,
+          "cse-lambda1": 2
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [
+          "a"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "4.0"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "a.to-b"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-d:5000000"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-b",
+            "producer": "a"
+          }
+        ],
+        "name": "b",
+        "outputs": [
+          {
+            "dataSize": "5000000",
+            "name": "to-d"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "541Mi"
+        },
+        "runtime": 4,
+        "runtimeProfile": {
+          "cse-isha": 4,
+          "cse-lambda1": 4
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [
+          "a"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "3.0"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "a.to-c"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": "to-d:5000000"
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-c",
+            "producer": "a"
+          }
+        ],
+        "name": "c",
+        "outputs": [
+          {
+            "dataSize": "5000000",
+            "name": "to-d"
+          }
+        ],
+        "resources": {
+          "cpu": "1",
+          "memory": "560Mi"
+        },
+        "runtime": 3,
+        "runtimeProfile": {
+          "cse-isha": 3,
+          "cse-lambda1": 3
+        }
+      },
+      {
+        "command": [
+          "python",
+          "task.py"
+        ],
+        "constraints": {
+          "nodeNames": [
+            "cse-isha"
+          ]
+        },
+        "dependencies": [
+          "b",
+          "c"
+        ],
+        "env": [
+          {
+            "name": "FID_MODE",
+            "value": "sleep"
+          },
+          {
+            "name": "FID_SECONDS",
+            "value": "1.0"
+          },
+          {
+            "name": "FID_SPEED",
+            "value": "cse-lambda1=1.0,cse-isha=1.0"
+          },
+          {
+            "name": "FID_HASH_RATE",
+            "value": "0.0"
+          },
+          {
+            "name": "FID_INPUTS",
+            "value": "b.to-d,c.to-d"
+          },
+          {
+            "name": "FID_OUTPUTS",
+            "value": ""
+          }
+        ],
+        "image": "cse-lambda1:5000/wl-fidelity-task:latest",
+        "inputs": [
+          {
+            "object": "to-d",
+            "producer": "b"
+          },
+          {
+            "object": "to-d",
+            "producer": "c"
+          }
+        ],
+        "name": "d",
+        "resources": {
+          "cpu": "1",
+          "memory": "532Mi"
+        },
+        "runtime": 1,
+        "runtimeProfile": {
+          "cse-isha": 1,
+          "cse-lambda1": 1
+        }
+      }
+    ]
+  },
+  "status": {
+    "completionTime": "2026-12-03T08:41:05.578303819Z",
+    "makespan": 9,
+    "message": "",
+    "phase": "Succeeded",
+    "predictedNetworkFlows": [],
+    "predictedTasks": [
+      {
+        "estEnd": 2,
+        "estStart": 0,
+        "name": "a",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 6,
+        "estStart": 2,
+        "name": "b",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 5,
+        "estStart": 2,
+        "name": "c",
+        "node": "cse-isha"
+      },
+      {
+        "estEnd": 7,
+        "estStart": 6,
+        "name": "d",
+        "node": "cse-isha"
+      }
+    ],
+    "scheduling": {
+      "requested": "random",
+      "used": "random"
+    },
+    "startTime": "2026-12-03T08:40:54.621258797Z",
+    "tasks": [
+      {
+        "completionTime": "2026-12-03T08:41:03Z",
+        "computeSeconds": 1.0001366138458252,
+        "createdTime": "2026-12-03T08:41:02Z",
+        "handoffSeconds": 0.0031654834747314453,
+        "inputReadSeconds": 0.0050508975982666016,
+        "inputs": [
+          {
+            "bytes": 5000000,
+            "installedTime": "2026-12-03T08:41:02.235600471Z",
+            "installedUnix": 1796287262.2356005,
+            "object": "b.to-d",
+            "producer": "b",
+            "receiveStartUnix": 1796287262.2132254,
+            "source": "local"
+          },
+          {
+            "bytes": 5000000,
+            "installedTime": "2026-12-03T08:41:01.334848403Z",
+            "installedUnix": 1796287261.3348484,
+            "object": "c.to-d",
+            "producer": "c",
+            "receiveStartUnix": 1796287261.3122473,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T08:41:02.235600471Z",
+        "name": "d",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "smoke-diamond-heft-c8-sleep-a5faff-run-49n55-d",
+        "startTime": "2026-12-03T08:41:02Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T08:41:03.944351434Z",
+        "taskStartTime": "2026-12-03T08:41:02.933250188Z"
+      },
+      {
+        "completionTime": "2026-12-03T08:41:01Z",
+        "computeSeconds": 3.0094218254089355,
+        "createdTime": "2026-12-03T08:40:57Z",
+        "handoffSeconds": 0.026665687561035156,
+        "inputReadSeconds": 0.009830236434936523,
+        "inputs": [
+          {
+            "bytes": 20000000,
+            "installedTime": "2026-12-03T08:40:57.398736476Z",
+            "installedUnix": 1796287257.3987365,
+            "object": "a.to-c",
+            "producer": "a",
+            "receiveStartUnix": 1796287257.325242,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T08:40:57.398736476Z",
+        "name": "c",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "smoke-diamond-heft-c8-sleep-a5faff-run-49n55-c",
+        "startTime": "2026-12-03T08:40:57Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T08:41:01.336114883Z",
+        "taskStartTime": "2026-12-03T08:40:58.287209272Z"
+      },
+      {
+        "completionTime": "2026-12-03T08:41:02Z",
+        "computeSeconds": 4.009058713912964,
+        "createdTime": "2026-12-03T08:40:57Z",
+        "handoffSeconds": 0.026524066925048828,
+        "inputReadSeconds": 0.005085945129394531,
+        "inputs": [
+          {
+            "bytes": 10000000,
+            "installedTime": "2026-12-03T08:40:57.261360883Z",
+            "installedUnix": 1796287257.261361,
+            "object": "a.to-b",
+            "producer": "a",
+            "receiveStartUnix": 1796287257.212735,
+            "source": "local"
+          }
+        ],
+        "inputsReadyTime": "2026-12-03T08:40:57.261360883Z",
+        "name": "b",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "smoke-diamond-heft-c8-sleep-a5faff-run-49n55-b",
+        "startTime": "2026-12-03T08:40:57Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T08:41:02.237195014Z",
+        "taskStartTime": "2026-12-03T08:40:58.193445444Z"
+      },
+      {
+        "completionTime": "2026-12-03T08:40:57Z",
+        "computeSeconds": 2.016248941421509,
+        "createdTime": "2026-12-03T08:40:54Z",
+        "handoffSeconds": 0.19264721870422363,
+        "inputReadSeconds": 0,
+        "name": "a",
+        "node": "cse-isha",
+        "phase": "Succeeded",
+        "podName": "smoke-diamond-heft-c8-sleep-a5faff-run-49n55-a",
+        "startTime": "2026-12-03T08:40:54Z",
+        "startupSeconds": 0,
+        "state": "ComputeDone",
+        "taskCloseTime": "2026-12-03T08:40:57.40335226Z",
+        "taskStartTime": "2026-12-03T08:40:55.19034481Z"
+      }
+    ]
+  }
+}
