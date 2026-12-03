@@ -300,7 +300,9 @@ def to_template(
             "dependencies": [p for p, _, _ in task_inputs],
             "resources": {"cpu": "1", "memory": memory},
             "constraints": {"nodeNames": [machine_for[name]]},
-            "runtime": seconds,
+            # The ODAG CRD types runtime as an integer (the template CRD allows a number, so
+            # templates apply but their runs are rejected); runtimeProfile keeps the exact values.
+            "runtime": max(1, round(seconds)),
             "runtimeProfile": {m: seconds / s for m, s in cfg.speed.items()},
             "env": [
                 {"name": "FID_MODE", "value": cfg.mode},
