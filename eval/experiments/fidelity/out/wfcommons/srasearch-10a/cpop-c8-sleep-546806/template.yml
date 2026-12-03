@@ -1,0 +1,872 @@
+apiVersion: wl.io/v1
+kind: ODAGTemplate
+metadata:
+  name: srasearch-10a-cpop-c8-sleep-546806
+  namespace: wl-runs
+  labels:
+    fidelity/c: '8'
+    fidelity/mode: sleep
+    fidelity/scheduler: cpop
+    fidelity/sec-per-cost: '0.25'
+    fidelity/bytes-per-size: '0.25'
+    fidelity/hash-rate: '0.0'
+  annotations:
+    fidelity/speed: cse-lambda1=1.0,cse-isha=1.0
+spec:
+  scheduler: random
+  schedulerConfig:
+    nodeOrder:
+      cse-isha:
+      - bowtie2-build-15
+      - fasterq-dump-13
+      - fasterq-dump-18
+      - fasterq-dump-3
+      - fasterq-dump-5
+      - bowtie2-6
+      - bowtie2-16
+      - bowtie2-12
+      - bowtie2-1
+      - merge-11
+      cse-lambda1:
+      - fasterq-dump-2
+      - fasterq-dump-21
+      - fasterq-dump-22
+      - fasterq-dump-4
+      - fasterq-dump-8
+      - fasterq-dump-9
+      - bowtie2-14
+      - bowtie2-20
+      - bowtie2-17
+      - bowtie2-19
+      - bowtie2-7
+      - bowtie2-10
+    enactOrder: order
+  profiling:
+    enabled: false
+    runtimeSource: manual
+    bandwidthSource: external
+  retention:
+    data:
+      policy: keepLatest
+      keepRuns: 1
+  tasks:
+  - name: bowtie2-1
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fasterq-dump-13
+    - bowtie2-build-15
+    resources:
+      cpu: '1'
+      memory: 1368Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 21
+    runtimeProfile:
+      cse-lambda1: 21.12575
+      cse-isha: 21.12575
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '21.12575'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fasterq-dump-13.to-bowtie2-1,bowtie2-build-15.to-bowtie2-1
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: fasterq-dump-13
+      object: to-bowtie2-1
+    - producer: bowtie2-build-15
+      object: to-bowtie2-1
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: fasterq-dump-2
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 777Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 105
+    runtimeProfile:
+      cse-lambda1: 104.94025
+      cse-isha: 104.94025
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '104.94025'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-14:138652512
+    outputs:
+    - name: to-bowtie2-14
+      dataSize: '138652512'
+  - name: fasterq-dump-3
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 1068Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 177
+    runtimeProfile:
+      cse-lambda1: 176.554
+      cse-isha: 176.554
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '176.554'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-16:290982872
+    outputs:
+    - name: to-bowtie2-16
+      dataSize: '290982872'
+  - name: fasterq-dump-4
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 1129Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 162
+    runtimeProfile:
+      cse-lambda1: 161.99575
+      cse-isha: 161.99575
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '161.99575'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-7:323012352
+    outputs:
+    - name: to-bowtie2-7
+      dataSize: '323012352'
+  - name: fasterq-dump-5
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 749Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 99
+    runtimeProfile:
+      cse-lambda1: 99.3195
+      cse-isha: 99.3195
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '99.3195'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-6:123852900
+    outputs:
+    - name: to-bowtie2-6
+      dataSize: '123852900'
+  - name: bowtie2-6
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bowtie2-build-15
+    - fasterq-dump-5
+    resources:
+      cpu: '1'
+      memory: 753Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 8
+    runtimeProfile:
+      cse-lambda1: 7.97575
+      cse-isha: 7.97575
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '7.97575'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bowtie2-build-15.to-bowtie2-6,fasterq-dump-5.to-bowtie2-6
+    - name: FID_OUTPUTS
+      value: to-merge-11:84
+    inputs:
+    - producer: bowtie2-build-15
+      object: to-bowtie2-6
+    - producer: fasterq-dump-5
+      object: to-bowtie2-6
+    outputs:
+    - name: to-merge-11
+      dataSize: '84'
+  - name: bowtie2-7
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bowtie2-build-15
+    - fasterq-dump-4
+    resources:
+      cpu: '1'
+      memory: 1133Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 11
+    runtimeProfile:
+      cse-lambda1: 10.83675
+      cse-isha: 10.83675
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.83675'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bowtie2-build-15.to-bowtie2-7,fasterq-dump-4.to-bowtie2-7
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: bowtie2-build-15
+      object: to-bowtie2-7
+    - producer: fasterq-dump-4
+      object: to-bowtie2-7
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: fasterq-dump-8
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 980Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 155
+    runtimeProfile:
+      cse-lambda1: 155.155
+      cse-isha: 155.155
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '155.155'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-19:244999592
+    outputs:
+    - name: to-bowtie2-19
+      dataSize: '244999592'
+  - name: fasterq-dump-9
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 1213Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 224
+    runtimeProfile:
+      cse-lambda1: 224.21675
+      cse-isha: 224.21675
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '224.21675'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-10:367380872
+    outputs:
+    - name: to-bowtie2-10
+      dataSize: '367380872'
+  - name: bowtie2-10
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bowtie2-build-15
+    - fasterq-dump-9
+    resources:
+      cpu: '1'
+      memory: 1217Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 14
+    runtimeProfile:
+      cse-lambda1: 13.53425
+      cse-isha: 13.53425
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '13.53425'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bowtie2-build-15.to-bowtie2-10,fasterq-dump-9.to-bowtie2-10
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: bowtie2-build-15
+      object: to-bowtie2-10
+    - producer: fasterq-dump-9
+      object: to-bowtie2-10
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: merge-11
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bowtie2-7
+    - bowtie2-19
+    - bowtie2-14
+    - bowtie2-1
+    - bowtie2-20
+    - bowtie2-6
+    - bowtie2-12
+    - bowtie2-10
+    - bowtie2-16
+    - bowtie2-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.02875
+      cse-isha: 0.02875
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.02875'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bowtie2-7.to-merge-11,bowtie2-19.to-merge-11,bowtie2-14.to-merge-11,bowtie2-1.to-merge-11,bowtie2-20.to-merge-11,bowtie2-6.to-merge-11,bowtie2-12.to-merge-11,bowtie2-10.to-merge-11,bowtie2-16.to-merge-11,bowtie2-17.to-merge-11
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: bowtie2-7
+      object: to-merge-11
+    - producer: bowtie2-19
+      object: to-merge-11
+    - producer: bowtie2-14
+      object: to-merge-11
+    - producer: bowtie2-1
+      object: to-merge-11
+    - producer: bowtie2-20
+      object: to-merge-11
+    - producer: bowtie2-6
+      object: to-merge-11
+    - producer: bowtie2-12
+      object: to-merge-11
+    - producer: bowtie2-10
+      object: to-merge-11
+    - producer: bowtie2-16
+      object: to-merge-11
+    - producer: bowtie2-17
+      object: to-merge-11
+  - name: bowtie2-12
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fasterq-dump-18
+    - bowtie2-build-15
+    resources:
+      cpu: '1'
+      memory: 1188Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 17
+    runtimeProfile:
+      cse-lambda1: 16.9145
+      cse-isha: 16.9145
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '16.9145'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fasterq-dump-18.to-bowtie2-12,bowtie2-build-15.to-bowtie2-12
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: fasterq-dump-18
+      object: to-bowtie2-12
+    - producer: bowtie2-build-15
+      object: to-bowtie2-12
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: fasterq-dump-13
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 1364Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 230
+    runtimeProfile:
+      cse-lambda1: 230.31
+      cse-isha: 230.31
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '230.31'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-1:446289352
+    outputs:
+    - name: to-bowtie2-1
+      dataSize: '446289352'
+  - name: bowtie2-14
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bowtie2-build-15
+    - fasterq-dump-2
+    resources:
+      cpu: '1'
+      memory: 781Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 11
+    runtimeProfile:
+      cse-lambda1: 11.206
+      cse-isha: 11.206
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '11.206'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bowtie2-build-15.to-bowtie2-14,fasterq-dump-2.to-bowtie2-14
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: bowtie2-build-15
+      object: to-bowtie2-14
+    - producer: fasterq-dump-2
+      object: to-bowtie2-14
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: bowtie2-build-15
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 553Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.588
+      cse-isha: 1.588
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.588'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-7:2131641,to-bowtie2-6:2131641,to-bowtie2-10:2131641,to-bowtie2-1:2131641,to-bowtie2-20:2131641,to-bowtie2-14:2131641,to-bowtie2-16:2131641,to-bowtie2-17:2131641,to-bowtie2-19:2131641,to-bowtie2-12:2131641
+    outputs:
+    - name: to-bowtie2-7
+      dataSize: '2131641'
+    - name: to-bowtie2-6
+      dataSize: '2131641'
+    - name: to-bowtie2-10
+      dataSize: '2131641'
+    - name: to-bowtie2-1
+      dataSize: '2131641'
+    - name: to-bowtie2-20
+      dataSize: '2131641'
+    - name: to-bowtie2-14
+      dataSize: '2131641'
+    - name: to-bowtie2-16
+      dataSize: '2131641'
+    - name: to-bowtie2-17
+      dataSize: '2131641'
+    - name: to-bowtie2-19
+      dataSize: '2131641'
+    - name: to-bowtie2-12
+      dataSize: '2131641'
+  - name: bowtie2-16
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bowtie2-build-15
+    - fasterq-dump-3
+    resources:
+      cpu: '1'
+      memory: 1072Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 16
+    runtimeProfile:
+      cse-lambda1: 16.21775
+      cse-isha: 16.21775
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '16.21775'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bowtie2-build-15.to-bowtie2-16,fasterq-dump-3.to-bowtie2-16
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: bowtie2-build-15
+      object: to-bowtie2-16
+    - producer: fasterq-dump-3
+      object: to-bowtie2-16
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: bowtie2-17
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fasterq-dump-22
+    - bowtie2-build-15
+    resources:
+      cpu: '1'
+      memory: 916Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 11.8905
+      cse-isha: 11.8905
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '11.8905'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fasterq-dump-22.to-bowtie2-17,bowtie2-build-15.to-bowtie2-17
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: fasterq-dump-22
+      object: to-bowtie2-17
+    - producer: bowtie2-build-15
+      object: to-bowtie2-17
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: fasterq-dump-18
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 1184Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 210
+    runtimeProfile:
+      cse-lambda1: 209.871
+      cse-isha: 209.871
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '209.871'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-12:352037852
+    outputs:
+    - name: to-bowtie2-12
+      dataSize: '352037852'
+  - name: bowtie2-19
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fasterq-dump-8
+    - bowtie2-build-15
+    resources:
+      cpu: '1'
+      memory: 984Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 14
+    runtimeProfile:
+      cse-lambda1: 14.31
+      cse-isha: 14.31
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '14.31'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fasterq-dump-8.to-bowtie2-19,bowtie2-build-15.to-bowtie2-19
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: fasterq-dump-8
+      object: to-bowtie2-19
+    - producer: bowtie2-build-15
+      object: to-bowtie2-19
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: bowtie2-20
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fasterq-dump-21
+    - bowtie2-build-15
+    resources:
+      cpu: '1'
+      memory: 846Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 12.114
+      cse-isha: 12.114
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.114'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fasterq-dump-21.to-bowtie2-20,bowtie2-build-15.to-bowtie2-20
+    - name: FID_OUTPUTS
+      value: to-merge-11:85
+    inputs:
+    - producer: fasterq-dump-21
+      object: to-bowtie2-20
+    - producer: bowtie2-build-15
+      object: to-bowtie2-20
+    outputs:
+    - name: to-merge-11
+      dataSize: '85'
+  - name: fasterq-dump-21
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 842Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 113
+    runtimeProfile:
+      cse-lambda1: 113.11975
+      cse-isha: 113.11975
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '113.11975'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-20:172893572
+    outputs:
+    - name: to-bowtie2-20
+      dataSize: '172893572'
+  - name: fasterq-dump-22
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 912Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 136
+    runtimeProfile:
+      cse-lambda1: 135.97075
+      cse-isha: 135.97075
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '135.97075'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bowtie2-17:209445892
+    outputs:
+    - name: to-bowtie2-17
+      dataSize: '209445892'

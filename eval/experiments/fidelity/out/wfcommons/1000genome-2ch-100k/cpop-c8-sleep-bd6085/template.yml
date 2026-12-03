@@ -1,0 +1,2024 @@
+apiVersion: wl.io/v1
+kind: ODAGTemplate
+metadata:
+  name: 1000genome-2ch-100k-cpop-c8-sleep-bd6085
+  namespace: wl-runs
+  labels:
+    fidelity/c: '8'
+    fidelity/mode: sleep
+    fidelity/scheduler: cpop
+    fidelity/sec-per-cost: '1.0'
+    fidelity/bytes-per-size: '1.0'
+    fidelity/hash-rate: '0.0'
+  annotations:
+    fidelity/speed: cse-lambda1=1.0,cse-isha=1.0
+spec:
+  scheduler: random
+  schedulerConfig:
+    nodeOrder:
+      cse-isha:
+      - individuals-11
+      - individuals-13
+      - individuals-19
+      - individuals-2
+      - individuals-28
+      - individuals-34
+      - individuals-40
+      - individuals-45
+      - individuals-42
+      - individuals-35
+      - sifting-52
+      - sifting-1
+      - mutation-overlap-16
+      - mutation-overlap-23
+      - mutation-overlap-26
+      - mutation-overlap-31
+      - mutation-overlap-47
+      - frequency-14
+      - mutation-overlap-22
+      - mutation-overlap-5
+      - individuals-merge-44
+      - frequency-15
+      - frequency-30
+      - frequency-8
+      - frequency-37
+      - frequency-39
+      - frequency-48
+      - frequency-33
+      cse-lambda1:
+      - individuals-18
+      - individuals-21
+      - individuals-24
+      - individuals-27
+      - individuals-43
+      - individuals-49
+      - individuals-6
+      - individuals-9
+      - individuals-7
+      - individuals-25
+      - individuals-merge-17
+      - frequency-29
+      - frequency-3
+      - frequency-32
+      - frequency-4
+      - frequency-41
+      - frequency-46
+      - mutation-overlap-20
+      - mutation-overlap-51
+      - mutation-overlap-50
+      - mutation-overlap-12
+      - mutation-overlap-36
+      - mutation-overlap-38
+      - mutation-overlap-10
+    enactOrder: order
+  profiling:
+    enabled: false
+    runtimeSource: manual
+    bandwidthSource: external
+  retention:
+    data:
+      policy: keepLatest
+      keepRuns: 1
+  tasks:
+  - name: sifting-1
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 525Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.344
+      cse-isha: 0.344
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.344'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-mutation-overlap-51:480587,to-frequency-8:480587,to-frequency-48:480587,to-frequency-33:480587,to-frequency-37:480587,to-mutation-overlap-12:480587,to-mutation-overlap-20:480587,to-mutation-overlap-36:480587,to-mutation-overlap-50:480587,to-frequency-15:480587,to-mutation-overlap-38:480587,to-frequency-30:480587,to-frequency-39:480587,to-mutation-overlap-10:480587
+    outputs:
+    - name: to-mutation-overlap-51
+      dataSize: '480587'
+    - name: to-frequency-8
+      dataSize: '480587'
+    - name: to-frequency-48
+      dataSize: '480587'
+    - name: to-frequency-33
+      dataSize: '480587'
+    - name: to-frequency-37
+      dataSize: '480587'
+    - name: to-mutation-overlap-12
+      dataSize: '480587'
+    - name: to-mutation-overlap-20
+      dataSize: '480587'
+    - name: to-mutation-overlap-36
+      dataSize: '480587'
+    - name: to-mutation-overlap-50
+      dataSize: '480587'
+    - name: to-frequency-15
+      dataSize: '480587'
+    - name: to-mutation-overlap-38
+      dataSize: '480587'
+    - name: to-frequency-30
+      dataSize: '480587'
+    - name: to-frequency-39
+      dataSize: '480587'
+    - name: to-mutation-overlap-10
+      dataSize: '480587'
+  - name: individuals-2
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 55
+    runtimeProfile:
+      cse-lambda1: 55.332
+      cse-isha: 55.332
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '55.332'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:28302
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '28302'
+  - name: frequency-3
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 109
+    runtimeProfile:
+      cse-lambda1: 108.564
+      cse-isha: 108.564
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '108.564'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-frequency-3,individuals-merge-17.to-frequency-3
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-frequency-3
+    - producer: individuals-merge-17
+      object: to-frequency-3
+  - name: frequency-4
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 111
+    runtimeProfile:
+      cse-lambda1: 111.475
+      cse-isha: 111.475
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '111.475'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-frequency-4,individuals-merge-17.to-frequency-4
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-frequency-4
+    - producer: individuals-merge-17
+      object: to-frequency-4
+  - name: mutation-overlap-5
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.957
+      cse-isha: 3.957
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.957'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-mutation-overlap-5,individuals-merge-17.to-mutation-overlap-5
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-mutation-overlap-5
+    - producer: individuals-merge-17
+      object: to-mutation-overlap-5
+  - name: individuals-6
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 53
+    runtimeProfile:
+      cse-lambda1: 52.759
+      cse-isha: 52.759
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '52.759'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28304
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28304'
+  - name: individuals-7
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 51
+    runtimeProfile:
+      cse-lambda1: 51.475
+      cse-isha: 51.475
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '51.475'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:28138
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '28138'
+  - name: frequency-8
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-1
+    - individuals-merge-44
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 99
+    runtimeProfile:
+      cse-lambda1: 99.194
+      cse-isha: 99.194
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '99.194'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-1.to-frequency-8,individuals-merge-44.to-frequency-8
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-1
+      object: to-frequency-8
+    - producer: individuals-merge-44
+      object: to-frequency-8
+  - name: individuals-9
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 51
+    runtimeProfile:
+      cse-lambda1: 51.251
+      cse-isha: 51.251
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '51.251'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28210
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28210'
+  - name: mutation-overlap-10
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 2.579
+      cse-isha: 2.579
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.579'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-mutation-overlap-10,sifting-1.to-mutation-overlap-10
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-mutation-overlap-10
+    - producer: sifting-1
+      object: to-mutation-overlap-10
+  - name: individuals-11
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 54
+    runtimeProfile:
+      cse-lambda1: 53.755
+      cse-isha: 53.755
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '53.755'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:28281
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '28281'
+  - name: mutation-overlap-12
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 4.902
+      cse-isha: 4.902
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.902'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-mutation-overlap-12,sifting-1.to-mutation-overlap-12
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-mutation-overlap-12
+    - producer: sifting-1
+      object: to-mutation-overlap-12
+  - name: individuals-13
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 53
+    runtimeProfile:
+      cse-lambda1: 52.677
+      cse-isha: 52.677
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '52.677'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:28138
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '28138'
+  - name: frequency-14
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 107
+    runtimeProfile:
+      cse-lambda1: 106.522
+      cse-isha: 106.522
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '106.522'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-frequency-14,individuals-merge-17.to-frequency-14
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-frequency-14
+    - producer: individuals-merge-17
+      object: to-frequency-14
+  - name: frequency-15
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 112
+    runtimeProfile:
+      cse-lambda1: 111.687
+      cse-isha: 111.687
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '111.687'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-frequency-15,sifting-1.to-frequency-15
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-frequency-15
+    - producer: sifting-1
+      object: to-frequency-15
+  - name: mutation-overlap-16
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 8
+    runtimeProfile:
+      cse-lambda1: 7.824
+      cse-isha: 7.824
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '7.824'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-mutation-overlap-16,individuals-merge-17.to-mutation-overlap-16
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-mutation-overlap-16
+    - producer: individuals-merge-17
+      object: to-mutation-overlap-16
+  - name: individuals-merge-17
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-19
+    - individuals-49
+    - individuals-34
+    - individuals-27
+    - individuals-21
+    - individuals-9
+    - individuals-45
+    - individuals-6
+    - individuals-40
+    - individuals-18
+    resources:
+      cpu: '1'
+      memory: 514Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 38
+    runtimeProfile:
+      cse-lambda1: 38.206
+      cse-isha: 38.206
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '38.206'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-19.to-individuals-merge-17,individuals-49.to-individuals-merge-17,individuals-34.to-individuals-merge-17,individuals-27.to-individuals-merge-17,individuals-21.to-individuals-merge-17,individuals-9.to-individuals-merge-17,individuals-45.to-individuals-merge-17,individuals-6.to-individuals-merge-17,individuals-40.to-individuals-merge-17,individuals-18.to-individuals-merge-17
+    - name: FID_OUTPUTS
+      value: to-frequency-46:25037,to-frequency-29:25037,to-mutation-overlap-23:25037,to-frequency-32:25037,to-frequency-41:25037,to-mutation-overlap-26:25037,to-mutation-overlap-22:25037,to-frequency-4:25037,to-mutation-overlap-47:25037,to-frequency-14:25037,to-mutation-overlap-31:25037,to-mutation-overlap-16:25037,to-frequency-3:25037,to-mutation-overlap-5:25037
+    inputs:
+    - producer: individuals-19
+      object: to-individuals-merge-17
+    - producer: individuals-49
+      object: to-individuals-merge-17
+    - producer: individuals-34
+      object: to-individuals-merge-17
+    - producer: individuals-27
+      object: to-individuals-merge-17
+    - producer: individuals-21
+      object: to-individuals-merge-17
+    - producer: individuals-9
+      object: to-individuals-merge-17
+    - producer: individuals-45
+      object: to-individuals-merge-17
+    - producer: individuals-6
+      object: to-individuals-merge-17
+    - producer: individuals-40
+      object: to-individuals-merge-17
+    - producer: individuals-18
+      object: to-individuals-merge-17
+    outputs:
+    - name: to-frequency-46
+      dataSize: '25037'
+    - name: to-frequency-29
+      dataSize: '25037'
+    - name: to-mutation-overlap-23
+      dataSize: '25037'
+    - name: to-frequency-32
+      dataSize: '25037'
+    - name: to-frequency-41
+      dataSize: '25037'
+    - name: to-mutation-overlap-26
+      dataSize: '25037'
+    - name: to-mutation-overlap-22
+      dataSize: '25037'
+    - name: to-frequency-4
+      dataSize: '25037'
+    - name: to-mutation-overlap-47
+      dataSize: '25037'
+    - name: to-frequency-14
+      dataSize: '25037'
+    - name: to-mutation-overlap-31
+      dataSize: '25037'
+    - name: to-mutation-overlap-16
+      dataSize: '25037'
+    - name: to-frequency-3
+      dataSize: '25037'
+    - name: to-mutation-overlap-5
+      dataSize: '25037'
+  - name: individuals-18
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 51
+    runtimeProfile:
+      cse-lambda1: 51.066
+      cse-isha: 51.066
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '51.066'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28261
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28261'
+  - name: individuals-19
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 52
+    runtimeProfile:
+      cse-lambda1: 52.255
+      cse-isha: 52.255
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '52.255'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28270
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28270'
+  - name: mutation-overlap-20
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.341
+      cse-isha: 5.341
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.341'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-mutation-overlap-20,sifting-1.to-mutation-overlap-20
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-mutation-overlap-20
+    - producer: sifting-1
+      object: to-mutation-overlap-20
+  - name: individuals-21
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 54
+    runtimeProfile:
+      cse-lambda1: 53.827
+      cse-isha: 53.827
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '53.827'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28266
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28266'
+  - name: mutation-overlap-22
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 4.882
+      cse-isha: 4.882
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.882'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-mutation-overlap-22,individuals-merge-17.to-mutation-overlap-22
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-mutation-overlap-22
+    - producer: individuals-merge-17
+      object: to-mutation-overlap-22
+  - name: mutation-overlap-23
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 4.975
+      cse-isha: 4.975
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.975'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-mutation-overlap-23,individuals-merge-17.to-mutation-overlap-23
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-mutation-overlap-23
+    - producer: individuals-merge-17
+      object: to-mutation-overlap-23
+  - name: individuals-24
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 54
+    runtimeProfile:
+      cse-lambda1: 53.637
+      cse-isha: 53.637
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '53.637'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:28272
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '28272'
+  - name: individuals-25
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 51
+    runtimeProfile:
+      cse-lambda1: 51.309
+      cse-isha: 51.309
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '51.309'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:27615
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '27615'
+  - name: mutation-overlap-26
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.158
+      cse-isha: 5.158
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.158'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-mutation-overlap-26,individuals-merge-17.to-mutation-overlap-26
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-mutation-overlap-26
+    - producer: individuals-merge-17
+      object: to-mutation-overlap-26
+  - name: individuals-27
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 53
+    runtimeProfile:
+      cse-lambda1: 52.859
+      cse-isha: 52.859
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '52.859'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28348
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28348'
+  - name: individuals-28
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 52
+    runtimeProfile:
+      cse-lambda1: 52.127
+      cse-isha: 52.127
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '52.127'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:28244
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '28244'
+  - name: frequency-29
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 110
+    runtimeProfile:
+      cse-lambda1: 110.171
+      cse-isha: 110.171
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '110.171'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-frequency-29,individuals-merge-17.to-frequency-29
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-frequency-29
+    - producer: individuals-merge-17
+      object: to-frequency-29
+  - name: frequency-30
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 109
+    runtimeProfile:
+      cse-lambda1: 108.778
+      cse-isha: 108.778
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '108.778'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-frequency-30,sifting-1.to-frequency-30
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-frequency-30
+    - producer: sifting-1
+      object: to-frequency-30
+  - name: mutation-overlap-31
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 29
+    runtimeProfile:
+      cse-lambda1: 29.216
+      cse-isha: 29.216
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '29.216'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-mutation-overlap-31,individuals-merge-17.to-mutation-overlap-31
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-mutation-overlap-31
+    - producer: individuals-merge-17
+      object: to-mutation-overlap-31
+  - name: frequency-32
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 112
+    runtimeProfile:
+      cse-lambda1: 112.042
+      cse-isha: 112.042
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '112.042'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-frequency-32,individuals-merge-17.to-frequency-32
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-frequency-32
+    - producer: individuals-merge-17
+      object: to-frequency-32
+  - name: frequency-33
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 110
+    runtimeProfile:
+      cse-lambda1: 109.772
+      cse-isha: 109.772
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '109.772'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-frequency-33,sifting-1.to-frequency-33
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-frequency-33
+    - producer: sifting-1
+      object: to-frequency-33
+  - name: individuals-34
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 54
+    runtimeProfile:
+      cse-lambda1: 53.6
+      cse-isha: 53.6
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '53.6'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28281
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28281'
+  - name: individuals-35
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 51
+    runtimeProfile:
+      cse-lambda1: 50.939
+      cse-isha: 50.939
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '50.939'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:28125
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '28125'
+  - name: mutation-overlap-36
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.311
+      cse-isha: 4.311
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.311'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-mutation-overlap-36,sifting-1.to-mutation-overlap-36
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-mutation-overlap-36
+    - producer: sifting-1
+      object: to-mutation-overlap-36
+  - name: frequency-37
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 109
+    runtimeProfile:
+      cse-lambda1: 109.125
+      cse-isha: 109.125
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '109.125'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-frequency-37,sifting-1.to-frequency-37
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-frequency-37
+    - producer: sifting-1
+      object: to-frequency-37
+  - name: mutation-overlap-38
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.777
+      cse-isha: 3.777
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.777'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-mutation-overlap-38,sifting-1.to-mutation-overlap-38
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-mutation-overlap-38
+    - producer: sifting-1
+      object: to-mutation-overlap-38
+  - name: frequency-39
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 109
+    runtimeProfile:
+      cse-lambda1: 108.672
+      cse-isha: 108.672
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '108.672'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-frequency-39,sifting-1.to-frequency-39
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-frequency-39
+    - producer: sifting-1
+      object: to-frequency-39
+  - name: individuals-40
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 52
+    runtimeProfile:
+      cse-lambda1: 52.111
+      cse-isha: 52.111
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '52.111'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28303
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28303'
+  - name: frequency-41
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-52
+    - individuals-merge-17
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 109
+    runtimeProfile:
+      cse-lambda1: 109.436
+      cse-isha: 109.436
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '109.436'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-52.to-frequency-41,individuals-merge-17.to-frequency-41
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-52
+      object: to-frequency-41
+    - producer: individuals-merge-17
+      object: to-frequency-41
+  - name: individuals-42
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 51
+    runtimeProfile:
+      cse-lambda1: 51.199
+      cse-isha: 51.199
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '51.199'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:28128
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '28128'
+  - name: individuals-43
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 53
+    runtimeProfile:
+      cse-lambda1: 52.968
+      cse-isha: 52.968
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '52.968'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-44:27624
+    outputs:
+    - name: to-individuals-merge-44
+      dataSize: '27624'
+  - name: individuals-merge-44
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-13
+    - individuals-28
+    - individuals-11
+    - individuals-42
+    - individuals-24
+    - individuals-35
+    - individuals-43
+    - individuals-2
+    - individuals-25
+    - individuals-7
+    resources:
+      cpu: '1'
+      memory: 514Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 38
+    runtimeProfile:
+      cse-lambda1: 37.667
+      cse-isha: 37.667
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '37.667'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-13.to-individuals-merge-44,individuals-28.to-individuals-merge-44,individuals-11.to-individuals-merge-44,individuals-42.to-individuals-merge-44,individuals-24.to-individuals-merge-44,individuals-35.to-individuals-merge-44,individuals-43.to-individuals-merge-44,individuals-2.to-individuals-merge-44,individuals-25.to-individuals-merge-44,individuals-7.to-individuals-merge-44
+    - name: FID_OUTPUTS
+      value: to-mutation-overlap-36:25055,to-frequency-33:25055,to-frequency-37:25055,to-mutation-overlap-12:25055,to-mutation-overlap-20:25055,to-mutation-overlap-50:25055,to-frequency-15:25055,to-mutation-overlap-38:25055,to-frequency-30:25055,to-frequency-39:25055,to-mutation-overlap-10:25055,to-frequency-48:25055,to-mutation-overlap-51:25055,to-frequency-8:25055
+    inputs:
+    - producer: individuals-13
+      object: to-individuals-merge-44
+    - producer: individuals-28
+      object: to-individuals-merge-44
+    - producer: individuals-11
+      object: to-individuals-merge-44
+    - producer: individuals-42
+      object: to-individuals-merge-44
+    - producer: individuals-24
+      object: to-individuals-merge-44
+    - producer: individuals-35
+      object: to-individuals-merge-44
+    - producer: individuals-43
+      object: to-individuals-merge-44
+    - producer: individuals-2
+      object: to-individuals-merge-44
+    - producer: individuals-25
+      object: to-individuals-merge-44
+    - producer: individuals-7
+      object: to-individuals-merge-44
+    outputs:
+    - name: to-mutation-overlap-36
+      dataSize: '25055'
+    - name: to-frequency-33
+      dataSize: '25055'
+    - name: to-frequency-37
+      dataSize: '25055'
+    - name: to-mutation-overlap-12
+      dataSize: '25055'
+    - name: to-mutation-overlap-20
+      dataSize: '25055'
+    - name: to-mutation-overlap-50
+      dataSize: '25055'
+    - name: to-frequency-15
+      dataSize: '25055'
+    - name: to-mutation-overlap-38
+      dataSize: '25055'
+    - name: to-frequency-30
+      dataSize: '25055'
+    - name: to-frequency-39
+      dataSize: '25055'
+    - name: to-mutation-overlap-10
+      dataSize: '25055'
+    - name: to-frequency-48
+      dataSize: '25055'
+    - name: to-mutation-overlap-51
+      dataSize: '25055'
+    - name: to-frequency-8
+      dataSize: '25055'
+  - name: individuals-45
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 52
+    runtimeProfile:
+      cse-lambda1: 51.545
+      cse-isha: 51.545
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '51.545'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28307
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28307'
+  - name: frequency-46
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-17
+    - sifting-52
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 112
+    runtimeProfile:
+      cse-lambda1: 112.012
+      cse-isha: 112.012
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '112.012'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-17.to-frequency-46,sifting-52.to-frequency-46
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-17
+      object: to-frequency-46
+    - producer: sifting-52
+      object: to-frequency-46
+  - name: mutation-overlap-47
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-17
+    - sifting-52
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 11
+    runtimeProfile:
+      cse-lambda1: 10.799
+      cse-isha: 10.799
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.799'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-17.to-mutation-overlap-47,sifting-52.to-mutation-overlap-47
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-17
+      object: to-mutation-overlap-47
+    - producer: sifting-52
+      object: to-mutation-overlap-47
+  - name: frequency-48
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-1
+    - individuals-merge-44
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 101
+    runtimeProfile:
+      cse-lambda1: 101.256
+      cse-isha: 101.256
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '101.256'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-1.to-frequency-48,individuals-merge-44.to-frequency-48
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-1
+      object: to-frequency-48
+    - producer: individuals-merge-44
+      object: to-frequency-48
+  - name: individuals-49
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 52
+    runtimeProfile:
+      cse-lambda1: 52.409
+      cse-isha: 52.409
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '52.409'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-individuals-merge-17:28232
+    outputs:
+    - name: to-individuals-merge-17
+      dataSize: '28232'
+  - name: mutation-overlap-50
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - individuals-merge-44
+    - sifting-1
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.282
+      cse-isha: 5.282
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.282'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: individuals-merge-44.to-mutation-overlap-50,sifting-1.to-mutation-overlap-50
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: individuals-merge-44
+      object: to-mutation-overlap-50
+    - producer: sifting-1
+      object: to-mutation-overlap-50
+  - name: mutation-overlap-51
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sifting-1
+    - individuals-merge-44
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 34
+    runtimeProfile:
+      cse-lambda1: 33.96
+      cse-isha: 33.96
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '33.96'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sifting-1.to-mutation-overlap-51,individuals-merge-44.to-mutation-overlap-51
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: sifting-1
+      object: to-mutation-overlap-51
+    - producer: individuals-merge-44
+      object: to-mutation-overlap-51
+  - name: sifting-52
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 519Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.309
+      cse-isha: 0.309
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.309'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-frequency-29:231958,to-mutation-overlap-23:231958,to-frequency-46:231958,to-frequency-32:231958,to-frequency-41:231958,to-mutation-overlap-26:231958,to-mutation-overlap-22:231958,to-frequency-4:231958,to-frequency-14:231958,to-mutation-overlap-31:231958,to-mutation-overlap-16:231958,to-frequency-3:231958,to-mutation-overlap-5:231958,to-mutation-overlap-47:231958
+    outputs:
+    - name: to-frequency-29
+      dataSize: '231958'
+    - name: to-mutation-overlap-23
+      dataSize: '231958'
+    - name: to-frequency-46
+      dataSize: '231958'
+    - name: to-frequency-32
+      dataSize: '231958'
+    - name: to-frequency-41
+      dataSize: '231958'
+    - name: to-mutation-overlap-26
+      dataSize: '231958'
+    - name: to-mutation-overlap-22
+      dataSize: '231958'
+    - name: to-frequency-4
+      dataSize: '231958'
+    - name: to-frequency-14
+      dataSize: '231958'
+    - name: to-mutation-overlap-31
+      dataSize: '231958'
+    - name: to-mutation-overlap-16
+      dataSize: '231958'
+    - name: to-frequency-3
+      dataSize: '231958'
+    - name: to-mutation-overlap-5
+      dataSize: '231958'
+    - name: to-mutation-overlap-47
+      dataSize: '231958'

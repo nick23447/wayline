@@ -1,0 +1,5354 @@
+apiVersion: wl.io/v1
+kind: ODAGTemplate
+metadata:
+  name: bwa-small-cpop-c8-sleep-bd6085
+  namespace: wl-runs
+  labels:
+    fidelity/c: '8'
+    fidelity/mode: sleep
+    fidelity/scheduler: cpop
+    fidelity/sec-per-cost: '1.0'
+    fidelity/bytes-per-size: '1.0'
+    fidelity/hash-rate: '0.0'
+  annotations:
+    fidelity/speed: cse-lambda1=1.0,cse-isha=1.0
+spec:
+  scheduler: random
+  schedulerConfig:
+    nodeOrder:
+      cse-isha:
+      - bwa-index-88
+      - bwa-13
+      - bwa-4
+      - bwa-5
+      - bwa-50
+      - bwa-63
+      - bwa-67
+      - bwa-9
+      - bwa-95
+      - bwa-97
+      - bwa-104
+      - bwa-18
+      - bwa-99
+      - bwa-81
+      - bwa-85
+      - bwa-87
+      - bwa-103
+      - bwa-29
+      - bwa-60
+      - bwa-76
+      - bwa-42
+      - bwa-66
+      - bwa-20
+      - bwa-8
+      - bwa-24
+      - bwa-32
+      - bwa-84
+      - bwa-39
+      - bwa-25
+      - bwa-80
+      - bwa-19
+      - bwa-17
+      - bwa-77
+      - bwa-45
+      - bwa-86
+      - bwa-38
+      - bwa-72
+      - bwa-94
+      - bwa-52
+      - bwa-34
+      - bwa-1
+      - bwa-102
+      - bwa-65
+      - bwa-74
+      - bwa-47
+      - bwa-35
+      - bwa-82
+      - bwa-37
+      - bwa-27
+      - bwa-2
+      cse-lambda1:
+      - fastq-reduce-51
+      - bwa-90
+      - bwa-101
+      - bwa-15
+      - bwa-36
+      - bwa-6
+      - bwa-70
+      - bwa-79
+      - bwa-93
+      - bwa-56
+      - bwa-69
+      - bwa-3
+      - bwa-89
+      - bwa-73
+      - bwa-26
+      - bwa-12
+      - bwa-46
+      - bwa-78
+      - bwa-44
+      - bwa-57
+      - bwa-91
+      - bwa-100
+      - bwa-43
+      - bwa-58
+      - bwa-21
+      - bwa-68
+      - bwa-10
+      - bwa-23
+      - bwa-14
+      - bwa-61
+      - bwa-31
+      - bwa-98
+      - bwa-64
+      - bwa-40
+      - bwa-53
+      - bwa-71
+      - bwa-59
+      - bwa-92
+      - bwa-96
+      - bwa-55
+      - bwa-54
+      - bwa-49
+      - bwa-22
+      - bwa-33
+      - bwa-41
+      - bwa-28
+      - bwa-11
+      - bwa-75
+      - bwa-48
+      - bwa-30
+      - bwa-7
+      - bwa-62
+      - cat-83
+      - cat-bwa-16
+    enactOrder: order
+  profiling:
+    enabled: false
+    runtimeSource: manual
+    bandwidthSource: external
+  retention:
+    data:
+      policy: keepLatest
+      keepRuns: 1
+  tasks:
+  - name: bwa-1
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.332741
+      cse-isha: 1.332741
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.332741'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-1,bwa-index-88.to-bwa-1
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-1
+    - producer: bwa-index-88
+      object: to-bwa-1
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-2
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.189763
+      cse-isha: 0.189763
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.189763'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-2,bwa-index-88.to-bwa-2
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-2
+    - producer: bwa-index-88
+      object: to-bwa-2
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-3
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.381147
+      cse-isha: 4.381147
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.381147'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-3,bwa-index-88.to-bwa-3
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-3
+    - producer: bwa-index-88
+      object: to-bwa-3
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-4
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 6
+    runtimeProfile:
+      cse-lambda1: 5.525605
+      cse-isha: 5.525605
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.525605'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-4,bwa-index-88.to-bwa-4
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-4
+    - producer: bwa-index-88
+      object: to-bwa-4
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-5
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 6
+    runtimeProfile:
+      cse-lambda1: 5.839918
+      cse-isha: 5.839918
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.839918'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-5,bwa-index-88.to-bwa-5
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:517
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-5
+    - producer: bwa-index-88
+      object: to-bwa-5
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '517'
+  - name: bwa-6
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 4.865362
+      cse-isha: 4.865362
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.865362'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-6,bwa-index-88.to-bwa-6
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-6
+    - producer: bwa-index-88
+      object: to-bwa-6
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-7
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.202359
+      cse-isha: 0.202359
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.202359'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-7,bwa-index-88.to-bwa-7
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:518
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-7
+    - producer: bwa-index-88
+      object: to-bwa-7
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '518'
+  - name: bwa-8
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.200664
+      cse-isha: 3.200664
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.200664'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-8,bwa-index-88.to-bwa-8
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-8
+    - producer: bwa-index-88
+      object: to-bwa-8
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-9
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 6
+    runtimeProfile:
+      cse-lambda1: 5.641971
+      cse-isha: 5.641971
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.641971'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-9,bwa-index-88.to-bwa-9
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-9
+    - producer: bwa-index-88
+      object: to-bwa-9
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-10
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.066658
+      cse-isha: 3.066658
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.066658'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-10,bwa-index-88.to-bwa-10
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-10
+    - producer: bwa-index-88
+      object: to-bwa-10
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-11
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.765807
+      cse-isha: 0.765807
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.765807'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-11,bwa-index-88.to-bwa-11
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-11
+    - producer: bwa-index-88
+      object: to-bwa-11
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-12
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.081777
+      cse-isha: 4.081777
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.081777'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-12,bwa-index-88.to-bwa-12
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-12
+    - producer: bwa-index-88
+      object: to-bwa-12
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-13
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 10
+    runtimeProfile:
+      cse-lambda1: 10.105237
+      cse-isha: 10.105237
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.105237'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-13,bwa-index-88.to-bwa-13
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-13
+    - producer: bwa-index-88
+      object: to-bwa-13
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-14
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 2.812784
+      cse-isha: 2.812784
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.812784'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-14,fastq-reduce-51.to-bwa-14
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-14
+    - producer: fastq-reduce-51
+      object: to-bwa-14
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-15
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.32424
+      cse-isha: 5.32424
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.32424'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-15,bwa-index-88.to-bwa-15
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-15
+    - producer: bwa-index-88
+      object: to-bwa-15
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: cat-bwa-16
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-11
+    - bwa-80
+    - bwa-37
+    - bwa-64
+    - bwa-48
+    - bwa-40
+    - bwa-70
+    - bwa-60
+    - bwa-55
+    - bwa-58
+    - bwa-53
+    - bwa-90
+    - bwa-82
+    - bwa-10
+    - bwa-12
+    - bwa-43
+    - bwa-33
+    - bwa-98
+    - bwa-97
+    - bwa-35
+    - bwa-32
+    - bwa-2
+    - bwa-6
+    - bwa-52
+    - bwa-67
+    - bwa-92
+    - bwa-45
+    - bwa-63
+    - bwa-8
+    - bwa-31
+    - bwa-27
+    - bwa-3
+    - bwa-22
+    - bwa-101
+    - bwa-91
+    - bwa-39
+    - bwa-77
+    - bwa-93
+    - bwa-26
+    - bwa-74
+    - bwa-47
+    - bwa-61
+    - bwa-87
+    - bwa-17
+    - bwa-81
+    - bwa-23
+    - bwa-20
+    - bwa-103
+    - bwa-18
+    - bwa-99
+    - bwa-95
+    - bwa-69
+    - bwa-49
+    - bwa-65
+    - bwa-94
+    - bwa-73
+    - bwa-54
+    - bwa-36
+    - bwa-50
+    - bwa-41
+    - bwa-85
+    - bwa-24
+    - bwa-78
+    - bwa-66
+    - bwa-46
+    - bwa-86
+    - bwa-89
+    - bwa-72
+    - bwa-76
+    - bwa-14
+    - bwa-15
+    - bwa-28
+    - bwa-71
+    - bwa-100
+    - bwa-30
+    - bwa-44
+    - bwa-1
+    - bwa-9
+    - bwa-4
+    - bwa-56
+    - bwa-42
+    - bwa-38
+    - bwa-13
+    - bwa-29
+    - bwa-34
+    - bwa-102
+    - bwa-57
+    - bwa-19
+    - bwa-79
+    - bwa-62
+    - bwa-7
+    - bwa-104
+    - bwa-96
+    - bwa-75
+    - bwa-59
+    - bwa-25
+    - bwa-68
+    - bwa-21
+    - bwa-84
+    - bwa-5
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.613225
+      cse-isha: 0.613225
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.613225'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-11.to-cat-bwa-16,bwa-80.to-cat-bwa-16,bwa-37.to-cat-bwa-16,bwa-64.to-cat-bwa-16,bwa-48.to-cat-bwa-16,bwa-40.to-cat-bwa-16,bwa-70.to-cat-bwa-16,bwa-60.to-cat-bwa-16,bwa-55.to-cat-bwa-16,bwa-58.to-cat-bwa-16,bwa-53.to-cat-bwa-16,bwa-90.to-cat-bwa-16,bwa-82.to-cat-bwa-16,bwa-10.to-cat-bwa-16,bwa-12.to-cat-bwa-16,bwa-43.to-cat-bwa-16,bwa-33.to-cat-bwa-16,bwa-98.to-cat-bwa-16,bwa-97.to-cat-bwa-16,bwa-35.to-cat-bwa-16,bwa-32.to-cat-bwa-16,bwa-2.to-cat-bwa-16,bwa-6.to-cat-bwa-16,bwa-52.to-cat-bwa-16,bwa-67.to-cat-bwa-16,bwa-92.to-cat-bwa-16,bwa-45.to-cat-bwa-16,bwa-63.to-cat-bwa-16,bwa-8.to-cat-bwa-16,bwa-31.to-cat-bwa-16,bwa-27.to-cat-bwa-16,bwa-3.to-cat-bwa-16,bwa-22.to-cat-bwa-16,bwa-101.to-cat-bwa-16,bwa-91.to-cat-bwa-16,bwa-39.to-cat-bwa-16,bwa-77.to-cat-bwa-16,bwa-93.to-cat-bwa-16,bwa-26.to-cat-bwa-16,bwa-74.to-cat-bwa-16,bwa-47.to-cat-bwa-16,bwa-61.to-cat-bwa-16,bwa-87.to-cat-bwa-16,bwa-17.to-cat-bwa-16,bwa-81.to-cat-bwa-16,bwa-23.to-cat-bwa-16,bwa-20.to-cat-bwa-16,bwa-103.to-cat-bwa-16,bwa-18.to-cat-bwa-16,bwa-99.to-cat-bwa-16,bwa-95.to-cat-bwa-16,bwa-69.to-cat-bwa-16,bwa-49.to-cat-bwa-16,bwa-65.to-cat-bwa-16,bwa-94.to-cat-bwa-16,bwa-73.to-cat-bwa-16,bwa-54.to-cat-bwa-16,bwa-36.to-cat-bwa-16,bwa-50.to-cat-bwa-16,bwa-41.to-cat-bwa-16,bwa-85.to-cat-bwa-16,bwa-24.to-cat-bwa-16,bwa-78.to-cat-bwa-16,bwa-66.to-cat-bwa-16,bwa-46.to-cat-bwa-16,bwa-86.to-cat-bwa-16,bwa-89.to-cat-bwa-16,bwa-72.to-cat-bwa-16,bwa-76.to-cat-bwa-16,bwa-14.to-cat-bwa-16,bwa-15.to-cat-bwa-16,bwa-28.to-cat-bwa-16,bwa-71.to-cat-bwa-16,bwa-100.to-cat-bwa-16,bwa-30.to-cat-bwa-16,bwa-44.to-cat-bwa-16,bwa-1.to-cat-bwa-16,bwa-9.to-cat-bwa-16,bwa-4.to-cat-bwa-16,bwa-56.to-cat-bwa-16,bwa-42.to-cat-bwa-16,bwa-38.to-cat-bwa-16,bwa-13.to-cat-bwa-16,bwa-29.to-cat-bwa-16,bwa-34.to-cat-bwa-16,bwa-102.to-cat-bwa-16,bwa-57.to-cat-bwa-16,bwa-19.to-cat-bwa-16,bwa-79.to-cat-bwa-16,bwa-62.to-cat-bwa-16,bwa-7.to-cat-bwa-16,bwa-104.to-cat-bwa-16,bwa-96.to-cat-bwa-16,bwa-75.to-cat-bwa-16,bwa-59.to-cat-bwa-16,bwa-25.to-cat-bwa-16,bwa-68.to-cat-bwa-16,bwa-21.to-cat-bwa-16,bwa-84.to-cat-bwa-16,bwa-5.to-cat-bwa-16
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: bwa-11
+      object: to-cat-bwa-16
+    - producer: bwa-80
+      object: to-cat-bwa-16
+    - producer: bwa-37
+      object: to-cat-bwa-16
+    - producer: bwa-64
+      object: to-cat-bwa-16
+    - producer: bwa-48
+      object: to-cat-bwa-16
+    - producer: bwa-40
+      object: to-cat-bwa-16
+    - producer: bwa-70
+      object: to-cat-bwa-16
+    - producer: bwa-60
+      object: to-cat-bwa-16
+    - producer: bwa-55
+      object: to-cat-bwa-16
+    - producer: bwa-58
+      object: to-cat-bwa-16
+    - producer: bwa-53
+      object: to-cat-bwa-16
+    - producer: bwa-90
+      object: to-cat-bwa-16
+    - producer: bwa-82
+      object: to-cat-bwa-16
+    - producer: bwa-10
+      object: to-cat-bwa-16
+    - producer: bwa-12
+      object: to-cat-bwa-16
+    - producer: bwa-43
+      object: to-cat-bwa-16
+    - producer: bwa-33
+      object: to-cat-bwa-16
+    - producer: bwa-98
+      object: to-cat-bwa-16
+    - producer: bwa-97
+      object: to-cat-bwa-16
+    - producer: bwa-35
+      object: to-cat-bwa-16
+    - producer: bwa-32
+      object: to-cat-bwa-16
+    - producer: bwa-2
+      object: to-cat-bwa-16
+    - producer: bwa-6
+      object: to-cat-bwa-16
+    - producer: bwa-52
+      object: to-cat-bwa-16
+    - producer: bwa-67
+      object: to-cat-bwa-16
+    - producer: bwa-92
+      object: to-cat-bwa-16
+    - producer: bwa-45
+      object: to-cat-bwa-16
+    - producer: bwa-63
+      object: to-cat-bwa-16
+    - producer: bwa-8
+      object: to-cat-bwa-16
+    - producer: bwa-31
+      object: to-cat-bwa-16
+    - producer: bwa-27
+      object: to-cat-bwa-16
+    - producer: bwa-3
+      object: to-cat-bwa-16
+    - producer: bwa-22
+      object: to-cat-bwa-16
+    - producer: bwa-101
+      object: to-cat-bwa-16
+    - producer: bwa-91
+      object: to-cat-bwa-16
+    - producer: bwa-39
+      object: to-cat-bwa-16
+    - producer: bwa-77
+      object: to-cat-bwa-16
+    - producer: bwa-93
+      object: to-cat-bwa-16
+    - producer: bwa-26
+      object: to-cat-bwa-16
+    - producer: bwa-74
+      object: to-cat-bwa-16
+    - producer: bwa-47
+      object: to-cat-bwa-16
+    - producer: bwa-61
+      object: to-cat-bwa-16
+    - producer: bwa-87
+      object: to-cat-bwa-16
+    - producer: bwa-17
+      object: to-cat-bwa-16
+    - producer: bwa-81
+      object: to-cat-bwa-16
+    - producer: bwa-23
+      object: to-cat-bwa-16
+    - producer: bwa-20
+      object: to-cat-bwa-16
+    - producer: bwa-103
+      object: to-cat-bwa-16
+    - producer: bwa-18
+      object: to-cat-bwa-16
+    - producer: bwa-99
+      object: to-cat-bwa-16
+    - producer: bwa-95
+      object: to-cat-bwa-16
+    - producer: bwa-69
+      object: to-cat-bwa-16
+    - producer: bwa-49
+      object: to-cat-bwa-16
+    - producer: bwa-65
+      object: to-cat-bwa-16
+    - producer: bwa-94
+      object: to-cat-bwa-16
+    - producer: bwa-73
+      object: to-cat-bwa-16
+    - producer: bwa-54
+      object: to-cat-bwa-16
+    - producer: bwa-36
+      object: to-cat-bwa-16
+    - producer: bwa-50
+      object: to-cat-bwa-16
+    - producer: bwa-41
+      object: to-cat-bwa-16
+    - producer: bwa-85
+      object: to-cat-bwa-16
+    - producer: bwa-24
+      object: to-cat-bwa-16
+    - producer: bwa-78
+      object: to-cat-bwa-16
+    - producer: bwa-66
+      object: to-cat-bwa-16
+    - producer: bwa-46
+      object: to-cat-bwa-16
+    - producer: bwa-86
+      object: to-cat-bwa-16
+    - producer: bwa-89
+      object: to-cat-bwa-16
+    - producer: bwa-72
+      object: to-cat-bwa-16
+    - producer: bwa-76
+      object: to-cat-bwa-16
+    - producer: bwa-14
+      object: to-cat-bwa-16
+    - producer: bwa-15
+      object: to-cat-bwa-16
+    - producer: bwa-28
+      object: to-cat-bwa-16
+    - producer: bwa-71
+      object: to-cat-bwa-16
+    - producer: bwa-100
+      object: to-cat-bwa-16
+    - producer: bwa-30
+      object: to-cat-bwa-16
+    - producer: bwa-44
+      object: to-cat-bwa-16
+    - producer: bwa-1
+      object: to-cat-bwa-16
+    - producer: bwa-9
+      object: to-cat-bwa-16
+    - producer: bwa-4
+      object: to-cat-bwa-16
+    - producer: bwa-56
+      object: to-cat-bwa-16
+    - producer: bwa-42
+      object: to-cat-bwa-16
+    - producer: bwa-38
+      object: to-cat-bwa-16
+    - producer: bwa-13
+      object: to-cat-bwa-16
+    - producer: bwa-29
+      object: to-cat-bwa-16
+    - producer: bwa-34
+      object: to-cat-bwa-16
+    - producer: bwa-102
+      object: to-cat-bwa-16
+    - producer: bwa-57
+      object: to-cat-bwa-16
+    - producer: bwa-19
+      object: to-cat-bwa-16
+    - producer: bwa-79
+      object: to-cat-bwa-16
+    - producer: bwa-62
+      object: to-cat-bwa-16
+    - producer: bwa-7
+      object: to-cat-bwa-16
+    - producer: bwa-104
+      object: to-cat-bwa-16
+    - producer: bwa-96
+      object: to-cat-bwa-16
+    - producer: bwa-75
+      object: to-cat-bwa-16
+    - producer: bwa-59
+      object: to-cat-bwa-16
+    - producer: bwa-25
+      object: to-cat-bwa-16
+    - producer: bwa-68
+      object: to-cat-bwa-16
+    - producer: bwa-21
+      object: to-cat-bwa-16
+    - producer: bwa-84
+      object: to-cat-bwa-16
+    - producer: bwa-5
+      object: to-cat-bwa-16
+  - name: bwa-17
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.312143
+      cse-isha: 2.312143
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.312143'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-17,bwa-index-88.to-bwa-17
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-17
+    - producer: bwa-index-88
+      object: to-bwa-17
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-18
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.89104
+      cse-isha: 3.89104
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.89104'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-18,bwa-index-88.to-bwa-18
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-18
+    - producer: bwa-index-88
+      object: to-bwa-18
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-19
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.386251
+      cse-isha: 2.386251
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.386251'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-19,bwa-index-88.to-bwa-19
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-19
+    - producer: bwa-index-88
+      object: to-bwa-19
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-20
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.216322
+      cse-isha: 3.216322
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.216322'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-20,fastq-reduce-51.to-bwa-20
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-20
+    - producer: fastq-reduce-51
+      object: to-bwa-20
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-21
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.441823
+      cse-isha: 3.441823
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.441823'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-21,bwa-index-88.to-bwa-21
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:517
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-21
+    - producer: bwa-index-88
+      object: to-bwa-21
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '517'
+  - name: bwa-22
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.347399
+      cse-isha: 1.347399
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.347399'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-22,bwa-index-88.to-bwa-22
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-22
+    - producer: bwa-index-88
+      object: to-bwa-22
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-23
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 2.977103
+      cse-isha: 2.977103
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.977103'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-23,fastq-reduce-51.to-bwa-23
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-23
+    - producer: fastq-reduce-51
+      object: to-bwa-23
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-24
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.14436
+      cse-isha: 3.14436
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.14436'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-24,bwa-index-88.to-bwa-24
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:517
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-24
+    - producer: bwa-index-88
+      object: to-bwa-24
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '517'
+  - name: bwa-25
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.492693
+      cse-isha: 2.492693
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.492693'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-25,bwa-index-88.to-bwa-25
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:519
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-25
+    - producer: bwa-index-88
+      object: to-bwa-25
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '519'
+  - name: bwa-26
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.202569
+      cse-isha: 4.202569
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.202569'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-26,bwa-index-88.to-bwa-26
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-26
+    - producer: bwa-index-88
+      object: to-bwa-26
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-27
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.202677
+      cse-isha: 0.202677
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.202677'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-27,bwa-index-88.to-bwa-27
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-27
+    - producer: bwa-index-88
+      object: to-bwa-27
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-28
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.894833
+      cse-isha: 0.894833
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.894833'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-28,bwa-index-88.to-bwa-28
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-28
+    - producer: bwa-index-88
+      object: to-bwa-28
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-29
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.415864
+      cse-isha: 3.415864
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.415864'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-29,bwa-index-88.to-bwa-29
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-29
+    - producer: bwa-index-88
+      object: to-bwa-29
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-30
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.207926
+      cse-isha: 0.207926
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.207926'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-30,bwa-index-88.to-bwa-30
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-30
+    - producer: bwa-index-88
+      object: to-bwa-30
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-31
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.484822
+      cse-isha: 2.484822
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.484822'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-31,bwa-index-88.to-bwa-31
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-31
+    - producer: bwa-index-88
+      object: to-bwa-31
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-32
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.137517
+      cse-isha: 3.137517
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.137517'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-32,bwa-index-88.to-bwa-32
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-32
+    - producer: bwa-index-88
+      object: to-bwa-32
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-33
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.261414
+      cse-isha: 1.261414
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.261414'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-33,bwa-index-88.to-bwa-33
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:516,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-33
+    - producer: bwa-index-88
+      object: to-bwa-33
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '516'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-34
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.578886
+      cse-isha: 1.578886
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.578886'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-34,bwa-index-88.to-bwa-34
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-34
+    - producer: bwa-index-88
+      object: to-bwa-34
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-35
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.215983
+      cse-isha: 0.215983
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.215983'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-35,fastq-reduce-51.to-bwa-35
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-35
+    - producer: fastq-reduce-51
+      object: to-bwa-35
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-36
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.08246
+      cse-isha: 5.08246
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.08246'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-36,bwa-index-88.to-bwa-36
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-36
+    - producer: bwa-index-88
+      object: to-bwa-36
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-37
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.209806
+      cse-isha: 0.209806
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.209806'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-37,fastq-reduce-51.to-bwa-37
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-37
+    - producer: fastq-reduce-51
+      object: to-bwa-37
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-38
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.87991
+      cse-isha: 1.87991
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.87991'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-38,fastq-reduce-51.to-bwa-38
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-38
+    - producer: fastq-reduce-51
+      object: to-bwa-38
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-39
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 2.720485
+      cse-isha: 2.720485
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.720485'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-39,bwa-index-88.to-bwa-39
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-39
+    - producer: bwa-index-88
+      object: to-bwa-39
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-40
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.278181
+      cse-isha: 2.278181
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.278181'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-40,bwa-index-88.to-bwa-40
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-40
+    - producer: bwa-index-88
+      object: to-bwa-40
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-41
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.088438
+      cse-isha: 1.088438
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.088438'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-41,fastq-reduce-51.to-bwa-41
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-41
+    - producer: fastq-reduce-51
+      object: to-bwa-41
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-42
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.317568
+      cse-isha: 3.317568
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.317568'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-42,bwa-index-88.to-bwa-42
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-42
+    - producer: bwa-index-88
+      object: to-bwa-42
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-43
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.536483
+      cse-isha: 3.536483
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.536483'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-43,bwa-index-88.to-bwa-43
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-43
+    - producer: bwa-index-88
+      object: to-bwa-43
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-44
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.639649
+      cse-isha: 3.639649
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.639649'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-44,bwa-index-88.to-bwa-44
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:517
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-44
+    - producer: bwa-index-88
+      object: to-bwa-44
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '517'
+  - name: bwa-45
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.096234
+      cse-isha: 2.096234
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.096234'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-45,bwa-index-88.to-bwa-45
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-45
+    - producer: bwa-index-88
+      object: to-bwa-45
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-46
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.078189
+      cse-isha: 4.078189
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.078189'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-46,bwa-index-88.to-bwa-46
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-46
+    - producer: bwa-index-88
+      object: to-bwa-46
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-47
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.464526
+      cse-isha: 0.464526
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.464526'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-47,bwa-index-88.to-bwa-47
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-47
+    - producer: bwa-index-88
+      object: to-bwa-47
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-48
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.210678
+      cse-isha: 0.210678
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.210678'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-48,bwa-index-88.to-bwa-48
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-48
+    - producer: bwa-index-88
+      object: to-bwa-48
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-49
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.498712
+      cse-isha: 1.498712
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.498712'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-49,bwa-index-88.to-bwa-49
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-49
+    - producer: bwa-index-88
+      object: to-bwa-49
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-50
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 8
+    runtimeProfile:
+      cse-lambda1: 8.222034
+      cse-isha: 8.222034
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '8.222034'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-50,bwa-index-88.to-bwa-50
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-50
+    - producer: bwa-index-88
+      object: to-bwa-50
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: fastq-reduce-51
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.052203
+      cse-isha: 0.052203
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.052203'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bwa-96:25,to-bwa-43:25,to-bwa-47:25,to-bwa-68:25,to-bwa-3:25,to-bwa-1:25,to-bwa-79:25,to-bwa-18:25,to-bwa-44:25,to-bwa-59:25,to-bwa-95:25,to-bwa-99:25,to-bwa-85:25,to-bwa-50:25,to-bwa-57:25,to-bwa-78:25,to-bwa-92:25,to-bwa-67:25,to-bwa-61:25,to-bwa-40:25,to-bwa-22:25,to-bwa-6:25,to-bwa-82:25,to-bwa-54:25,to-bwa-8:25,to-bwa-80:25,to-bwa-103:25,to-bwa-86:25,to-bwa-66:25,to-bwa-28:25,to-bwa-60:25,to-bwa-27:25,to-bwa-5:25,to-bwa-58:25,to-bwa-24:25,to-bwa-87:25,to-bwa-90:25,to-bwa-101:25,to-bwa-77:25,to-bwa-48:25,to-bwa-104:25,to-bwa-89:25,to-bwa-17:25,to-bwa-46:25,to-bwa-36:25,to-bwa-2:25,to-bwa-65:25,to-bwa-81:25,to-bwa-32:25,to-bwa-102:25,to-bwa-42:25,to-bwa-93:25,to-bwa-33:25,to-bwa-74:25,to-bwa-11:25,to-bwa-69:25,to-bwa-10:25,to-bwa-97:25,to-bwa-12:25,to-bwa-84:25,to-bwa-13:25,to-bwa-56:25,to-bwa-62:24,to-bwa-34:25,to-bwa-64:25,to-bwa-25:25,to-bwa-29:25,to-bwa-53:25,to-bwa-7:25,to-bwa-72:25,to-bwa-39:25,to-bwa-49:25,to-bwa-71:25,to-bwa-21:25,to-bwa-52:25,to-bwa-19:25,to-bwa-94:25,to-bwa-100:25,to-bwa-30:25,to-bwa-15:25,to-bwa-20:25,to-bwa-91:25,to-bwa-73:25,to-bwa-63:25,to-bwa-70:25,to-bwa-55:25,to-bwa-9:25,to-bwa-75:25,to-bwa-31:25,to-bwa-35:25,to-bwa-4:25,to-bwa-23:25,to-bwa-37:25,to-bwa-14:25,to-bwa-76:25,to-bwa-41:25,to-bwa-38:25,to-bwa-98:25,to-bwa-45:25,to-bwa-26:25
+    outputs:
+    - name: to-bwa-96
+      dataSize: '25'
+    - name: to-bwa-43
+      dataSize: '25'
+    - name: to-bwa-47
+      dataSize: '25'
+    - name: to-bwa-68
+      dataSize: '25'
+    - name: to-bwa-3
+      dataSize: '25'
+    - name: to-bwa-1
+      dataSize: '25'
+    - name: to-bwa-79
+      dataSize: '25'
+    - name: to-bwa-18
+      dataSize: '25'
+    - name: to-bwa-44
+      dataSize: '25'
+    - name: to-bwa-59
+      dataSize: '25'
+    - name: to-bwa-95
+      dataSize: '25'
+    - name: to-bwa-99
+      dataSize: '25'
+    - name: to-bwa-85
+      dataSize: '25'
+    - name: to-bwa-50
+      dataSize: '25'
+    - name: to-bwa-57
+      dataSize: '25'
+    - name: to-bwa-78
+      dataSize: '25'
+    - name: to-bwa-92
+      dataSize: '25'
+    - name: to-bwa-67
+      dataSize: '25'
+    - name: to-bwa-61
+      dataSize: '25'
+    - name: to-bwa-40
+      dataSize: '25'
+    - name: to-bwa-22
+      dataSize: '25'
+    - name: to-bwa-6
+      dataSize: '25'
+    - name: to-bwa-82
+      dataSize: '25'
+    - name: to-bwa-54
+      dataSize: '25'
+    - name: to-bwa-8
+      dataSize: '25'
+    - name: to-bwa-80
+      dataSize: '25'
+    - name: to-bwa-103
+      dataSize: '25'
+    - name: to-bwa-86
+      dataSize: '25'
+    - name: to-bwa-66
+      dataSize: '25'
+    - name: to-bwa-28
+      dataSize: '25'
+    - name: to-bwa-60
+      dataSize: '25'
+    - name: to-bwa-27
+      dataSize: '25'
+    - name: to-bwa-5
+      dataSize: '25'
+    - name: to-bwa-58
+      dataSize: '25'
+    - name: to-bwa-24
+      dataSize: '25'
+    - name: to-bwa-87
+      dataSize: '25'
+    - name: to-bwa-90
+      dataSize: '25'
+    - name: to-bwa-101
+      dataSize: '25'
+    - name: to-bwa-77
+      dataSize: '25'
+    - name: to-bwa-48
+      dataSize: '25'
+    - name: to-bwa-104
+      dataSize: '25'
+    - name: to-bwa-89
+      dataSize: '25'
+    - name: to-bwa-17
+      dataSize: '25'
+    - name: to-bwa-46
+      dataSize: '25'
+    - name: to-bwa-36
+      dataSize: '25'
+    - name: to-bwa-2
+      dataSize: '25'
+    - name: to-bwa-65
+      dataSize: '25'
+    - name: to-bwa-81
+      dataSize: '25'
+    - name: to-bwa-32
+      dataSize: '25'
+    - name: to-bwa-102
+      dataSize: '25'
+    - name: to-bwa-42
+      dataSize: '25'
+    - name: to-bwa-93
+      dataSize: '25'
+    - name: to-bwa-33
+      dataSize: '25'
+    - name: to-bwa-74
+      dataSize: '25'
+    - name: to-bwa-11
+      dataSize: '25'
+    - name: to-bwa-69
+      dataSize: '25'
+    - name: to-bwa-10
+      dataSize: '25'
+    - name: to-bwa-97
+      dataSize: '25'
+    - name: to-bwa-12
+      dataSize: '25'
+    - name: to-bwa-84
+      dataSize: '25'
+    - name: to-bwa-13
+      dataSize: '25'
+    - name: to-bwa-56
+      dataSize: '25'
+    - name: to-bwa-62
+      dataSize: '24'
+    - name: to-bwa-34
+      dataSize: '25'
+    - name: to-bwa-64
+      dataSize: '25'
+    - name: to-bwa-25
+      dataSize: '25'
+    - name: to-bwa-29
+      dataSize: '25'
+    - name: to-bwa-53
+      dataSize: '25'
+    - name: to-bwa-7
+      dataSize: '25'
+    - name: to-bwa-72
+      dataSize: '25'
+    - name: to-bwa-39
+      dataSize: '25'
+    - name: to-bwa-49
+      dataSize: '25'
+    - name: to-bwa-71
+      dataSize: '25'
+    - name: to-bwa-21
+      dataSize: '25'
+    - name: to-bwa-52
+      dataSize: '25'
+    - name: to-bwa-19
+      dataSize: '25'
+    - name: to-bwa-94
+      dataSize: '25'
+    - name: to-bwa-100
+      dataSize: '25'
+    - name: to-bwa-30
+      dataSize: '25'
+    - name: to-bwa-15
+      dataSize: '25'
+    - name: to-bwa-20
+      dataSize: '25'
+    - name: to-bwa-91
+      dataSize: '25'
+    - name: to-bwa-73
+      dataSize: '25'
+    - name: to-bwa-63
+      dataSize: '25'
+    - name: to-bwa-70
+      dataSize: '25'
+    - name: to-bwa-55
+      dataSize: '25'
+    - name: to-bwa-9
+      dataSize: '25'
+    - name: to-bwa-75
+      dataSize: '25'
+    - name: to-bwa-31
+      dataSize: '25'
+    - name: to-bwa-35
+      dataSize: '25'
+    - name: to-bwa-4
+      dataSize: '25'
+    - name: to-bwa-23
+      dataSize: '25'
+    - name: to-bwa-37
+      dataSize: '25'
+    - name: to-bwa-14
+      dataSize: '25'
+    - name: to-bwa-76
+      dataSize: '25'
+    - name: to-bwa-41
+      dataSize: '25'
+    - name: to-bwa-38
+      dataSize: '25'
+    - name: to-bwa-98
+      dataSize: '25'
+    - name: to-bwa-45
+      dataSize: '25'
+    - name: to-bwa-26
+      dataSize: '25'
+  - name: bwa-52
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.628328
+      cse-isha: 1.628328
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.628328'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-52,fastq-reduce-51.to-bwa-52
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-52
+    - producer: fastq-reduce-51
+      object: to-bwa-52
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-53
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.248383
+      cse-isha: 2.248383
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.248383'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-53,bwa-index-88.to-bwa-53
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-53
+    - producer: bwa-index-88
+      object: to-bwa-53
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-54
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.75812
+      cse-isha: 1.75812
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.75812'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-54,bwa-index-88.to-bwa-54
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-54
+    - producer: bwa-index-88
+      object: to-bwa-54
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-55
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.811224
+      cse-isha: 1.811224
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.811224'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-55,fastq-reduce-51.to-bwa-55
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-55
+    - producer: fastq-reduce-51
+      object: to-bwa-55
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-56
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 4.548225
+      cse-isha: 4.548225
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.548225'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-56,bwa-index-88.to-bwa-56
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-56
+    - producer: bwa-index-88
+      object: to-bwa-56
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-57
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.636778
+      cse-isha: 3.636778
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.636778'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-57,bwa-index-88.to-bwa-57
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-57
+    - producer: bwa-index-88
+      object: to-bwa-57
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-58
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.480811
+      cse-isha: 3.480811
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.480811'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-58,bwa-index-88.to-bwa-58
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-58
+    - producer: bwa-index-88
+      object: to-bwa-58
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-59
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.165649
+      cse-isha: 2.165649
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.165649'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-59,bwa-index-88.to-bwa-59
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:518
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-59
+    - producer: bwa-index-88
+      object: to-bwa-59
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '518'
+  - name: bwa-60
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.377291
+      cse-isha: 3.377291
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.377291'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-60,bwa-index-88.to-bwa-60
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-60
+    - producer: bwa-index-88
+      object: to-bwa-60
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-61
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 2.638518
+      cse-isha: 2.638518
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.638518'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-61,bwa-index-88.to-bwa-61
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-61
+    - producer: bwa-index-88
+      object: to-bwa-61
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-62
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.18409
+      cse-isha: 0.18409
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.18409'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-62,bwa-index-88.to-bwa-62
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:516
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-62
+    - producer: bwa-index-88
+      object: to-bwa-62
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '516'
+  - name: bwa-63
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 7
+    runtimeProfile:
+      cse-lambda1: 6.863422
+      cse-isha: 6.863422
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '6.863422'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-63,fastq-reduce-51.to-bwa-63
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-63
+    - producer: fastq-reduce-51
+      object: to-bwa-63
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-64
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.407675
+      cse-isha: 2.407675
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.407675'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-64,bwa-index-88.to-bwa-64
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-64
+    - producer: bwa-index-88
+      object: to-bwa-64
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-65
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.223519
+      cse-isha: 1.223519
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.223519'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-65,bwa-index-88.to-bwa-65
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-65
+    - producer: bwa-index-88
+      object: to-bwa-65
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-66
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.287105
+      cse-isha: 3.287105
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.287105'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-66,bwa-index-88.to-bwa-66
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-66
+    - producer: bwa-index-88
+      object: to-bwa-66
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-67
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.489607
+      cse-isha: 5.489607
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.489607'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-67,bwa-index-88.to-bwa-67
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-67
+    - producer: bwa-index-88
+      object: to-bwa-67
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-68
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.115056
+      cse-isha: 3.115056
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.115056'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-68,bwa-index-88.to-bwa-68
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:518
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-68
+    - producer: bwa-index-88
+      object: to-bwa-68
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '518'
+  - name: bwa-69
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.398579
+      cse-isha: 4.398579
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.398579'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-69,bwa-index-88.to-bwa-69
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-69
+    - producer: bwa-index-88
+      object: to-bwa-69
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-70
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.099554
+      cse-isha: 5.099554
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.099554'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-70,fastq-reduce-51.to-bwa-70
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-70
+    - producer: fastq-reduce-51
+      object: to-bwa-70
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-71
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.166133
+      cse-isha: 2.166133
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.166133'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-71,bwa-index-88.to-bwa-71
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-71
+    - producer: bwa-index-88
+      object: to-bwa-71
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-72
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.704392
+      cse-isha: 1.704392
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.704392'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-72,bwa-index-88.to-bwa-72
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-72
+    - producer: bwa-index-88
+      object: to-bwa-72
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-73
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.220381
+      cse-isha: 4.220381
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.220381'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-73,fastq-reduce-51.to-bwa-73
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-73
+    - producer: fastq-reduce-51
+      object: to-bwa-73
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-74
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.842389
+      cse-isha: 0.842389
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.842389'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-74,bwa-index-88.to-bwa-74
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-74
+    - producer: bwa-index-88
+      object: to-bwa-74
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-75
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.225774
+      cse-isha: 0.225774
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.225774'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-75,bwa-index-88.to-bwa-75
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:518
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-75
+    - producer: bwa-index-88
+      object: to-bwa-75
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '518'
+  - name: bwa-76
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.365347
+      cse-isha: 3.365347
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.365347'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-76,fastq-reduce-51.to-bwa-76
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-76
+    - producer: fastq-reduce-51
+      object: to-bwa-76
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-77
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.235586
+      cse-isha: 2.235586
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.235586'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-77,bwa-index-88.to-bwa-77
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:516,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-77
+    - producer: bwa-index-88
+      object: to-bwa-77
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '516'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-78
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.669012
+      cse-isha: 3.669012
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.669012'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-78,bwa-index-88.to-bwa-78
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-78
+    - producer: bwa-index-88
+      object: to-bwa-78
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-79
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.264206
+      cse-isha: 5.264206
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.264206'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-79,bwa-index-88.to-bwa-79
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:518
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-79
+    - producer: bwa-index-88
+      object: to-bwa-79
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '518'
+  - name: bwa-80
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.390772
+      cse-isha: 2.390772
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.390772'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-80,bwa-index-88.to-bwa-80
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:516,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-80
+    - producer: bwa-index-88
+      object: to-bwa-80
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '516'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-81
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.708697
+      cse-isha: 3.708697
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.708697'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-81,bwa-index-88.to-bwa-81
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-81
+    - producer: bwa-index-88
+      object: to-bwa-81
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-82
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.212387
+      cse-isha: 0.212387
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.212387'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-82,bwa-index-88.to-bwa-82
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:516,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-82
+    - producer: bwa-index-88
+      object: to-bwa-82
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '516'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: cat-83
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-79
+    - bwa-62
+    - bwa-7
+    - bwa-104
+    - bwa-24
+    - bwa-59
+    - bwa-25
+    - bwa-68
+    - bwa-84
+    - bwa-5
+    - bwa-11
+    - bwa-80
+    - bwa-37
+    - bwa-44
+    - bwa-64
+    - bwa-40
+    - bwa-70
+    - bwa-60
+    - bwa-58
+    - bwa-53
+    - bwa-82
+    - bwa-12
+    - bwa-43
+    - bwa-33
+    - bwa-98
+    - bwa-97
+    - bwa-35
+    - bwa-96
+    - bwa-32
+    - bwa-2
+    - bwa-75
+    - bwa-21
+    - bwa-52
+    - bwa-67
+    - bwa-92
+    - bwa-45
+    - bwa-63
+    - bwa-8
+    - bwa-31
+    - bwa-27
+    - bwa-3
+    - bwa-22
+    - bwa-101
+    - bwa-91
+    - bwa-39
+    - bwa-48
+    - bwa-77
+    - bwa-55
+    - bwa-93
+    - bwa-26
+    - bwa-74
+    - bwa-47
+    - bwa-90
+    - bwa-87
+    - bwa-17
+    - bwa-81
+    - bwa-10
+    - bwa-23
+    - bwa-20
+    - bwa-103
+    - bwa-18
+    - bwa-95
+    - bwa-69
+    - bwa-49
+    - bwa-65
+    - bwa-94
+    - bwa-73
+    - bwa-54
+    - bwa-36
+    - bwa-50
+    - bwa-41
+    - bwa-85
+    - bwa-6
+    - bwa-78
+    - bwa-66
+    - bwa-46
+    - bwa-86
+    - bwa-89
+    - bwa-72
+    - bwa-14
+    - bwa-76
+    - bwa-15
+    - bwa-28
+    - bwa-71
+    - bwa-100
+    - bwa-30
+    - bwa-1
+    - bwa-61
+    - bwa-9
+    - bwa-4
+    - bwa-56
+    - bwa-42
+    - bwa-38
+    - bwa-13
+    - bwa-99
+    - bwa-29
+    - bwa-34
+    - bwa-102
+    - bwa-57
+    - bwa-19
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.016069
+      cse-isha: 0.016069
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.016069'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-79.to-cat-83,bwa-62.to-cat-83,bwa-7.to-cat-83,bwa-104.to-cat-83,bwa-24.to-cat-83,bwa-59.to-cat-83,bwa-25.to-cat-83,bwa-68.to-cat-83,bwa-84.to-cat-83,bwa-5.to-cat-83,bwa-11.to-cat-83,bwa-80.to-cat-83,bwa-37.to-cat-83,bwa-44.to-cat-83,bwa-64.to-cat-83,bwa-40.to-cat-83,bwa-70.to-cat-83,bwa-60.to-cat-83,bwa-58.to-cat-83,bwa-53.to-cat-83,bwa-82.to-cat-83,bwa-12.to-cat-83,bwa-43.to-cat-83,bwa-33.to-cat-83,bwa-98.to-cat-83,bwa-97.to-cat-83,bwa-35.to-cat-83,bwa-96.to-cat-83,bwa-32.to-cat-83,bwa-2.to-cat-83,bwa-75.to-cat-83,bwa-21.to-cat-83,bwa-52.to-cat-83,bwa-67.to-cat-83,bwa-92.to-cat-83,bwa-45.to-cat-83,bwa-63.to-cat-83,bwa-8.to-cat-83,bwa-31.to-cat-83,bwa-27.to-cat-83,bwa-3.to-cat-83,bwa-22.to-cat-83,bwa-101.to-cat-83,bwa-91.to-cat-83,bwa-39.to-cat-83,bwa-48.to-cat-83,bwa-77.to-cat-83,bwa-55.to-cat-83,bwa-93.to-cat-83,bwa-26.to-cat-83,bwa-74.to-cat-83,bwa-47.to-cat-83,bwa-90.to-cat-83,bwa-87.to-cat-83,bwa-17.to-cat-83,bwa-81.to-cat-83,bwa-10.to-cat-83,bwa-23.to-cat-83,bwa-20.to-cat-83,bwa-103.to-cat-83,bwa-18.to-cat-83,bwa-95.to-cat-83,bwa-69.to-cat-83,bwa-49.to-cat-83,bwa-65.to-cat-83,bwa-94.to-cat-83,bwa-73.to-cat-83,bwa-54.to-cat-83,bwa-36.to-cat-83,bwa-50.to-cat-83,bwa-41.to-cat-83,bwa-85.to-cat-83,bwa-6.to-cat-83,bwa-78.to-cat-83,bwa-66.to-cat-83,bwa-46.to-cat-83,bwa-86.to-cat-83,bwa-89.to-cat-83,bwa-72.to-cat-83,bwa-14.to-cat-83,bwa-76.to-cat-83,bwa-15.to-cat-83,bwa-28.to-cat-83,bwa-71.to-cat-83,bwa-100.to-cat-83,bwa-30.to-cat-83,bwa-1.to-cat-83,bwa-61.to-cat-83,bwa-9.to-cat-83,bwa-4.to-cat-83,bwa-56.to-cat-83,bwa-42.to-cat-83,bwa-38.to-cat-83,bwa-13.to-cat-83,bwa-99.to-cat-83,bwa-29.to-cat-83,bwa-34.to-cat-83,bwa-102.to-cat-83,bwa-57.to-cat-83,bwa-19.to-cat-83
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: bwa-79
+      object: to-cat-83
+    - producer: bwa-62
+      object: to-cat-83
+    - producer: bwa-7
+      object: to-cat-83
+    - producer: bwa-104
+      object: to-cat-83
+    - producer: bwa-24
+      object: to-cat-83
+    - producer: bwa-59
+      object: to-cat-83
+    - producer: bwa-25
+      object: to-cat-83
+    - producer: bwa-68
+      object: to-cat-83
+    - producer: bwa-84
+      object: to-cat-83
+    - producer: bwa-5
+      object: to-cat-83
+    - producer: bwa-11
+      object: to-cat-83
+    - producer: bwa-80
+      object: to-cat-83
+    - producer: bwa-37
+      object: to-cat-83
+    - producer: bwa-44
+      object: to-cat-83
+    - producer: bwa-64
+      object: to-cat-83
+    - producer: bwa-40
+      object: to-cat-83
+    - producer: bwa-70
+      object: to-cat-83
+    - producer: bwa-60
+      object: to-cat-83
+    - producer: bwa-58
+      object: to-cat-83
+    - producer: bwa-53
+      object: to-cat-83
+    - producer: bwa-82
+      object: to-cat-83
+    - producer: bwa-12
+      object: to-cat-83
+    - producer: bwa-43
+      object: to-cat-83
+    - producer: bwa-33
+      object: to-cat-83
+    - producer: bwa-98
+      object: to-cat-83
+    - producer: bwa-97
+      object: to-cat-83
+    - producer: bwa-35
+      object: to-cat-83
+    - producer: bwa-96
+      object: to-cat-83
+    - producer: bwa-32
+      object: to-cat-83
+    - producer: bwa-2
+      object: to-cat-83
+    - producer: bwa-75
+      object: to-cat-83
+    - producer: bwa-21
+      object: to-cat-83
+    - producer: bwa-52
+      object: to-cat-83
+    - producer: bwa-67
+      object: to-cat-83
+    - producer: bwa-92
+      object: to-cat-83
+    - producer: bwa-45
+      object: to-cat-83
+    - producer: bwa-63
+      object: to-cat-83
+    - producer: bwa-8
+      object: to-cat-83
+    - producer: bwa-31
+      object: to-cat-83
+    - producer: bwa-27
+      object: to-cat-83
+    - producer: bwa-3
+      object: to-cat-83
+    - producer: bwa-22
+      object: to-cat-83
+    - producer: bwa-101
+      object: to-cat-83
+    - producer: bwa-91
+      object: to-cat-83
+    - producer: bwa-39
+      object: to-cat-83
+    - producer: bwa-48
+      object: to-cat-83
+    - producer: bwa-77
+      object: to-cat-83
+    - producer: bwa-55
+      object: to-cat-83
+    - producer: bwa-93
+      object: to-cat-83
+    - producer: bwa-26
+      object: to-cat-83
+    - producer: bwa-74
+      object: to-cat-83
+    - producer: bwa-47
+      object: to-cat-83
+    - producer: bwa-90
+      object: to-cat-83
+    - producer: bwa-87
+      object: to-cat-83
+    - producer: bwa-17
+      object: to-cat-83
+    - producer: bwa-81
+      object: to-cat-83
+    - producer: bwa-10
+      object: to-cat-83
+    - producer: bwa-23
+      object: to-cat-83
+    - producer: bwa-20
+      object: to-cat-83
+    - producer: bwa-103
+      object: to-cat-83
+    - producer: bwa-18
+      object: to-cat-83
+    - producer: bwa-95
+      object: to-cat-83
+    - producer: bwa-69
+      object: to-cat-83
+    - producer: bwa-49
+      object: to-cat-83
+    - producer: bwa-65
+      object: to-cat-83
+    - producer: bwa-94
+      object: to-cat-83
+    - producer: bwa-73
+      object: to-cat-83
+    - producer: bwa-54
+      object: to-cat-83
+    - producer: bwa-36
+      object: to-cat-83
+    - producer: bwa-50
+      object: to-cat-83
+    - producer: bwa-41
+      object: to-cat-83
+    - producer: bwa-85
+      object: to-cat-83
+    - producer: bwa-6
+      object: to-cat-83
+    - producer: bwa-78
+      object: to-cat-83
+    - producer: bwa-66
+      object: to-cat-83
+    - producer: bwa-46
+      object: to-cat-83
+    - producer: bwa-86
+      object: to-cat-83
+    - producer: bwa-89
+      object: to-cat-83
+    - producer: bwa-72
+      object: to-cat-83
+    - producer: bwa-14
+      object: to-cat-83
+    - producer: bwa-76
+      object: to-cat-83
+    - producer: bwa-15
+      object: to-cat-83
+    - producer: bwa-28
+      object: to-cat-83
+    - producer: bwa-71
+      object: to-cat-83
+    - producer: bwa-100
+      object: to-cat-83
+    - producer: bwa-30
+      object: to-cat-83
+    - producer: bwa-1
+      object: to-cat-83
+    - producer: bwa-61
+      object: to-cat-83
+    - producer: bwa-9
+      object: to-cat-83
+    - producer: bwa-4
+      object: to-cat-83
+    - producer: bwa-56
+      object: to-cat-83
+    - producer: bwa-42
+      object: to-cat-83
+    - producer: bwa-38
+      object: to-cat-83
+    - producer: bwa-13
+      object: to-cat-83
+    - producer: bwa-99
+      object: to-cat-83
+    - producer: bwa-29
+      object: to-cat-83
+    - producer: bwa-34
+      object: to-cat-83
+    - producer: bwa-102
+      object: to-cat-83
+    - producer: bwa-57
+      object: to-cat-83
+    - producer: bwa-19
+      object: to-cat-83
+  - name: bwa-84
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.00701
+      cse-isha: 3.00701
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.00701'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-84,bwa-index-88.to-bwa-84
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:519
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-84
+    - producer: bwa-index-88
+      object: to-bwa-84
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '519'
+  - name: bwa-85
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.706675
+      cse-isha: 3.706675
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.706675'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-85,bwa-index-88.to-bwa-85
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-85
+    - producer: bwa-index-88
+      object: to-bwa-85
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-86
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.983668
+      cse-isha: 1.983668
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.983668'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-86,bwa-index-88.to-bwa-86
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-86
+    - producer: bwa-index-88
+      object: to-bwa-86
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-87
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.703113
+      cse-isha: 3.703113
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.703113'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-87,bwa-index-88.to-bwa-87
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-87
+    - producer: bwa-index-88
+      object: to-bwa-87
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-index-88
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 546Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 81
+    runtimeProfile:
+      cse-lambda1: 80.652465
+      cse-isha: 80.652465
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '80.652465'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-bwa-96:175581,to-bwa-47:175581,to-bwa-68:175581,to-bwa-1:175581,to-bwa-52:175581,to-bwa-79:175581,to-bwa-18:175581,to-bwa-94:175581,to-bwa-59:175581,to-bwa-100:175581,to-bwa-95:175581,to-bwa-20:175581,to-bwa-50:175581,to-bwa-57:175581,to-bwa-73:175581,to-bwa-63:175581,to-bwa-70:175581,to-bwa-40:175581,to-bwa-55:175581,to-bwa-35:175581,to-bwa-23:175581,to-bwa-37:175581,to-bwa-14:175581,to-bwa-76:175581,to-bwa-41:175581,to-bwa-8:175581,to-bwa-38:175581,to-bwa-103:175581,to-bwa-86:175581,to-bwa-98:175581,to-bwa-66:175581,to-bwa-28:175581,to-bwa-43:175581,to-bwa-3:175581,to-bwa-27:175581,to-bwa-5:175581,to-bwa-58:175581,to-bwa-44:175581,to-bwa-87:175581,to-bwa-90:175581,to-bwa-101:175581,to-bwa-99:175581,to-bwa-85:175581,to-bwa-48:175581,to-bwa-78:175581,to-bwa-92:175581,to-bwa-67:175581,to-bwa-89:175581,to-bwa-61:175581,to-bwa-36:175581,to-bwa-2:175581,to-bwa-65:175581,to-bwa-22:175581,to-bwa-32:175581,to-bwa-102:175581,to-bwa-6:175581,to-bwa-93:175581,to-bwa-82:175581,to-bwa-54:175581,to-bwa-69:175581,to-bwa-10:175581,to-bwa-97:175581,to-bwa-80:175581,to-bwa-84:175581,to-bwa-62:175581,to-bwa-34:175581,to-bwa-25:175581,to-bwa-29:175581,to-bwa-53:175581,to-bwa-7:175581,to-bwa-72:175581,to-bwa-60:175581,to-bwa-39:175581,to-bwa-49:175581,to-bwa-71:175581,to-bwa-21:175581,to-bwa-24:175581,to-bwa-19:175581,to-bwa-77:175581,to-bwa-104:175581,to-bwa-17:175581,to-bwa-46:175581,to-bwa-30:175581,to-bwa-15:175581,to-bwa-81:175581,to-bwa-91:175581,to-bwa-42:175581,to-bwa-33:175581,to-bwa-74:175581,to-bwa-9:175581,to-bwa-75:175581,to-bwa-11:175581,to-bwa-31:175581,to-bwa-4:175581,to-bwa-12:175581,to-bwa-13:175581,to-bwa-56:175581,to-bwa-64:175581,to-bwa-45:175581,to-bwa-26:175581
+    outputs:
+    - name: to-bwa-96
+      dataSize: '175581'
+    - name: to-bwa-47
+      dataSize: '175581'
+    - name: to-bwa-68
+      dataSize: '175581'
+    - name: to-bwa-1
+      dataSize: '175581'
+    - name: to-bwa-52
+      dataSize: '175581'
+    - name: to-bwa-79
+      dataSize: '175581'
+    - name: to-bwa-18
+      dataSize: '175581'
+    - name: to-bwa-94
+      dataSize: '175581'
+    - name: to-bwa-59
+      dataSize: '175581'
+    - name: to-bwa-100
+      dataSize: '175581'
+    - name: to-bwa-95
+      dataSize: '175581'
+    - name: to-bwa-20
+      dataSize: '175581'
+    - name: to-bwa-50
+      dataSize: '175581'
+    - name: to-bwa-57
+      dataSize: '175581'
+    - name: to-bwa-73
+      dataSize: '175581'
+    - name: to-bwa-63
+      dataSize: '175581'
+    - name: to-bwa-70
+      dataSize: '175581'
+    - name: to-bwa-40
+      dataSize: '175581'
+    - name: to-bwa-55
+      dataSize: '175581'
+    - name: to-bwa-35
+      dataSize: '175581'
+    - name: to-bwa-23
+      dataSize: '175581'
+    - name: to-bwa-37
+      dataSize: '175581'
+    - name: to-bwa-14
+      dataSize: '175581'
+    - name: to-bwa-76
+      dataSize: '175581'
+    - name: to-bwa-41
+      dataSize: '175581'
+    - name: to-bwa-8
+      dataSize: '175581'
+    - name: to-bwa-38
+      dataSize: '175581'
+    - name: to-bwa-103
+      dataSize: '175581'
+    - name: to-bwa-86
+      dataSize: '175581'
+    - name: to-bwa-98
+      dataSize: '175581'
+    - name: to-bwa-66
+      dataSize: '175581'
+    - name: to-bwa-28
+      dataSize: '175581'
+    - name: to-bwa-43
+      dataSize: '175581'
+    - name: to-bwa-3
+      dataSize: '175581'
+    - name: to-bwa-27
+      dataSize: '175581'
+    - name: to-bwa-5
+      dataSize: '175581'
+    - name: to-bwa-58
+      dataSize: '175581'
+    - name: to-bwa-44
+      dataSize: '175581'
+    - name: to-bwa-87
+      dataSize: '175581'
+    - name: to-bwa-90
+      dataSize: '175581'
+    - name: to-bwa-101
+      dataSize: '175581'
+    - name: to-bwa-99
+      dataSize: '175581'
+    - name: to-bwa-85
+      dataSize: '175581'
+    - name: to-bwa-48
+      dataSize: '175581'
+    - name: to-bwa-78
+      dataSize: '175581'
+    - name: to-bwa-92
+      dataSize: '175581'
+    - name: to-bwa-67
+      dataSize: '175581'
+    - name: to-bwa-89
+      dataSize: '175581'
+    - name: to-bwa-61
+      dataSize: '175581'
+    - name: to-bwa-36
+      dataSize: '175581'
+    - name: to-bwa-2
+      dataSize: '175581'
+    - name: to-bwa-65
+      dataSize: '175581'
+    - name: to-bwa-22
+      dataSize: '175581'
+    - name: to-bwa-32
+      dataSize: '175581'
+    - name: to-bwa-102
+      dataSize: '175581'
+    - name: to-bwa-6
+      dataSize: '175581'
+    - name: to-bwa-93
+      dataSize: '175581'
+    - name: to-bwa-82
+      dataSize: '175581'
+    - name: to-bwa-54
+      dataSize: '175581'
+    - name: to-bwa-69
+      dataSize: '175581'
+    - name: to-bwa-10
+      dataSize: '175581'
+    - name: to-bwa-97
+      dataSize: '175581'
+    - name: to-bwa-80
+      dataSize: '175581'
+    - name: to-bwa-84
+      dataSize: '175581'
+    - name: to-bwa-62
+      dataSize: '175581'
+    - name: to-bwa-34
+      dataSize: '175581'
+    - name: to-bwa-25
+      dataSize: '175581'
+    - name: to-bwa-29
+      dataSize: '175581'
+    - name: to-bwa-53
+      dataSize: '175581'
+    - name: to-bwa-7
+      dataSize: '175581'
+    - name: to-bwa-72
+      dataSize: '175581'
+    - name: to-bwa-60
+      dataSize: '175581'
+    - name: to-bwa-39
+      dataSize: '175581'
+    - name: to-bwa-49
+      dataSize: '175581'
+    - name: to-bwa-71
+      dataSize: '175581'
+    - name: to-bwa-21
+      dataSize: '175581'
+    - name: to-bwa-24
+      dataSize: '175581'
+    - name: to-bwa-19
+      dataSize: '175581'
+    - name: to-bwa-77
+      dataSize: '175581'
+    - name: to-bwa-104
+      dataSize: '175581'
+    - name: to-bwa-17
+      dataSize: '175581'
+    - name: to-bwa-46
+      dataSize: '175581'
+    - name: to-bwa-30
+      dataSize: '175581'
+    - name: to-bwa-15
+      dataSize: '175581'
+    - name: to-bwa-81
+      dataSize: '175581'
+    - name: to-bwa-91
+      dataSize: '175581'
+    - name: to-bwa-42
+      dataSize: '175581'
+    - name: to-bwa-33
+      dataSize: '175581'
+    - name: to-bwa-74
+      dataSize: '175581'
+    - name: to-bwa-9
+      dataSize: '175581'
+    - name: to-bwa-75
+      dataSize: '175581'
+    - name: to-bwa-11
+      dataSize: '175581'
+    - name: to-bwa-31
+      dataSize: '175581'
+    - name: to-bwa-4
+      dataSize: '175581'
+    - name: to-bwa-12
+      dataSize: '175581'
+    - name: to-bwa-13
+      dataSize: '175581'
+    - name: to-bwa-56
+      dataSize: '175581'
+    - name: to-bwa-64
+      dataSize: '175581'
+    - name: to-bwa-45
+      dataSize: '175581'
+    - name: to-bwa-26
+      dataSize: '175581'
+  - name: bwa-89
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.323963
+      cse-isha: 4.323963
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.323963'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-89,bwa-index-88.to-bwa-89
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:519,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-89
+    - producer: bwa-index-88
+      object: to-bwa-89
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '519'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-90
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 5.054921
+      cse-isha: 5.054921
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.054921'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-90,bwa-index-88.to-bwa-90
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-90
+    - producer: bwa-index-88
+      object: to-bwa-90
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-91
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.587883
+      cse-isha: 3.587883
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.587883'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-91,bwa-index-88.to-bwa-91
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-91
+    - producer: bwa-index-88
+      object: to-bwa-91
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-92
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.049925
+      cse-isha: 2.049925
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.049925'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-92,bwa-index-88.to-bwa-92
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-92
+    - producer: bwa-index-88
+      object: to-bwa-92
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-93
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 4.880084
+      cse-isha: 4.880084
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.880084'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-93,bwa-index-88.to-bwa-93
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-93
+    - producer: bwa-index-88
+      object: to-bwa-93
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-94
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.700906
+      cse-isha: 1.700906
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.700906'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-94,fastq-reduce-51.to-bwa-94
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-94
+    - producer: fastq-reduce-51
+      object: to-bwa-94
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-95
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 6
+    runtimeProfile:
+      cse-lambda1: 5.558524
+      cse-isha: 5.558524
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '5.558524'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-95,bwa-index-88.to-bwa-95
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-95
+    - producer: bwa-index-88
+      object: to-bwa-95
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-96
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.948355
+      cse-isha: 1.948355
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.948355'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-96,bwa-index-88.to-bwa-96
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:518
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-96
+    - producer: bwa-index-88
+      object: to-bwa-96
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '518'
+  - name: bwa-97
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 4.052775
+      cse-isha: 4.052775
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.052775'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-97,bwa-index-88.to-bwa-97
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:516,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-97
+    - producer: bwa-index-88
+      object: to-bwa-97
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '516'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-98
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.470426
+      cse-isha: 2.470426
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.470426'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-98,fastq-reduce-51.to-bwa-98
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:517,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-98
+    - producer: fastq-reduce-51
+      object: to-bwa-98
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '517'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-99
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.738166
+      cse-isha: 3.738166
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.738166'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-99,bwa-index-88.to-bwa-99
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-99
+    - producer: bwa-index-88
+      object: to-bwa-99
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-100
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - bwa-index-88
+    - fastq-reduce-51
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.551511
+      cse-isha: 3.551511
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.551511'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: bwa-index-88.to-bwa-100,fastq-reduce-51.to-bwa-100
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: bwa-index-88
+      object: to-bwa-100
+    - producer: fastq-reduce-51
+      object: to-bwa-100
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-101
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 4.823795
+      cse-isha: 4.823795
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.823795'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-101,bwa-index-88.to-bwa-101
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-101
+    - producer: bwa-index-88
+      object: to-bwa-101
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-102
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.25422
+      cse-isha: 1.25422
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.25422'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-102,bwa-index-88.to-bwa-102
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-102
+    - producer: bwa-index-88
+      object: to-bwa-102
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-103
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.523254
+      cse-isha: 3.523254
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.523254'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-103,bwa-index-88.to-bwa-103
+    - name: FID_OUTPUTS
+      value: to-cat-bwa-16:518,to-cat-83:1
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-103
+    - producer: bwa-index-88
+      object: to-bwa-103
+    outputs:
+    - name: to-cat-bwa-16
+      dataSize: '518'
+    - name: to-cat-83
+      dataSize: '1'
+  - name: bwa-104
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastq-reduce-51
+    - bwa-index-88
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 4
+    runtimeProfile:
+      cse-lambda1: 3.898309
+      cse-isha: 3.898309
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.898309'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastq-reduce-51.to-bwa-104,bwa-index-88.to-bwa-104
+    - name: FID_OUTPUTS
+      value: to-cat-83:1,to-cat-bwa-16:518
+    inputs:
+    - producer: fastq-reduce-51
+      object: to-bwa-104
+    - producer: bwa-index-88
+      object: to-bwa-104
+    outputs:
+    - name: to-cat-83
+      dataSize: '1'
+    - name: to-cat-bwa-16
+      dataSize: '518'

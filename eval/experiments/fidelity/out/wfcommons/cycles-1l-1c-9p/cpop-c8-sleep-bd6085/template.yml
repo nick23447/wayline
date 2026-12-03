@@ -1,0 +1,2641 @@
+apiVersion: wl.io/v1
+kind: ODAGTemplate
+metadata:
+  name: cycles-1l-1c-9p-cpop-c8-sleep-bd6085
+  namespace: wl-runs
+  labels:
+    fidelity/c: '8'
+    fidelity/mode: sleep
+    fidelity/scheduler: cpop
+    fidelity/sec-per-cost: '1.0'
+    fidelity/bytes-per-size: '1.0'
+    fidelity/hash-rate: '0.0'
+  annotations:
+    fidelity/speed: cse-lambda1=1.0,cse-isha=1.0
+spec:
+  scheduler: random
+  schedulerConfig:
+    nodeOrder:
+      cse-isha:
+      - baseline-cycles-13
+      - baseline-cycles-23
+      - baseline-cycles-34
+      - baseline-cycles-40
+      - baseline-cycles-46
+      - baseline-cycles-54
+      - baseline-cycles-60
+      - baseline-cycles-63
+      - cycles-4
+      - cycles-26
+      - cycles-53
+      - cycles-38
+      - cycles-16
+      - cycles-59
+      - cycles-29
+      - cycles-49
+      - fertilizer-increase-cycles-48
+      - fertilizer-increase-cycles-20
+      - fertilizer-increase-cycles-32
+      - fertilizer-increase-cycles-47
+      - fertilizer-increase-cycles-57
+      - fertilizer-increase-cycles-44
+      - fertilizer-increase-cycles-28
+      - cycles-output-summary-25
+      - cycles-plots-66
+      - cycles-fertilizer-increase-51
+      - cycles-fertilizer-increase-1
+      - cycles-fertilizer-increase-35
+      - cycles-fertilizer-increase-42
+      - cycles-fertilizer-increase-56
+      - cycles-fertilizer-increase-41
+      - cycles-fertilizer-increase-10
+      cse-lambda1:
+      - baseline-cycles-22
+      - baseline-cycles-3
+      - baseline-cycles-33
+      - baseline-cycles-36
+      - baseline-cycles-43
+      - baseline-cycles-45
+      - baseline-cycles-50
+      - baseline-cycles-7
+      - cycles-14
+      - cycles-55
+      - cycles-8
+      - cycles-62
+      - cycles-27
+      - cycles-11
+      - fertilizer-increase-cycles-18
+      - cycles-12
+      - cycles-37
+      - fertilizer-increase-cycles-52
+      - fertilizer-increase-cycles-58
+      - fertilizer-increase-cycles-24
+      - fertilizer-increase-cycles-5
+      - fertilizer-increase-cycles-15
+      - fertilizer-increase-cycles-65
+      - fertilizer-increase-cycles-30
+      - cycles-fertilizer-increase-64
+      - fertilizer-increase-cycles-31
+      - cycles-fertilizer-increase-61
+      - cycles-fertilizer-increase-39
+      - cycles-fertilizer-increase-9
+      - cycles-fertilizer-increase-21
+      - cycles-fertilizer-increase-2
+      - cycles-fertilizer-increase-67
+      - cycles-fertilizer-increase-6
+      - cycles-fertilizer-increase-19
+      - cycles-fertilizer-increase-17
+    enactOrder: order
+  profiling:
+    enabled: false
+    runtimeSource: manual
+    bandwidthSource: external
+  retention:
+    data:
+      policy: keepLatest
+      keepRuns: 1
+  tasks:
+  - name: cycles-fertilizer-increase-1
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-37
+    - fertilizer-increase-cycles-57
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.056
+      cse-isha: 0.056
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.056'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-37.to-cycles-fertilizer-increase-1,fertilizer-increase-cycles-57.to-cycles-fertilizer-increase-1
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8426
+    inputs:
+    - producer: cycles-37
+      object: to-cycles-fertilizer-increase-1
+    - producer: fertilizer-increase-cycles-57
+      object: to-cycles-fertilizer-increase-1
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8426'
+  - name: cycles-fertilizer-increase-2
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-53
+    - fertilizer-increase-cycles-31
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.045
+      cse-isha: 0.045
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.045'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-53.to-cycles-fertilizer-increase-2,fertilizer-increase-cycles-31.to-cycles-fertilizer-increase-2
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8302
+    inputs:
+    - producer: cycles-53
+      object: to-cycles-fertilizer-increase-2
+    - producer: fertilizer-increase-cycles-31
+      object: to-cycles-fertilizer-increase-2
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8302'
+  - name: baseline-cycles-3
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 15
+    runtimeProfile:
+      cse-lambda1: 15.02
+      cse-isha: 15.02
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '15.02'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-57:37728,to-cycles-37:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-57
+      dataSize: '37728'
+    - name: to-cycles-37
+      dataSize: '37728'
+  - name: cycles-4
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-34
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 20
+    runtimeProfile:
+      cse-lambda1: 20.431
+      cse-isha: 20.431
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '20.431'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-34.to-cycles-4
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-19:6257,to-cycles-output-summary-25:6257
+    inputs:
+    - producer: baseline-cycles-34
+      object: to-cycles-4
+    outputs:
+    - name: to-cycles-fertilizer-increase-19
+      dataSize: '6257'
+    - name: to-cycles-output-summary-25
+      dataSize: '6257'
+  - name: fertilizer-increase-cycles-5
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-34
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 21
+    runtimeProfile:
+      cse-lambda1: 21.223
+      cse-isha: 21.223
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '21.223'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-34.to-fertilizer-increase-cycles-5
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-19:6258
+    inputs:
+    - producer: baseline-cycles-34
+      object: to-fertilizer-increase-cycles-5
+    outputs:
+    - name: to-cycles-fertilizer-increase-19
+      dataSize: '6258'
+  - name: cycles-fertilizer-increase-6
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-58
+    - cycles-26
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.049
+      cse-isha: 0.049
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.049'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-58.to-cycles-fertilizer-increase-6,cycles-26.to-cycles-fertilizer-increase-6
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8286
+    inputs:
+    - producer: fertilizer-increase-cycles-58
+      object: to-cycles-fertilizer-increase-6
+    - producer: cycles-26
+      object: to-cycles-fertilizer-increase-6
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8286'
+  - name: baseline-cycles-7
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 11
+    runtimeProfile:
+      cse-lambda1: 10.799
+      cse-isha: 10.799
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.799'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-47:37728,to-cycles-55:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-47
+      dataSize: '37728'
+    - name: to-cycles-55
+      dataSize: '37728'
+  - name: cycles-8
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-33
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 23
+    runtimeProfile:
+      cse-lambda1: 22.503
+      cse-isha: 22.503
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '22.503'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-33.to-cycles-8
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-35:6256,to-cycles-output-summary-25:6256
+    inputs:
+    - producer: baseline-cycles-33
+      object: to-cycles-8
+    outputs:
+    - name: to-cycles-fertilizer-increase-35
+      dataSize: '6256'
+    - name: to-cycles-output-summary-25
+      dataSize: '6256'
+  - name: cycles-fertilizer-increase-9
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-15
+    - cycles-12
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.054
+      cse-isha: 0.054
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.054'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-15.to-cycles-fertilizer-increase-9,cycles-12.to-cycles-fertilizer-increase-9
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8444
+    inputs:
+    - producer: fertilizer-increase-cycles-15
+      object: to-cycles-fertilizer-increase-9
+    - producer: cycles-12
+      object: to-cycles-fertilizer-increase-9
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8444'
+  - name: cycles-fertilizer-increase-10
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-47
+    - cycles-55
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.053
+      cse-isha: 0.053
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.053'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-47.to-cycles-fertilizer-increase-10,cycles-55.to-cycles-fertilizer-increase-10
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8426
+    inputs:
+    - producer: fertilizer-increase-cycles-47
+      object: to-cycles-fertilizer-increase-10
+    - producer: cycles-55
+      object: to-cycles-fertilizer-increase-10
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8426'
+  - name: cycles-11
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-50
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 5
+    runtimeProfile:
+      cse-lambda1: 4.598
+      cse-isha: 4.598
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '4.598'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-50.to-cycles-11
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6256,to-cycles-fertilizer-increase-51:6256
+    inputs:
+    - producer: baseline-cycles-50
+      object: to-cycles-11
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6256'
+    - name: to-cycles-fertilizer-increase-51
+      dataSize: '6256'
+  - name: cycles-12
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-22
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 14
+    runtimeProfile:
+      cse-lambda1: 13.553
+      cse-isha: 13.553
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '13.553'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-22.to-cycles-12
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6258,to-cycles-fertilizer-increase-9:6258
+    inputs:
+    - producer: baseline-cycles-22
+      object: to-cycles-12
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6258'
+    - name: to-cycles-fertilizer-increase-9
+      dataSize: '6258'
+  - name: baseline-cycles-13
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 13
+    runtimeProfile:
+      cse-lambda1: 12.659
+      cse-isha: 12.659
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.659'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-65:37728,to-cycles-29:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-65
+      dataSize: '37728'
+    - name: to-cycles-29
+      dataSize: '37728'
+  - name: cycles-14
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-36
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 21
+    runtimeProfile:
+      cse-lambda1: 21.081
+      cse-isha: 21.081
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '21.081'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-36.to-cycles-14
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6256,to-cycles-fertilizer-increase-67:6256
+    inputs:
+    - producer: baseline-cycles-36
+      object: to-cycles-14
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6256'
+    - name: to-cycles-fertilizer-increase-67
+      dataSize: '6256'
+  - name: fertilizer-increase-cycles-15
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-22
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 15
+    runtimeProfile:
+      cse-lambda1: 15.149
+      cse-isha: 15.149
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '15.149'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-22.to-fertilizer-increase-cycles-15
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-9:6259
+    inputs:
+    - producer: baseline-cycles-22
+      object: to-fertilizer-increase-cycles-15
+    outputs:
+    - name: to-cycles-fertilizer-increase-9
+      dataSize: '6259'
+  - name: cycles-16
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-54
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 22
+    runtimeProfile:
+      cse-lambda1: 22.423
+      cse-isha: 22.423
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '22.423'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-54.to-cycles-16
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6257,to-cycles-fertilizer-increase-56:6257
+    inputs:
+    - producer: baseline-cycles-54
+      object: to-cycles-16
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6257'
+    - name: to-cycles-fertilizer-increase-56
+      dataSize: '6257'
+  - name: cycles-fertilizer-increase-17
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-fertilizer-increase-6
+    - cycles-fertilizer-increase-42
+    - cycles-fertilizer-increase-2
+    - cycles-fertilizer-increase-41
+    - cycles-fertilizer-increase-64
+    - cycles-fertilizer-increase-9
+    - cycles-fertilizer-increase-61
+    - cycles-fertilizer-increase-21
+    - cycles-fertilizer-increase-35
+    - cycles-fertilizer-increase-19
+    - cycles-fertilizer-increase-51
+    - cycles-fertilizer-increase-39
+    - cycles-fertilizer-increase-10
+    - cycles-fertilizer-increase-56
+    - cycles-fertilizer-increase-1
+    - cycles-fertilizer-increase-67
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.056
+      cse-isha: 0.056
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.056'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-fertilizer-increase-6.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-42.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-2.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-41.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-64.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-9.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-61.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-21.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-35.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-19.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-51.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-39.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-10.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-56.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-1.to-cycles-fertilizer-increase-17,cycles-fertilizer-increase-67.to-cycles-fertilizer-increase-17
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: cycles-fertilizer-increase-6
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-42
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-2
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-41
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-64
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-9
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-61
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-21
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-35
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-19
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-51
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-39
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-10
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-56
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-1
+      object: to-cycles-fertilizer-increase-17
+    - producer: cycles-fertilizer-increase-67
+      object: to-cycles-fertilizer-increase-17
+  - name: fertilizer-increase-cycles-18
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-60
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 24
+    runtimeProfile:
+      cse-lambda1: 24.11
+      cse-isha: 24.11
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '24.11'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-60.to-fertilizer-increase-cycles-18
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-61:6255
+    inputs:
+    - producer: baseline-cycles-60
+      object: to-fertilizer-increase-cycles-18
+    outputs:
+    - name: to-cycles-fertilizer-increase-61
+      dataSize: '6255'
+  - name: cycles-fertilizer-increase-19
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-4
+    - fertilizer-increase-cycles-5
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.051
+      cse-isha: 0.051
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.051'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-4.to-cycles-fertilizer-increase-19,fertilizer-increase-cycles-5.to-cycles-fertilizer-increase-19
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8426
+    inputs:
+    - producer: cycles-4
+      object: to-cycles-fertilizer-increase-19
+    - producer: fertilizer-increase-cycles-5
+      object: to-cycles-fertilizer-increase-19
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8426'
+  - name: fertilizer-increase-cycles-20
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-54
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 23
+    runtimeProfile:
+      cse-lambda1: 23.089
+      cse-isha: 23.089
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '23.089'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-54.to-fertilizer-increase-cycles-20
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-56:6256
+    inputs:
+    - producer: baseline-cycles-54
+      object: to-fertilizer-increase-cycles-20
+    outputs:
+    - name: to-cycles-fertilizer-increase-56
+      dataSize: '6256'
+  - name: cycles-fertilizer-increase-21
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-29
+    - fertilizer-increase-cycles-65
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.051
+      cse-isha: 0.051
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.051'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-29.to-cycles-fertilizer-increase-21,fertilizer-increase-cycles-65.to-cycles-fertilizer-increase-21
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8320
+    inputs:
+    - producer: cycles-29
+      object: to-cycles-fertilizer-increase-21
+    - producer: fertilizer-increase-cycles-65
+      object: to-cycles-fertilizer-increase-21
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8320'
+  - name: baseline-cycles-22
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 15
+    runtimeProfile:
+      cse-lambda1: 14.93
+      cse-isha: 14.93
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '14.93'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-15:37728,to-cycles-12:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-15
+      dataSize: '37728'
+    - name: to-cycles-12
+      dataSize: '37728'
+  - name: baseline-cycles-23
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 11
+    runtimeProfile:
+      cse-lambda1: 10.573
+      cse-isha: 10.573
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.573'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-cycles-53:37728,to-fertilizer-increase-cycles-31:37728
+    outputs:
+    - name: to-cycles-53
+      dataSize: '37728'
+    - name: to-fertilizer-increase-cycles-31
+      dataSize: '37728'
+  - name: fertilizer-increase-cycles-24
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-36
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 21
+    runtimeProfile:
+      cse-lambda1: 21.4
+      cse-isha: 21.4
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '21.4'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-36.to-fertilizer-increase-cycles-24
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-67:6255
+    inputs:
+    - producer: baseline-cycles-36
+      object: to-fertilizer-increase-cycles-24
+    outputs:
+    - name: to-cycles-fertilizer-increase-67
+      dataSize: '6255'
+  - name: cycles-output-summary-25
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-16
+    - cycles-27
+    - cycles-59
+    - cycles-37
+    - cycles-62
+    - cycles-12
+    - cycles-55
+    - cycles-11
+    - cycles-29
+    - cycles-38
+    - cycles-53
+    - cycles-14
+    - cycles-8
+    - cycles-49
+    - cycles-4
+    - cycles-26
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.061
+      cse-isha: 0.061
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.061'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-16.to-cycles-output-summary-25,cycles-27.to-cycles-output-summary-25,cycles-59.to-cycles-output-summary-25,cycles-37.to-cycles-output-summary-25,cycles-62.to-cycles-output-summary-25,cycles-12.to-cycles-output-summary-25,cycles-55.to-cycles-output-summary-25,cycles-11.to-cycles-output-summary-25,cycles-29.to-cycles-output-summary-25,cycles-38.to-cycles-output-summary-25,cycles-53.to-cycles-output-summary-25,cycles-14.to-cycles-output-summary-25,cycles-8.to-cycles-output-summary-25,cycles-49.to-cycles-output-summary-25,cycles-4.to-cycles-output-summary-25,cycles-26.to-cycles-output-summary-25
+    - name: FID_OUTPUTS
+      value: to-cycles-plots-66:75142
+    inputs:
+    - producer: cycles-16
+      object: to-cycles-output-summary-25
+    - producer: cycles-27
+      object: to-cycles-output-summary-25
+    - producer: cycles-59
+      object: to-cycles-output-summary-25
+    - producer: cycles-37
+      object: to-cycles-output-summary-25
+    - producer: cycles-62
+      object: to-cycles-output-summary-25
+    - producer: cycles-12
+      object: to-cycles-output-summary-25
+    - producer: cycles-55
+      object: to-cycles-output-summary-25
+    - producer: cycles-11
+      object: to-cycles-output-summary-25
+    - producer: cycles-29
+      object: to-cycles-output-summary-25
+    - producer: cycles-38
+      object: to-cycles-output-summary-25
+    - producer: cycles-53
+      object: to-cycles-output-summary-25
+    - producer: cycles-14
+      object: to-cycles-output-summary-25
+    - producer: cycles-8
+      object: to-cycles-output-summary-25
+    - producer: cycles-49
+      object: to-cycles-output-summary-25
+    - producer: cycles-4
+      object: to-cycles-output-summary-25
+    - producer: cycles-26
+      object: to-cycles-output-summary-25
+    outputs:
+    - name: to-cycles-plots-66
+      dataSize: '75142'
+  - name: cycles-26
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-63
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 22
+    runtimeProfile:
+      cse-lambda1: 22.397
+      cse-isha: 22.397
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '22.397'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-63.to-cycles-26
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-6:6256,to-cycles-output-summary-25:6256
+    inputs:
+    - producer: baseline-cycles-63
+      object: to-cycles-26
+    outputs:
+    - name: to-cycles-fertilizer-increase-6
+      dataSize: '6256'
+    - name: to-cycles-output-summary-25
+      dataSize: '6256'
+  - name: cycles-27
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-43
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.497
+      cse-isha: 1.497
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.497'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-43.to-cycles-27
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6255,to-cycles-fertilizer-increase-64:6255
+    inputs:
+    - producer: baseline-cycles-43
+      object: to-cycles-27
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6255'
+    - name: to-cycles-fertilizer-increase-64
+      dataSize: '6255'
+  - name: fertilizer-increase-cycles-28
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-50
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 8
+    runtimeProfile:
+      cse-lambda1: 8.127
+      cse-isha: 8.127
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '8.127'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-50.to-fertilizer-increase-cycles-28
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-51:6257
+    inputs:
+    - producer: baseline-cycles-50
+      object: to-fertilizer-increase-cycles-28
+    outputs:
+    - name: to-cycles-fertilizer-increase-51
+      dataSize: '6257'
+  - name: cycles-29
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-13
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 11.821
+      cse-isha: 11.821
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '11.821'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-13.to-cycles-29
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6256,to-cycles-fertilizer-increase-21:6256
+    inputs:
+    - producer: baseline-cycles-13
+      object: to-cycles-29
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6256'
+    - name: to-cycles-fertilizer-increase-21
+      dataSize: '6256'
+  - name: fertilizer-increase-cycles-30
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-43
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.558
+      cse-isha: 1.558
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.558'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-43.to-fertilizer-increase-cycles-30
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-64:6254
+    inputs:
+    - producer: baseline-cycles-43
+      object: to-fertilizer-increase-cycles-30
+    outputs:
+    - name: to-cycles-fertilizer-increase-64
+      dataSize: '6254'
+  - name: fertilizer-increase-cycles-31
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-23
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 11
+    runtimeProfile:
+      cse-lambda1: 10.698
+      cse-isha: 10.698
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.698'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-23.to-fertilizer-increase-cycles-31
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-2:6254
+    inputs:
+    - producer: baseline-cycles-23
+      object: to-fertilizer-increase-cycles-31
+    outputs:
+    - name: to-cycles-fertilizer-increase-2
+      dataSize: '6254'
+  - name: fertilizer-increase-cycles-32
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-40
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 23
+    runtimeProfile:
+      cse-lambda1: 22.977
+      cse-isha: 22.977
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '22.977'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-40.to-fertilizer-increase-cycles-32
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-41:6259
+    inputs:
+    - producer: baseline-cycles-40
+      object: to-fertilizer-increase-cycles-32
+    outputs:
+    - name: to-cycles-fertilizer-increase-41
+      dataSize: '6259'
+  - name: baseline-cycles-33
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 11.54
+      cse-isha: 11.54
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '11.54'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-48:37728,to-cycles-8:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-48
+      dataSize: '37728'
+    - name: to-cycles-8
+      dataSize: '37728'
+  - name: baseline-cycles-34
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 9
+    runtimeProfile:
+      cse-lambda1: 9.208
+      cse-isha: 9.208
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '9.208'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-5:37728,to-cycles-4:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-5
+      dataSize: '37728'
+    - name: to-cycles-4
+      dataSize: '37728'
+  - name: cycles-fertilizer-increase-35
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-48
+    - cycles-8
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.049
+      cse-isha: 0.049
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.049'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-48.to-cycles-fertilizer-increase-35,cycles-8.to-cycles-fertilizer-increase-35
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8408
+    inputs:
+    - producer: fertilizer-increase-cycles-48
+      object: to-cycles-fertilizer-increase-35
+    - producer: cycles-8
+      object: to-cycles-fertilizer-increase-35
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8408'
+  - name: baseline-cycles-36
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 10
+    runtimeProfile:
+      cse-lambda1: 9.981
+      cse-isha: 9.981
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '9.981'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-24:37728,to-cycles-14:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-24
+      dataSize: '37728'
+    - name: to-cycles-14
+      dataSize: '37728'
+  - name: cycles-37
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-3
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 13
+    runtimeProfile:
+      cse-lambda1: 12.73
+      cse-isha: 12.73
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.73'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-3.to-cycles-37
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6257,to-cycles-fertilizer-increase-1:6257
+    inputs:
+    - producer: baseline-cycles-3
+      object: to-cycles-37
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6257'
+    - name: to-cycles-fertilizer-increase-1
+      dataSize: '6257'
+  - name: cycles-38
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-40
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 24
+    runtimeProfile:
+      cse-lambda1: 23.82
+      cse-isha: 23.82
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '23.82'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-40.to-cycles-38
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6258,to-cycles-fertilizer-increase-41:6258
+    inputs:
+    - producer: baseline-cycles-40
+      object: to-cycles-38
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6258'
+    - name: to-cycles-fertilizer-increase-41
+      dataSize: '6258'
+  - name: cycles-fertilizer-increase-39
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-52
+    - cycles-62
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.049
+      cse-isha: 0.049
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.049'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-52.to-cycles-fertilizer-increase-39,cycles-62.to-cycles-fertilizer-increase-39
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8426
+    inputs:
+    - producer: fertilizer-increase-cycles-52
+      object: to-cycles-fertilizer-increase-39
+    - producer: cycles-62
+      object: to-cycles-fertilizer-increase-39
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8426'
+  - name: baseline-cycles-40
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 11
+    runtimeProfile:
+      cse-lambda1: 11.004
+      cse-isha: 11.004
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '11.004'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-cycles-38:37728,to-fertilizer-increase-cycles-32:37728
+    outputs:
+    - name: to-cycles-38
+      dataSize: '37728'
+    - name: to-fertilizer-increase-cycles-32
+      dataSize: '37728'
+  - name: cycles-fertilizer-increase-41
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-38
+    - fertilizer-increase-cycles-32
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.049
+      cse-isha: 0.049
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.049'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-38.to-cycles-fertilizer-increase-41,fertilizer-increase-cycles-32.to-cycles-fertilizer-increase-41
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8444
+    inputs:
+    - producer: cycles-38
+      object: to-cycles-fertilizer-increase-41
+    - producer: fertilizer-increase-cycles-32
+      object: to-cycles-fertilizer-increase-41
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8444'
+  - name: cycles-fertilizer-increase-42
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-44
+    - cycles-49
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.057
+      cse-isha: 0.057
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.057'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-44.to-cycles-fertilizer-increase-42,cycles-49.to-cycles-fertilizer-increase-42
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8318
+    inputs:
+    - producer: fertilizer-increase-cycles-44
+      object: to-cycles-fertilizer-increase-42
+    - producer: cycles-49
+      object: to-cycles-fertilizer-increase-42
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8318'
+  - name: baseline-cycles-43
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 12.16
+      cse-isha: 12.16
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.16'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-30:37728,to-cycles-27:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-30
+      dataSize: '37728'
+    - name: to-cycles-27
+      dataSize: '37728'
+  - name: fertilizer-increase-cycles-44
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-46
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 12.267
+      cse-isha: 12.267
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.267'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-46.to-fertilizer-increase-cycles-44
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-42:6256
+    inputs:
+    - producer: baseline-cycles-46
+      object: to-fertilizer-increase-cycles-44
+    outputs:
+    - name: to-cycles-fertilizer-increase-42
+      dataSize: '6256'
+  - name: baseline-cycles-45
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 11.683
+      cse-isha: 11.683
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '11.683'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-52:37728,to-cycles-62:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-52
+      dataSize: '37728'
+    - name: to-cycles-62
+      dataSize: '37728'
+  - name: baseline-cycles-46
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 14
+    runtimeProfile:
+      cse-lambda1: 13.82
+      cse-isha: 13.82
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '13.82'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-44:37728,to-cycles-49:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-44
+      dataSize: '37728'
+    - name: to-cycles-49
+      dataSize: '37728'
+  - name: fertilizer-increase-cycles-47
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-7
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 21
+    runtimeProfile:
+      cse-lambda1: 20.717
+      cse-isha: 20.717
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '20.717'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-7.to-fertilizer-increase-cycles-47
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-10:6258
+    inputs:
+    - producer: baseline-cycles-7
+      object: to-fertilizer-increase-cycles-47
+    outputs:
+    - name: to-cycles-fertilizer-increase-10
+      dataSize: '6258'
+  - name: fertilizer-increase-cycles-48
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-33
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 23
+    runtimeProfile:
+      cse-lambda1: 23.377
+      cse-isha: 23.377
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '23.377'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-33.to-fertilizer-increase-cycles-48
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-35:6257
+    inputs:
+    - producer: baseline-cycles-33
+      object: to-fertilizer-increase-cycles-48
+    outputs:
+    - name: to-cycles-fertilizer-increase-35
+      dataSize: '6257'
+  - name: cycles-49
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-46
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 12.417
+      cse-isha: 12.417
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.417'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-46.to-cycles-49
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-42:6257,to-cycles-output-summary-25:6257
+    inputs:
+    - producer: baseline-cycles-46
+      object: to-cycles-49
+    outputs:
+    - name: to-cycles-fertilizer-increase-42
+      dataSize: '6257'
+    - name: to-cycles-output-summary-25
+      dataSize: '6257'
+  - name: baseline-cycles-50
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 13
+    runtimeProfile:
+      cse-lambda1: 12.708
+      cse-isha: 12.708
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.708'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-cycles-11:37728,to-fertilizer-increase-cycles-28:37728
+    outputs:
+    - name: to-cycles-11
+      dataSize: '37728'
+    - name: to-fertilizer-increase-cycles-28
+      dataSize: '37728'
+  - name: cycles-fertilizer-increase-51
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-28
+    - cycles-11
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.049
+      cse-isha: 0.049
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.049'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-28.to-cycles-fertilizer-increase-51,cycles-11.to-cycles-fertilizer-increase-51
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8408
+    inputs:
+    - producer: fertilizer-increase-cycles-28
+      object: to-cycles-fertilizer-increase-51
+    - producer: cycles-11
+      object: to-cycles-fertilizer-increase-51
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8408'
+  - name: fertilizer-increase-cycles-52
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-45
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 24
+    runtimeProfile:
+      cse-lambda1: 24.428
+      cse-isha: 24.428
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '24.428'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-45.to-fertilizer-increase-cycles-52
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-39:6258
+    inputs:
+    - producer: baseline-cycles-45
+      object: to-fertilizer-increase-cycles-52
+    outputs:
+    - name: to-cycles-fertilizer-increase-39
+      dataSize: '6258'
+  - name: cycles-53
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-23
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 11
+    runtimeProfile:
+      cse-lambda1: 10.914
+      cse-isha: 10.914
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.914'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-23.to-cycles-53
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-2:6255,to-cycles-output-summary-25:6255
+    inputs:
+    - producer: baseline-cycles-23
+      object: to-cycles-53
+    outputs:
+    - name: to-cycles-fertilizer-increase-2
+      dataSize: '6255'
+    - name: to-cycles-output-summary-25
+      dataSize: '6255'
+  - name: baseline-cycles-54
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 11.847
+      cse-isha: 11.847
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '11.847'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-20:37728,to-cycles-16:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-20
+      dataSize: '37728'
+    - name: to-cycles-16
+      dataSize: '37728'
+  - name: cycles-55
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-7
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 21
+    runtimeProfile:
+      cse-lambda1: 20.541
+      cse-isha: 20.541
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '20.541'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-7.to-cycles-55
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6257,to-cycles-fertilizer-increase-10:6257
+    inputs:
+    - producer: baseline-cycles-7
+      object: to-cycles-55
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6257'
+    - name: to-cycles-fertilizer-increase-10
+      dataSize: '6257'
+  - name: cycles-fertilizer-increase-56
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-20
+    - cycles-16
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.136
+      cse-isha: 0.136
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.136'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-20.to-cycles-fertilizer-increase-56,cycles-16.to-cycles-fertilizer-increase-56
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8304
+    inputs:
+    - producer: fertilizer-increase-cycles-20
+      object: to-cycles-fertilizer-increase-56
+    - producer: cycles-16
+      object: to-cycles-fertilizer-increase-56
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8304'
+  - name: fertilizer-increase-cycles-57
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-3
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 13
+    runtimeProfile:
+      cse-lambda1: 12.589
+      cse-isha: 12.589
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.589'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-3.to-fertilizer-increase-cycles-57
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-1:6258
+    inputs:
+    - producer: baseline-cycles-3
+      object: to-fertilizer-increase-cycles-57
+    outputs:
+    - name: to-cycles-fertilizer-increase-1
+      dataSize: '6258'
+  - name: fertilizer-increase-cycles-58
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-63
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 23
+    runtimeProfile:
+      cse-lambda1: 22.58
+      cse-isha: 22.58
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '22.58'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-63.to-fertilizer-increase-cycles-58
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-6:6255
+    inputs:
+    - producer: baseline-cycles-63
+      object: to-fertilizer-increase-cycles-58
+    outputs:
+    - name: to-cycles-fertilizer-increase-6
+      dataSize: '6255'
+  - name: cycles-59
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-60
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 24
+    runtimeProfile:
+      cse-lambda1: 24.295
+      cse-isha: 24.295
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '24.295'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-60.to-cycles-59
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6256,to-cycles-fertilizer-increase-61:6256
+    inputs:
+    - producer: baseline-cycles-60
+      object: to-cycles-59
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6256'
+    - name: to-cycles-fertilizer-increase-61
+      dataSize: '6256'
+  - name: baseline-cycles-60
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 12.47
+      cse-isha: 12.47
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.47'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-cycles-59:37728,to-fertilizer-increase-cycles-18:37728
+    outputs:
+    - name: to-cycles-59
+      dataSize: '37728'
+    - name: to-fertilizer-increase-cycles-18
+      dataSize: '37728'
+  - name: cycles-fertilizer-increase-61
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-59
+    - fertilizer-increase-cycles-18
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.057
+      cse-isha: 0.057
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.057'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-59.to-cycles-fertilizer-increase-61,fertilizer-increase-cycles-18.to-cycles-fertilizer-increase-61
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8300
+    inputs:
+    - producer: cycles-59
+      object: to-cycles-fertilizer-increase-61
+    - producer: fertilizer-increase-cycles-18
+      object: to-cycles-fertilizer-increase-61
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8300'
+  - name: cycles-62
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-45
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 23
+    runtimeProfile:
+      cse-lambda1: 23.183
+      cse-isha: 23.183
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '23.183'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-45.to-cycles-62
+    - name: FID_OUTPUTS
+      value: to-cycles-output-summary-25:6257,to-cycles-fertilizer-increase-39:6257
+    inputs:
+    - producer: baseline-cycles-45
+      object: to-cycles-62
+    outputs:
+    - name: to-cycles-output-summary-25
+      dataSize: '6257'
+    - name: to-cycles-fertilizer-increase-39
+      dataSize: '6257'
+  - name: baseline-cycles-63
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 9
+    runtimeProfile:
+      cse-lambda1: 9.274
+      cse-isha: 9.274
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '9.274'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-fertilizer-increase-cycles-58:37728,to-cycles-26:37728
+    outputs:
+    - name: to-fertilizer-increase-cycles-58
+      dataSize: '37728'
+    - name: to-cycles-26
+      dataSize: '37728'
+  - name: cycles-fertilizer-increase-64
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-30
+    - cycles-27
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.05
+      cse-isha: 0.05
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.05'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-30.to-cycles-fertilizer-increase-64,cycles-27.to-cycles-fertilizer-increase-64
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8296
+    inputs:
+    - producer: fertilizer-increase-cycles-30
+      object: to-cycles-fertilizer-increase-64
+    - producer: cycles-27
+      object: to-cycles-fertilizer-increase-64
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8296'
+  - name: fertilizer-increase-cycles-65
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - baseline-cycles-13
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 13
+    runtimeProfile:
+      cse-lambda1: 12.921
+      cse-isha: 12.921
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.921'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: baseline-cycles-13.to-fertilizer-increase-cycles-65
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-21:6255
+    inputs:
+    - producer: baseline-cycles-13
+      object: to-fertilizer-increase-cycles-65
+    outputs:
+    - name: to-cycles-fertilizer-increase-21
+      dataSize: '6255'
+  - name: cycles-plots-66
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - cycles-output-summary-25
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 127
+    runtimeProfile:
+      cse-lambda1: 126.589
+      cse-isha: 126.589
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '126.589'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: cycles-output-summary-25.to-cycles-plots-66
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: cycles-output-summary-25
+      object: to-cycles-plots-66
+  - name: cycles-fertilizer-increase-67
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fertilizer-increase-cycles-24
+    - cycles-14
+    resources:
+      cpu: '1'
+      memory: 513Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.048
+      cse-isha: 0.048
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.048'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fertilizer-increase-cycles-24.to-cycles-fertilizer-increase-67,cycles-14.to-cycles-fertilizer-increase-67
+    - name: FID_OUTPUTS
+      value: to-cycles-fertilizer-increase-17:8314
+    inputs:
+    - producer: fertilizer-increase-cycles-24
+      object: to-cycles-fertilizer-increase-67
+    - producer: cycles-14
+      object: to-cycles-fertilizer-increase-67
+    outputs:
+    - name: to-cycles-fertilizer-increase-17
+      dataSize: '8314'

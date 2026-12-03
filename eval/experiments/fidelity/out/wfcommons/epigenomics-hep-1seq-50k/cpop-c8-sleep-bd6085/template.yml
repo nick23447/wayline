@@ -1,0 +1,2804 @@
+apiVersion: wl.io/v1
+kind: ODAGTemplate
+metadata:
+  name: epigenomics-hep-1seq-50k-cpop-c8-sleep-bd6085
+  namespace: wl-runs
+  labels:
+    fidelity/c: '8'
+    fidelity/mode: sleep
+    fidelity/scheduler: cpop
+    fidelity/sec-per-cost: '1.0'
+    fidelity/bytes-per-size: '1.0'
+    fidelity/hash-rate: '0.0'
+  annotations:
+    fidelity/speed: cse-lambda1=1.0,cse-isha=1.0
+spec:
+  scheduler: random
+  schedulerConfig:
+    nodeOrder:
+      cse-isha:
+      - fastqsplit-hep2-msp1-digests-s-51
+      - filtercontams-hep2-msp1-38
+      - filtercontams-hep2-msp1-44
+      - filtercontams-hep2-msp1-36
+      - filtercontams-hep2-msp1-41
+      - filtercontams-hep2-msp1-43
+      - filtercontams-hep2-msp1-5
+      - filtercontams-hep2-msp1-58
+      - filtercontams-hep2-msp1-4
+      - sol2sanger-hep2-msp1-digests-s-16
+      - fast2bfq-hep2-msp1-digests-s-1-7
+      - sol2sanger-hep2-msp1-digests-s-8
+      - sol2sanger-hep2-msp1-digests-s-56
+      - sol2sanger-hep2-msp1-digests-s-72
+      - sol2sanger-hep2-msp1-digests-s-2
+      - sol2sanger-hep2-msp1-digests-s-65
+      - sol2sanger-hep2-msp1-digests-s-19
+      - sol2sanger-hep2-msp1-digests-s-60
+      - fast2bfq-hep2-msp1-digests-s-1-26
+      - map-hep2-msp1-digests-s-1-45
+      - fast2bfq-hep2-msp1-digests-s-1-73
+      - map-hep2-msp1-digests-s-1-53
+      - fast2bfq-hep2-msp1-digests-s-1-18
+      - fast2bfq-hep2-msp1-digests-s-1-29
+      - map-hep2-msp1-digests-s-1-20
+      - fast2bfq-hep2-msp1-digests-s-1-59
+      - map-hep2-msp1-digests-s-1-12
+      - fast2bfq-hep2-msp1-digests-s-1-34
+      - map-hep2-msp1-digests-s-1-30
+      - filtercontams-hep2-msp1-21
+      - fast2bfq-hep2-msp1-digests-s-1-61
+      - map-hep2-msp1-digests-s-1-48
+      - map-hep2-msp1-digests-s-1-67
+      - map-hep2-msp1-digests-s-1-23
+      cse-lambda1:
+      - filtercontams-hep2-msp1-25
+      - filtercontams-hep2-msp1-6
+      - filtercontams-hep2-msp1-1
+      - filtercontams-hep2-msp1-39
+      - filtercontams-hep2-msp1-33
+      - filtercontams-hep2-msp1-62
+      - filtercontams-hep2-msp1-3
+      - filtercontams-hep2-msp1-40
+      - sol2sanger-hep2-msp1-digests-s-50
+      - sol2sanger-hep2-msp1-digests-s-11
+      - sol2sanger-hep2-msp1-digests-s-24
+      - fast2bfq-hep2-msp1-digests-s-1-69
+      - fast2bfq-hep2-msp1-digests-s-1-70
+      - fast2bfq-hep2-msp1-digests-s-1-28
+      - map-hep2-msp1-digests-s-1-14
+      - map-hep2-msp1-digests-s-1-71
+      - map-hep2-msp1-digests-s-1-31
+      - sol2sanger-hep2-msp1-digests-s-13
+      - fast2bfq-hep2-msp1-digests-s-1-63
+      - sol2sanger-hep2-msp1-digests-s-10
+      - fast2bfq-hep2-msp1-digests-s-1-37
+      - map-hep2-msp1-digests-s-1-52
+      - map-hep2-msp1-digests-s-1-49
+      - sol2sanger-hep2-msp1-digests-s-55
+      - sol2sanger-hep2-msp1-digests-s-32
+      - fast2bfq-hep2-msp1-digests-s-1-22
+      - sol2sanger-hep2-msp1-digests-s-15
+      - map-hep2-msp1-digests-s-1-54
+      - fast2bfq-hep2-msp1-digests-s-1-9
+      - fast2bfq-hep2-msp1-digests-s-1-35
+      - map-hep2-msp1-digests-s-1-68
+      - map-hep2-msp1-digests-s-1-57
+      - sol2sanger-hep2-msp1-digests-s-27
+      - fast2bfq-hep2-msp1-digests-s-1-17
+      - map-hep2-msp1-digests-s-1-47
+      - mapmerge-hep2-msp1-digests-s-1-64
+      - mapmerge-hep2-msp1-digests-66
+      - chr21-46
+      - pileup-42
+    enactOrder: order
+  profiling:
+    enabled: false
+    runtimeSource: manual
+    bandwidthSource: external
+  retention:
+    data:
+      policy: keepLatest
+      keepRuns: 1
+  tasks:
+  - name: filtercontams-hep2-msp1-1
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.705
+      cse-isha: 0.705
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.705'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-1
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-24:6389424
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-1
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-24
+      dataSize: '6389424'
+  - name: sol2sanger-hep2-msp1-digests-s-2
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-36
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 14
+    runtimeProfile:
+      cse-lambda1: 13.574
+      cse-isha: 13.574
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '13.574'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-36.to-sol2sanger-hep2-msp1-digests-s-2
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-59:4843441
+    inputs:
+    - producer: filtercontams-hep2-msp1-36
+      object: to-sol2sanger-hep2-msp1-digests-s-2
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-59
+      dataSize: '4843441'
+  - name: filtercontams-hep2-msp1-3
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 16
+    runtimeProfile:
+      cse-lambda1: 16.162
+      cse-isha: 16.162
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '16.162'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-3
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-32:6458418
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-3
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-32
+      dataSize: '6458418'
+  - name: filtercontams-hep2-msp1-4
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 17
+    runtimeProfile:
+      cse-lambda1: 17.043
+      cse-isha: 17.043
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '17.043'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-4
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-60:6456082
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-4
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-60
+      dataSize: '6456082'
+  - name: filtercontams-hep2-msp1-5
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 10
+    runtimeProfile:
+      cse-lambda1: 10.187
+      cse-isha: 10.187
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.187'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-5
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-16:6381912
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-5
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-16
+      dataSize: '6381912'
+  - name: filtercontams-hep2-msp1-6
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 12
+    runtimeProfile:
+      cse-lambda1: 11.577
+      cse-isha: 11.577
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '11.577'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-6
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-10:6381178
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-6
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-10
+      dataSize: '6381178'
+  - name: fast2bfq-hep2-msp1-digests-s-1-7
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-16
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.366
+      cse-isha: 3.366
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.366'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-16.to-fast2bfq-hep2-msp1-digests-s-1-7
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-49:1103888
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-16
+      object: to-fast2bfq-hep2-msp1-digests-s-1-7
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-49
+      dataSize: '1103888'
+  - name: sol2sanger-hep2-msp1-digests-s-8
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-38
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 13
+    runtimeProfile:
+      cse-lambda1: 13.395
+      cse-isha: 13.395
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '13.395'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-38.to-sol2sanger-hep2-msp1-digests-s-8
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-29:4835396
+    inputs:
+    - producer: filtercontams-hep2-msp1-38
+      object: to-sol2sanger-hep2-msp1-digests-s-8
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-29
+      dataSize: '4835396'
+  - name: fast2bfq-hep2-msp1-digests-s-1-9
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-32
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.901
+      cse-isha: 0.901
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.901'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-32.to-fast2bfq-hep2-msp1-digests-s-1-9
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-57:1167285
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-32
+      object: to-fast2bfq-hep2-msp1-digests-s-1-9
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-57
+      dataSize: '1167285'
+  - name: sol2sanger-hep2-msp1-digests-s-10
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-6
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.696
+      cse-isha: 0.696
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.696'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-6.to-sol2sanger-hep2-msp1-digests-s-10
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-37:4886199
+    inputs:
+    - producer: filtercontams-hep2-msp1-6
+      object: to-sol2sanger-hep2-msp1-digests-s-10
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-37
+      dataSize: '4886199'
+  - name: sol2sanger-hep2-msp1-digests-s-11
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-62
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 7
+    runtimeProfile:
+      cse-lambda1: 6.989
+      cse-isha: 6.989
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '6.989'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-62.to-sol2sanger-hep2-msp1-digests-s-11
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-69:4935199
+    inputs:
+    - producer: filtercontams-hep2-msp1-62
+      object: to-sol2sanger-hep2-msp1-digests-s-11
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-69
+      dataSize: '4935199'
+  - name: map-hep2-msp1-digests-s-1-12
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-59
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 55
+    runtimeProfile:
+      cse-lambda1: 55.052
+      cse-isha: 55.052
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '55.052'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-59.to-map-hep2-msp1-digests-s-1-12
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:578789
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-59
+      object: to-map-hep2-msp1-digests-s-1-12
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '578789'
+  - name: sol2sanger-hep2-msp1-digests-s-13
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-39
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.28
+      cse-isha: 1.28
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.28'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-39.to-sol2sanger-hep2-msp1-digests-s-13
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-63:4882532
+    inputs:
+    - producer: filtercontams-hep2-msp1-39
+      object: to-sol2sanger-hep2-msp1-digests-s-13
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-63
+      dataSize: '4882532'
+  - name: map-hep2-msp1-digests-s-1-14
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-70
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 59
+    runtimeProfile:
+      cse-lambda1: 58.808
+      cse-isha: 58.808
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '58.808'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-70.to-map-hep2-msp1-digests-s-1-14
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:616110
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-70
+      object: to-map-hep2-msp1-digests-s-1-14
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '616110'
+  - name: sol2sanger-hep2-msp1-digests-s-15
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-33
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.005
+      cse-isha: 1.005
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.005'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-33.to-sol2sanger-hep2-msp1-digests-s-15
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-35:4949148
+    inputs:
+    - producer: filtercontams-hep2-msp1-33
+      object: to-sol2sanger-hep2-msp1-digests-s-15
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-35
+      dataSize: '4949148'
+  - name: sol2sanger-hep2-msp1-digests-s-16
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-5
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.102
+      cse-isha: 0.102
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.102'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-5.to-sol2sanger-hep2-msp1-digests-s-16
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-7:4886741
+    inputs:
+    - producer: filtercontams-hep2-msp1-5
+      object: to-sol2sanger-hep2-msp1-digests-s-16
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-7
+      dataSize: '4886741'
+  - name: fast2bfq-hep2-msp1-digests-s-1-17
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-27
+    resources:
+      cpu: '1'
+      memory: 520Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.628
+      cse-isha: 1.628
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.628'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-27.to-fast2bfq-hep2-msp1-digests-s-1-17
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-47:755757
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-27
+      object: to-fast2bfq-hep2-msp1-digests-s-1-17
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-47
+      dataSize: '755757'
+  - name: fast2bfq-hep2-msp1-digests-s-1-18
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-56
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 2.602
+      cse-isha: 2.602
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.602'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-56.to-fast2bfq-hep2-msp1-digests-s-1-18
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-30:1146248
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-56
+      object: to-fast2bfq-hep2-msp1-digests-s-1-18
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-30
+      dataSize: '1146248'
+  - name: sol2sanger-hep2-msp1-digests-s-19
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-43
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.399
+      cse-isha: 2.399
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.399'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-43.to-sol2sanger-hep2-msp1-digests-s-19
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-26:4816837
+    inputs:
+    - producer: filtercontams-hep2-msp1-43
+      object: to-sol2sanger-hep2-msp1-digests-s-19
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-26
+      dataSize: '4816837'
+  - name: map-hep2-msp1-digests-s-1-20
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-29
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 56
+    runtimeProfile:
+      cse-lambda1: 55.69
+      cse-isha: 55.69
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '55.69'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-29.to-map-hep2-msp1-digests-s-1-20
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:647731
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-29
+      object: to-map-hep2-msp1-digests-s-1-20
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '647731'
+  - name: filtercontams-hep2-msp1-21
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 530Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 6
+    runtimeProfile:
+      cse-lambda1: 6.276
+      cse-isha: 6.276
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '6.276'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-21
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-27:4436434
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-21
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-27
+      dataSize: '4436434'
+  - name: fast2bfq-hep2-msp1-digests-s-1-22
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-55
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.646
+      cse-isha: 0.646
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.646'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-55.to-fast2bfq-hep2-msp1-digests-s-1-22
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-54:1131656
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-55
+      object: to-fast2bfq-hep2-msp1-digests-s-1-22
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-54
+      dataSize: '1131656'
+  - name: map-hep2-msp1-digests-s-1-23
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-63
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 41
+    runtimeProfile:
+      cse-lambda1: 40.607
+      cse-isha: 40.607
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '40.607'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-63.to-map-hep2-msp1-digests-s-1-23
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:547713
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-63
+      object: to-map-hep2-msp1-digests-s-1-23
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '547713'
+  - name: sol2sanger-hep2-msp1-digests-s-24
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-1
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 7
+    runtimeProfile:
+      cse-lambda1: 6.764
+      cse-isha: 6.764
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '6.764'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-1.to-sol2sanger-hep2-msp1-digests-s-24
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-28:4892317
+    inputs:
+    - producer: filtercontams-hep2-msp1-1
+      object: to-sol2sanger-hep2-msp1-digests-s-24
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-28
+      dataSize: '4892317'
+  - name: filtercontams-hep2-msp1-25
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 15
+    runtimeProfile:
+      cse-lambda1: 15.34
+      cse-isha: 15.34
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '15.34'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-25
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-55:6383826
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-25
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-55
+      dataSize: '6383826'
+  - name: fast2bfq-hep2-msp1-digests-s-1-26
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-19
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 3
+    runtimeProfile:
+      cse-lambda1: 3.24
+      cse-isha: 3.24
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '3.24'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-19.to-fast2bfq-hep2-msp1-digests-s-1-26
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-45:1177036
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-19
+      object: to-fast2bfq-hep2-msp1-digests-s-1-26
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-45
+      dataSize: '1177036'
+  - name: sol2sanger-hep2-msp1-digests-s-27
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-21
+    resources:
+      cpu: '1'
+      memory: 527Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.255
+      cse-isha: 0.255
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.255'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-21.to-sol2sanger-hep2-msp1-digests-s-27
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-17:3397227
+    inputs:
+    - producer: filtercontams-hep2-msp1-21
+      object: to-sol2sanger-hep2-msp1-digests-s-27
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-17
+      dataSize: '3397227'
+  - name: fast2bfq-hep2-msp1-digests-s-1-28
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-24
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.269
+      cse-isha: 2.269
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.269'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-24.to-fast2bfq-hep2-msp1-digests-s-1-28
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-71:1152898
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-24
+      object: to-fast2bfq-hep2-msp1-digests-s-1-28
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-71
+      dataSize: '1152898'
+  - name: fast2bfq-hep2-msp1-digests-s-1-29
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-8
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.501
+      cse-isha: 0.501
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.501'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-8.to-fast2bfq-hep2-msp1-digests-s-1-29
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-20:1200650
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-8
+      object: to-fast2bfq-hep2-msp1-digests-s-1-29
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-20
+      dataSize: '1200650'
+  - name: map-hep2-msp1-digests-s-1-30
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-18
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 57
+    runtimeProfile:
+      cse-lambda1: 56.947
+      cse-isha: 56.947
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '56.947'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-18.to-map-hep2-msp1-digests-s-1-30
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:576422
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-18
+      object: to-map-hep2-msp1-digests-s-1-30
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '576422'
+  - name: map-hep2-msp1-digests-s-1-31
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-69
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 61
+    runtimeProfile:
+      cse-lambda1: 61.066
+      cse-isha: 61.066
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '61.066'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-69.to-map-hep2-msp1-digests-s-1-31
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:632954
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-69
+      object: to-map-hep2-msp1-digests-s-1-31
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '632954'
+  - name: sol2sanger-hep2-msp1-digests-s-32
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-3
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.259
+      cse-isha: 1.259
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.259'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-3.to-sol2sanger-hep2-msp1-digests-s-32
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-9:4944874
+    inputs:
+    - producer: filtercontams-hep2-msp1-3
+      object: to-sol2sanger-hep2-msp1-digests-s-32
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-9
+      dataSize: '4944874'
+  - name: filtercontams-hep2-msp1-33
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 17
+    runtimeProfile:
+      cse-lambda1: 16.617
+      cse-isha: 16.617
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '16.617'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-33
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-15:6463886
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-33
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-15
+      dataSize: '6463886'
+  - name: fast2bfq-hep2-msp1-digests-s-1-34
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-60
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.308
+      cse-isha: 2.308
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.308'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-60.to-fast2bfq-hep2-msp1-digests-s-1-34
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-67:1186725
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-60
+      object: to-fast2bfq-hep2-msp1-digests-s-1-34
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-67
+      dataSize: '1186725'
+  - name: fast2bfq-hep2-msp1-digests-s-1-35
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-15
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.336
+      cse-isha: 0.336
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.336'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-15.to-fast2bfq-hep2-msp1-digests-s-1-35
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-68:1151621
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-15
+      object: to-fast2bfq-hep2-msp1-digests-s-1-35
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-68
+      dataSize: '1151621'
+  - name: filtercontams-hep2-msp1-36
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 15
+    runtimeProfile:
+      cse-lambda1: 15.333
+      cse-isha: 15.333
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '15.333'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-36
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-2:6294542
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-36
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-2
+      dataSize: '6294542'
+  - name: fast2bfq-hep2-msp1-digests-s-1-37
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-10
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.304
+      cse-isha: 0.304
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.304'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-10.to-fast2bfq-hep2-msp1-digests-s-1-37
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-52:1089512
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-10
+      object: to-fast2bfq-hep2-msp1-digests-s-1-37
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-52
+      dataSize: '1089512'
+  - name: filtercontams-hep2-msp1-38
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 14
+    runtimeProfile:
+      cse-lambda1: 13.897
+      cse-isha: 13.897
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '13.897'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-38
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-8:6267112
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-38
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-8
+      dataSize: '6267112'
+  - name: filtercontams-hep2-msp1-39
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 10
+    runtimeProfile:
+      cse-lambda1: 10.183
+      cse-isha: 10.183
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '10.183'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-39
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-13:6376644
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-39
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-13
+      dataSize: '6376644'
+  - name: filtercontams-hep2-msp1-40
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.37
+      cse-isha: 0.37
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.37'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-40
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-50:6456760
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-40
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-50
+      dataSize: '6456760'
+  - name: filtercontams-hep2-msp1-41
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 15
+    runtimeProfile:
+      cse-lambda1: 15.255
+      cse-isha: 15.255
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '15.255'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-41
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-72:6313494
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-41
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-72
+      dataSize: '6313494'
+  - name: pileup-42
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - chr21-46
+    resources:
+      cpu: '1'
+      memory: 530Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 24
+    runtimeProfile:
+      cse-lambda1: 24.45
+      cse-isha: 24.45
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '24.45'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: chr21-46.to-pileup-42
+    - name: FID_OUTPUTS
+      value: ''
+    inputs:
+    - producer: chr21-46
+      object: to-pileup-42
+  - name: filtercontams-hep2-msp1-43
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 17
+    runtimeProfile:
+      cse-lambda1: 16.842
+      cse-isha: 16.842
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '16.842'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-43
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-19:6260234
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-43
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-19
+      dataSize: '6260234'
+  - name: filtercontams-hep2-msp1-44
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 14
+    runtimeProfile:
+      cse-lambda1: 13.897
+      cse-isha: 13.897
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '13.897'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-44
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-56:6288834
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-44
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-56
+      dataSize: '6288834'
+  - name: map-hep2-msp1-digests-s-1-45
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-26
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 60
+    runtimeProfile:
+      cse-lambda1: 60.014
+      cse-isha: 60.014
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '60.014'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-26.to-map-hep2-msp1-digests-s-1-45
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:620288
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-26
+      object: to-map-hep2-msp1-digests-s-1-45
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '620288'
+  - name: chr21-46
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - mapmerge-hep2-msp1-digests-66
+    resources:
+      cpu: '1'
+      memory: 547Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.115
+      cse-isha: 2.115
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.115'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: mapmerge-hep2-msp1-digests-66.to-chr21-46
+    - name: FID_OUTPUTS
+      value: to-pileup-42:8978657
+    inputs:
+    - producer: mapmerge-hep2-msp1-digests-66
+      object: to-chr21-46
+    outputs:
+    - name: to-pileup-42
+      dataSize: '8978657'
+  - name: map-hep2-msp1-digests-s-1-47
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-17
+    resources:
+      cpu: '1'
+      memory: 515Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 39
+    runtimeProfile:
+      cse-lambda1: 39.152
+      cse-isha: 39.152
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '39.152'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-17.to-map-hep2-msp1-digests-s-1-47
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:354325
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-17
+      object: to-map-hep2-msp1-digests-s-1-47
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '354325'
+  - name: map-hep2-msp1-digests-s-1-48
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-61
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 41
+    runtimeProfile:
+      cse-lambda1: 41.209
+      cse-isha: 41.209
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '41.209'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-61.to-map-hep2-msp1-digests-s-1-48
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:542376
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-61
+      object: to-map-hep2-msp1-digests-s-1-48
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '542376'
+  - name: map-hep2-msp1-digests-s-1-49
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-7
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 58
+    runtimeProfile:
+      cse-lambda1: 57.918
+      cse-isha: 57.918
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '57.918'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-7.to-map-hep2-msp1-digests-s-1-49
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:522338
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-7
+      object: to-map-hep2-msp1-digests-s-1-49
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '522338'
+  - name: sol2sanger-hep2-msp1-digests-s-50
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-40
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 7
+    runtimeProfile:
+      cse-lambda1: 7.083
+      cse-isha: 7.083
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '7.083'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-40.to-sol2sanger-hep2-msp1-digests-s-50
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-70:4943485
+    inputs:
+    - producer: filtercontams-hep2-msp1-40
+      object: to-sol2sanger-hep2-msp1-digests-s-50
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-70
+      dataSize: '4943485'
+  - name: fastqsplit-hep2-msp1-digests-s-51
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies: []
+    resources:
+      cpu: '1'
+      memory: 721Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.344
+      cse-isha: 1.344
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.344'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: ''
+    - name: FID_OUTPUTS
+      value: to-filtercontams-hep2-msp1-41:6494572,to-filtercontams-hep2-msp1-39:6586790,to-filtercontams-hep2-msp1-44:6494088,to-filtercontams-hep2-msp1-58:6586874,to-filtercontams-hep2-msp1-36:6494270,to-filtercontams-hep2-msp1-5:6586104,to-filtercontams-hep2-msp1-33:6587358,to-filtercontams-hep2-msp1-62:6587362,to-filtercontams-hep2-msp1-38:6444192,to-filtercontams-hep2-msp1-21:4585358,to-filtercontams-hep2-msp1-43:6494996,to-filtercontams-hep2-msp1-1:6586762,to-filtercontams-hep2-msp1-25:6553138,to-filtercontams-hep2-msp1-3:6587682,to-filtercontams-hep2-msp1-6:6586034,to-filtercontams-hep2-msp1-4:6588118,to-filtercontams-hep2-msp1-40:6588126
+    outputs:
+    - name: to-filtercontams-hep2-msp1-41
+      dataSize: '6494572'
+    - name: to-filtercontams-hep2-msp1-39
+      dataSize: '6586790'
+    - name: to-filtercontams-hep2-msp1-44
+      dataSize: '6494088'
+    - name: to-filtercontams-hep2-msp1-58
+      dataSize: '6586874'
+    - name: to-filtercontams-hep2-msp1-36
+      dataSize: '6494270'
+    - name: to-filtercontams-hep2-msp1-5
+      dataSize: '6586104'
+    - name: to-filtercontams-hep2-msp1-33
+      dataSize: '6587358'
+    - name: to-filtercontams-hep2-msp1-62
+      dataSize: '6587362'
+    - name: to-filtercontams-hep2-msp1-38
+      dataSize: '6444192'
+    - name: to-filtercontams-hep2-msp1-21
+      dataSize: '4585358'
+    - name: to-filtercontams-hep2-msp1-43
+      dataSize: '6494996'
+    - name: to-filtercontams-hep2-msp1-1
+      dataSize: '6586762'
+    - name: to-filtercontams-hep2-msp1-25
+      dataSize: '6553138'
+    - name: to-filtercontams-hep2-msp1-3
+      dataSize: '6587682'
+    - name: to-filtercontams-hep2-msp1-6
+      dataSize: '6586034'
+    - name: to-filtercontams-hep2-msp1-4
+      dataSize: '6588118'
+    - name: to-filtercontams-hep2-msp1-40
+      dataSize: '6588126'
+  - name: map-hep2-msp1-digests-s-1-52
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-37
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 48
+    runtimeProfile:
+      cse-lambda1: 47.701
+      cse-isha: 47.701
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '47.701'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-37.to-map-hep2-msp1-digests-s-1-52
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:504441
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-37
+      object: to-map-hep2-msp1-digests-s-1-52
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '504441'
+  - name: map-hep2-msp1-digests-s-1-53
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-73
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 60
+    runtimeProfile:
+      cse-lambda1: 60.141
+      cse-isha: 60.141
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '60.141'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-73.to-map-hep2-msp1-digests-s-1-53
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:608061
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-73
+      object: to-map-hep2-msp1-digests-s-1-53
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '608061'
+  - name: map-hep2-msp1-digests-s-1-54
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-22
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 54
+    runtimeProfile:
+      cse-lambda1: 54.287
+      cse-isha: 54.287
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '54.287'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-22.to-map-hep2-msp1-digests-s-1-54
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:556159
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-22
+      object: to-map-hep2-msp1-digests-s-1-54
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '556159'
+  - name: sol2sanger-hep2-msp1-digests-s-55
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-25
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 1.206
+      cse-isha: 1.206
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.206'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-25.to-sol2sanger-hep2-msp1-digests-s-55
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-22:4896518
+    inputs:
+    - producer: filtercontams-hep2-msp1-25
+      object: to-sol2sanger-hep2-msp1-digests-s-55
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-22
+      dataSize: '4896518'
+  - name: sol2sanger-hep2-msp1-digests-s-56
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-44
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 13
+    runtimeProfile:
+      cse-lambda1: 13.283
+      cse-isha: 13.283
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '13.283'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-44.to-sol2sanger-hep2-msp1-digests-s-56
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-18:4839047
+    inputs:
+    - producer: filtercontams-hep2-msp1-44
+      object: to-sol2sanger-hep2-msp1-digests-s-56
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-18
+      dataSize: '4839047'
+  - name: map-hep2-msp1-digests-s-1-57
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-9
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 52
+    runtimeProfile:
+      cse-lambda1: 51.531
+      cse-isha: 51.531
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '51.531'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-9.to-map-hep2-msp1-digests-s-1-57
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:577735
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-9
+      object: to-map-hep2-msp1-digests-s-1-57
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '577735'
+  - name: filtercontams-hep2-msp1-58
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 16
+    runtimeProfile:
+      cse-lambda1: 15.576
+      cse-isha: 15.576
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '15.576'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-58
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-65:6467526
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-58
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-65
+      dataSize: '6467526'
+  - name: fast2bfq-hep2-msp1-digests-s-1-59
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-2
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.382
+      cse-isha: 0.382
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.382'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-2.to-fast2bfq-hep2-msp1-digests-s-1-59
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-12:1152596
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-2
+      object: to-fast2bfq-hep2-msp1-digests-s-1-59
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-12
+      dataSize: '1152596'
+  - name: sol2sanger-hep2-msp1-digests-s-60
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-4
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 13
+    runtimeProfile:
+      cse-lambda1: 12.636
+      cse-isha: 12.636
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '12.636'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-4.to-sol2sanger-hep2-msp1-digests-s-60
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-34:4942971
+    inputs:
+    - producer: filtercontams-hep2-msp1-4
+      object: to-sol2sanger-hep2-msp1-digests-s-60
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-34
+      dataSize: '4942971'
+  - name: fast2bfq-hep2-msp1-digests-s-1-61
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-65
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.512
+      cse-isha: 1.512
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.512'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-65.to-fast2bfq-hep2-msp1-digests-s-1-61
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-48:1135321
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-65
+      object: to-fast2bfq-hep2-msp1-digests-s-1-61
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-48
+      dataSize: '1135321'
+  - name: filtercontams-hep2-msp1-62
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fastqsplit-hep2-msp1-digests-s-51
+    resources:
+      cpu: '1'
+      memory: 537Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.377
+      cse-isha: 0.377
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.377'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fastqsplit-hep2-msp1-digests-s-51.to-filtercontams-hep2-msp1-62
+    - name: FID_OUTPUTS
+      value: to-sol2sanger-hep2-msp1-digests-s-11:6445648
+    inputs:
+    - producer: fastqsplit-hep2-msp1-digests-s-51
+      object: to-filtercontams-hep2-msp1-62
+    outputs:
+    - name: to-sol2sanger-hep2-msp1-digests-s-11
+      dataSize: '6445648'
+  - name: fast2bfq-hep2-msp1-digests-s-1-63
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-13
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.301
+      cse-isha: 0.301
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.301'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-13.to-fast2bfq-hep2-msp1-digests-s-1-63
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-23:1132178
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-13
+      object: to-fast2bfq-hep2-msp1-digests-s-1-63
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-23
+      dataSize: '1132178'
+  - name: mapmerge-hep2-msp1-digests-s-1-64
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - map-hep2-msp1-digests-s-1-30
+    - map-hep2-msp1-digests-s-1-20
+    - map-hep2-msp1-digests-s-1-47
+    - map-hep2-msp1-digests-s-1-12
+    - map-hep2-msp1-digests-s-1-31
+    - map-hep2-msp1-digests-s-1-71
+    - map-hep2-msp1-digests-s-1-48
+    - map-hep2-msp1-digests-s-1-49
+    - map-hep2-msp1-digests-s-1-53
+    - map-hep2-msp1-digests-s-1-45
+    - map-hep2-msp1-digests-s-1-14
+    - map-hep2-msp1-digests-s-1-57
+    - map-hep2-msp1-digests-s-1-67
+    - map-hep2-msp1-digests-s-1-52
+    - map-hep2-msp1-digests-s-1-23
+    - map-hep2-msp1-digests-s-1-54
+    - map-hep2-msp1-digests-s-1-68
+    resources:
+      cpu: '1'
+      memory: 548Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.61
+      cse-isha: 1.61
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.61'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: map-hep2-msp1-digests-s-1-30.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-20.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-47.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-12.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-31.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-71.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-48.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-49.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-53.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-45.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-14.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-57.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-67.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-52.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-23.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-54.to-mapmerge-hep2-msp1-digests-s-1-64,map-hep2-msp1-digests-s-1-68.to-mapmerge-hep2-msp1-digests-s-1-64
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-66:8978657
+    inputs:
+    - producer: map-hep2-msp1-digests-s-1-30
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-20
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-47
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-12
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-31
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-71
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-48
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-49
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-53
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-45
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-14
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-57
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-67
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-52
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-23
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-54
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    - producer: map-hep2-msp1-digests-s-1-68
+      object: to-mapmerge-hep2-msp1-digests-s-1-64
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-66
+      dataSize: '8978657'
+  - name: sol2sanger-hep2-msp1-digests-s-65
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-58
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 15
+    runtimeProfile:
+      cse-lambda1: 14.637
+      cse-isha: 14.637
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '14.637'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-58.to-sol2sanger-hep2-msp1-digests-s-65
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-61:4952053
+    inputs:
+    - producer: filtercontams-hep2-msp1-58
+      object: to-sol2sanger-hep2-msp1-digests-s-65
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-61
+      dataSize: '4952053'
+  - name: mapmerge-hep2-msp1-digests-66
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - mapmerge-hep2-msp1-digests-s-1-64
+    resources:
+      cpu: '1'
+      memory: 547Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 1.614
+      cse-isha: 1.614
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '1.614'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: mapmerge-hep2-msp1-digests-s-1-64.to-mapmerge-hep2-msp1-digests-66
+    - name: FID_OUTPUTS
+      value: to-chr21-46:8978657
+    inputs:
+    - producer: mapmerge-hep2-msp1-digests-s-1-64
+      object: to-mapmerge-hep2-msp1-digests-66
+    outputs:
+    - name: to-chr21-46
+      dataSize: '8978657'
+  - name: map-hep2-msp1-digests-s-1-67
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-34
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 48
+    runtimeProfile:
+      cse-lambda1: 47.699
+      cse-isha: 47.699
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '47.699'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-34.to-map-hep2-msp1-digests-s-1-67
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:594833
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-34
+      object: to-map-hep2-msp1-digests-s-1-67
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '594833'
+  - name: map-hep2-msp1-digests-s-1-68
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-35
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 50
+    runtimeProfile:
+      cse-lambda1: 50.034
+      cse-isha: 50.034
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '50.034'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-35.to-map-hep2-msp1-digests-s-1-68
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:557266
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-35
+      object: to-map-hep2-msp1-digests-s-1-68
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '557266'
+  - name: fast2bfq-hep2-msp1-digests-s-1-69
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-11
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 2
+    runtimeProfile:
+      cse-lambda1: 2.427
+      cse-isha: 2.427
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '2.427'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-11.to-fast2bfq-hep2-msp1-digests-s-1-69
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-31:1199336
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-11
+      object: to-fast2bfq-hep2-msp1-digests-s-1-69
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-31
+      dataSize: '1199336'
+  - name: fast2bfq-hep2-msp1-digests-s-1-70
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-50
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.621
+      cse-isha: 0.621
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.621'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-50.to-fast2bfq-hep2-msp1-digests-s-1-70
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-14:1204016
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-50
+      object: to-fast2bfq-hep2-msp1-digests-s-1-70
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-14
+      dataSize: '1204016'
+  - name: map-hep2-msp1-digests-s-1-71
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - fast2bfq-hep2-msp1-digests-s-1-28
+    resources:
+      cpu: '1'
+      memory: 516Mi
+    constraints:
+      nodeNames:
+      - cse-lambda1
+    runtime: 50
+    runtimeProfile:
+      cse-lambda1: 49.579
+      cse-isha: 49.579
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '49.579'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: fast2bfq-hep2-msp1-digests-s-1-28.to-map-hep2-msp1-digests-s-1-71
+    - name: FID_OUTPUTS
+      value: to-mapmerge-hep2-msp1-digests-s-1-64:573678
+    inputs:
+    - producer: fast2bfq-hep2-msp1-digests-s-1-28
+      object: to-map-hep2-msp1-digests-s-1-71
+    outputs:
+    - name: to-mapmerge-hep2-msp1-digests-s-1-64
+      dataSize: '573678'
+  - name: sol2sanger-hep2-msp1-digests-s-72
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - filtercontams-hep2-msp1-41
+    resources:
+      cpu: '1'
+      memory: 534Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 9
+    runtimeProfile:
+      cse-lambda1: 8.822
+      cse-isha: 8.822
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '8.822'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: filtercontams-hep2-msp1-41.to-sol2sanger-hep2-msp1-digests-s-72
+    - name: FID_OUTPUTS
+      value: to-fast2bfq-hep2-msp1-digests-s-1-73:4857957
+    inputs:
+    - producer: filtercontams-hep2-msp1-41
+      object: to-sol2sanger-hep2-msp1-digests-s-72
+    outputs:
+    - name: to-fast2bfq-hep2-msp1-digests-s-1-73
+      dataSize: '4857957'
+  - name: fast2bfq-hep2-msp1-digests-s-1-73
+    image: cse-lambda1:5000/wl-fidelity-task:latest
+    command:
+    - python
+    - task.py
+    dependencies:
+    - sol2sanger-hep2-msp1-digests-s-72
+    resources:
+      cpu: '1'
+      memory: 524Mi
+    constraints:
+      nodeNames:
+      - cse-isha
+    runtime: 1
+    runtimeProfile:
+      cse-lambda1: 0.842
+      cse-isha: 0.842
+    env:
+    - name: FID_MODE
+      value: sleep
+    - name: FID_SECONDS
+      value: '0.842'
+    - name: FID_SPEED
+      value: cse-lambda1=1.0,cse-isha=1.0
+    - name: FID_HASH_RATE
+      value: '0.0'
+    - name: FID_INPUTS
+      value: sol2sanger-hep2-msp1-digests-s-72.to-fast2bfq-hep2-msp1-digests-s-1-73
+    - name: FID_OUTPUTS
+      value: to-map-hep2-msp1-digests-s-1-53:1171603
+    inputs:
+    - producer: sol2sanger-hep2-msp1-digests-s-72
+      object: to-fast2bfq-hep2-msp1-digests-s-1-73
+    outputs:
+    - name: to-map-hep2-msp1-digests-s-1-53
+      dataSize: '1171603'
