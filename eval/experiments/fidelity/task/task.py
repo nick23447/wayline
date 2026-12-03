@@ -101,10 +101,13 @@ def do_work(mode: str, seconds: float, speed: float) -> None:
         raise ValueError(f"Unknown FID_MODE {mode!r}: use sleep or cpu")
 
 
-def payload(nbytes: int) -> bytes:
-    """Make random bytes, not zeros, since the agent gzips.
+PAYLOAD_BLOCK = 2**20  # 1 MiB
 
-    random.randbytes is much faster than os.urandom for large sizes; only incompressibility is needed, not cryptographic randomness.
+
+def payload(nbytes: int) -> bytes:
+    """Make incompressible bytes, not zeros, since the agent gzips.
+
+    Tiles one random 1 MiB block. random.randbytes alone fails above ~268 MB (it builds one integer of nbytes * 8 bits, which must fit a C int), and tiling is also much faster. gzip still cannot compress it: it only finds repeats within 32 KiB, and the block repeats every 1 MiB.
 
     Args:
         nbytes (int): Number of bytes.
@@ -112,7 +115,9 @@ def payload(nbytes: int) -> bytes:
     Returns:
         bytes: The payload.
     """
-    return random.randbytes(nbytes)
+    block = random.randbytes(min(nbytes, PAYLOAD_BLOCK))
+    count, remainder = divmod(nbytes, PAYLOAD_BLOCK)
+    return block * count + block[:remainder]
 
 
 def send_outputs(task: WlTask) -> None:
